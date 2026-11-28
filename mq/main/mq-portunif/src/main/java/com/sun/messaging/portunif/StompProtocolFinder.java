@@ -16,7 +16,7 @@
 
 package com.sun.messaging.portunif;
 
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import org.glassfish.grizzly.Buffer;
 import org.glassfish.grizzly.portunif.PUContext;
 import org.glassfish.grizzly.portunif.ProtocolFinder;
@@ -30,8 +30,8 @@ public class StompProtocolFinder implements ProtocolFinder {
     private byte[] cmd2 = null;
 
     public StompProtocolFinder() {
-        this.cmd1 = "STOMP".getBytes(Charset.forName("UTF-8"));
-        this.cmd2 = "CONNECT".getBytes(Charset.forName("UTF-8"));
+        this.cmd1 = "STOMP".getBytes(StandardCharsets.UTF_8);
+        this.cmd2 = "CONNECT".getBytes(StandardCharsets.UTF_8);
     }
 
     /**

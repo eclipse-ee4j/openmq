@@ -17,9 +17,9 @@
 
 package com.sun.messaging.jmq.jmsserver.service.portunif;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 import java.io.IOException;
-import java.nio.charset.Charset;
 import org.glassfish.grizzly.Buffer;
 import org.glassfish.grizzly.filterchain.BaseFilter;
 import org.glassfish.grizzly.filterchain.FilterChainContext;
@@ -45,7 +45,7 @@ public class PortMapperMessageFilter extends BaseFilter {
 
         final Buffer input = ctx.getMessage();
 
-        String data = input.toStringContent(Charset.forName("UTF-8"));
+        String data = input.toStringContent(StandardCharsets.UTF_8);
         if (DEBUG) {
             Globals.getLogger().log(Logger.INFO, "PortMapperMessageFilter.handleRead called with data=" + data + " from connection " + ctx.getConnection());
         }

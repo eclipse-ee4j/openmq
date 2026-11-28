@@ -17,7 +17,7 @@
 
 package com.sun.messaging.portunif;
 
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.net.SocketAddress;
 import java.net.InetSocketAddress;
 import org.glassfish.grizzly.Buffer;
@@ -49,7 +49,7 @@ public class PortMapperProtocolFinder implements ProtocolFinder {
         if (len <= 0) {
             return Result.NEED_MORE_DATA;
         }
-        String data = input.toStringContent(Charset.forName("UTF-8"), 0, Math.min(PORTMAPPER_VERSION_MAX_LEN, len));
+        String data = input.toStringContent(StandardCharsets.UTF_8, 0, Math.min(PORTMAPPER_VERSION_MAX_LEN, len));
         int ind1 = data.indexOf("\r");
         int ind2 = data.indexOf("\n");
         if (DEBUG) {
