@@ -1031,6 +1031,12 @@ public class Packet implements JMSPacket {
         }
     }
 
+    static final BigPacketException newBigPacketException(int packetSize, long maxPacketSize) {
+        return new BigPacketException(
+                "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Discarding packet.",
+                maxPacketSize);
+    }
+
     /**
      * Read a packet from a ReadableByteChannel. This method may be used for blocking and non-blocking I/O. If you are using
      * blocking I/O then you should specify "true" for 'block'. If you are using non-blocking then specify "false".
@@ -1077,9 +1083,7 @@ public class Packet implements JMSPacket {
         if (packetSize > maxPacketSize) {
             // This packet is too large. Skip it.
             skipBytes(channel, packetSize - HEADER_SIZE);
-            throw new BigPacketException(
-                    "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.",
-                    maxPacketSize);
+            throw newBigPacketException(packetSize, maxPacketSize);
         }
 
         if (ropBytesRead == 0) {
@@ -1169,9 +1173,7 @@ public class Packet implements JMSPacket {
                 inputBuffer.get();
                 n++;
             }
-            bigPacketEx = new BigPacketException(
-                    "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.",
-                    maxPacketSize);
+            bigPacketEx = newBigPacketException(packetSize, maxPacketSize);
             bigPacketEx.setSkipBytesRemaining(skip - n);
 
             throw bigPacketEx;
@@ -1761,9 +1763,7 @@ public class Packet implements JMSPacket {
             if (packetSize > maxPacketSize) {
                 // This packet is too large. Skip it.
                 skipBytes(is, packetSize - HEADER_SIZE);
-                throw new BigPacketException(
-                        "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.",
-                        maxPacketSize);
+                throw newBigPacketException(packetSize, maxPacketSize);
             }
 
             // Initialize read buffers
