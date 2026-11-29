@@ -2069,7 +2069,7 @@ public class Packet implements JMSPacket {
     }
 
     @Override
-    public com.sun.messaging.jmq.io.Packet getPacket() {
+    public Packet getPacket() {
         return this;
     }
 
