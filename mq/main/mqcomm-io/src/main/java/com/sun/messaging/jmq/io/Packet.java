@@ -183,12 +183,6 @@ public class Packet implements JMSPacket {
         }
     }
 
-    public static long getMaxPacketSize() {
-        synchronized (CLASS_LOCK) {
-        return maxPacketSize;
-        }
-    }
-
     public static ByteBufferPool getBufferPool() {
         synchronized (CLASS_LOCK) {
         return bbPool;
