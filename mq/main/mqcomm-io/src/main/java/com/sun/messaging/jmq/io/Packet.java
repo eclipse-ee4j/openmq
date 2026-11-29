@@ -183,12 +183,6 @@ public class Packet implements JMSPacket {
         }
     }
 
-    public static ByteBufferPool getBufferPool() {
-        synchronized (CLASS_LOCK) {
-        return bbPool;
-        }
-    }
-
     /**
      * Constructs an empty packet that will use direct buffers
      */
