@@ -35,7 +35,7 @@ public class BigPacketException extends IOException {
     @Getter
     private final long maxPacketSize;
 
-    public BigPacketException(String s, long maxPacketSize) {
+    BigPacketException(String s, long maxPacketSize) {
         super(s);
         this.maxPacketSize = maxPacketSize;
     }
