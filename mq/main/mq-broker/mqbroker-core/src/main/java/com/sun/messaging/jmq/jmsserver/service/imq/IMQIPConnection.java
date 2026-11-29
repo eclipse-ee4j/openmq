@@ -1544,7 +1544,7 @@ public class IMQIPConnection extends IMQBasicConnection implements Operation, Me
     }
 
     protected void handleBigPacketException(Packet pkt, BigPacketException e) {
-        String params[] = { String.valueOf(pkt.getPacketSize()), pkt.toString(), String.valueOf(pkt.getMaxPacketSize()) };
+        String params[] = { String.valueOf(pkt.getPacketSize()), pkt.toString(), String.valueOf(e.getMaxPacketSize()) };
         logger.log(Logger.ERROR, BrokerResources.X_IND_PACKET_SIZE_EXCEEDED, params, e);
         sendReply(pkt, Status.ENTITY_TOO_LARGE);
     }

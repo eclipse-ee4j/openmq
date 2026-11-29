@@ -1084,7 +1084,8 @@ public class Packet implements JMSPacket {
             // This packet is too large. Skip it.
             skipBytes(channel, packetSize - HEADER_SIZE);
             throw new BigPacketException(
-                    "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.");
+                    "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.",
+                    maxPacketSize);
         }
 
         if (ropBytesRead == 0) {
@@ -1175,7 +1176,8 @@ public class Packet implements JMSPacket {
                 n++;
             }
             bigPacketEx = new BigPacketException(
-                    "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.");
+                    "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.",
+                    maxPacketSize);
             bigPacketEx.setSkipBytesRemaining(skip - n);
 
             throw bigPacketEx;
@@ -1766,7 +1768,8 @@ public class Packet implements JMSPacket {
                 // This packet is too large. Skip it.
                 skipBytes(is, packetSize - HEADER_SIZE);
                 throw new BigPacketException(
-                        "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.");
+                        "Packet size (" + packetSize + ") is greater than the maximum allowed packet size (" + maxPacketSize + "). Disgarding packet.",
+                        maxPacketSize);
             }
 
             // Initialize read buffers

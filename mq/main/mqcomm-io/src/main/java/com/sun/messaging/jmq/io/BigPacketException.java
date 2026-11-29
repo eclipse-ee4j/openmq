@@ -21,10 +21,8 @@ import java.io.IOException;
 import java.io.Serial;
 
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@NoArgsConstructor
 public class BigPacketException extends IOException {
 
     @Serial
@@ -34,7 +32,11 @@ public class BigPacketException extends IOException {
     @Setter
     private int skipBytesRemaining = 0;
 
-    public BigPacketException(String s) {
+    @Getter
+    private final long maxPacketSize;
+
+    public BigPacketException(String s, long maxPacketSize) {
         super(s);
+        this.maxPacketSize = maxPacketSize;
     }
 }
