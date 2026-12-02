@@ -38,7 +38,6 @@ public class AsyncStompOutputHandler implements StompOutputHandler {
 
     public AsyncStompOutputHandler(FilterChainContext ctx, StompProtocolHandlerImpl sph) {
         _context = ctx;
-        sph.getStompBridgeResources();
         _logger = sph.getLogger();
         _sph = sph;
     }
