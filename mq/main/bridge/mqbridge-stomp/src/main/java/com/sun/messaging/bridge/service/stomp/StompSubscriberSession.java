@@ -40,21 +40,21 @@ import com.sun.messaging.bridge.service.stomp.resources.StompBridgeResources;
  */
 public class StompSubscriberSession implements StompSession, StompSubscriber, MessageListener {
 
-    private Logger _logger = null;
-    private String _subid = null;
+    private final Logger _logger;
+    private final String _subid ;
 
-    private Session _session = null;
+    private final Session _session;
     private MessageConsumer _subscriber = null;
 
     private StompOutputHandler _out = null;
-    private ArrayList<Message> _unacked = new ArrayList<>();
+    private final ArrayList<Message> _unacked = new ArrayList<>();
     private String _duraName = null;
-    private StompConnectionImpl stompconn = null;
-    private StompBridgeResources _sbr = null;
-    private boolean _clientack = false;
-    private boolean _clientack_thismsg = false;
+    private final StompConnectionImpl stompconn;
+    private final StompBridgeResources _sbr;
+    private final boolean _clientack;
+    private final boolean _clientack_thismsg;
     private int _ackfailureCount = 0;
-    private int MAX_CONSECUTIVE_ACK_FAILURES = 3;
+    private final int MAX_CONSECUTIVE_ACK_FAILURES = 3;
 
     public StompSubscriberSession(String id, StompAckMode ackMode, StompConnectionImpl sc) throws Exception {
 
@@ -64,10 +64,13 @@ public class StompSubscriberSession implements StompSession, StompSubscriber, Me
         _sbr = StompServer.getStompBridgeResources();
 
         int jmsackmode = Session.AUTO_ACKNOWLEDGE;
-        if (ackMode == StompAckMode.AUTO_ACK) {//NOPMD
+        if (ackMode == StompAckMode.AUTO_ACK) {
+            _clientack = false;
+            _clientack_thismsg = false;
         } else if (ackMode == StompAckMode.CLIENT_ACK) {
             jmsackmode = Session.CLIENT_ACKNOWLEDGE;
             _clientack = true;
+            _clientack_thismsg = false;
         } else if (ackMode == StompAckMode.CLIENT_INDIVIDUAL_ACK) {
             jmsackmode = Session.CLIENT_ACKNOWLEDGE;
             _clientack = true;
