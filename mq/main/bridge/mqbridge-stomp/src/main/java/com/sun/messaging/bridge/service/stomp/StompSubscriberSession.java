@@ -197,7 +197,6 @@ public class StompSubscriberSession implements StompSession, StompSubscriber, Me
                         } else {
                             ((com.sun.messaging.jmq.jmsclient.MessageImpl) msg).acknowledgeThisMessage();
                             _unacked.remove(i);
-                            break;
                         }
                         _ackfailureCount = 0;
                     } catch (Exception e) {
@@ -219,9 +218,11 @@ public class StompSubscriberSession implements StompSession, StompSubscriber, Me
                     break;
                 }
             }
-            if (found && !_clientack_thismsg) {
-                for (int j = 0; j <= i; j++) {
-                    _unacked.remove(0);
+            if (found) {
+                if (!_clientack_thismsg) {
+                    for (int j = 0; j <= i; j++) {
+                        _unacked.remove(0);
+                    }
                 }
                 return;
             }

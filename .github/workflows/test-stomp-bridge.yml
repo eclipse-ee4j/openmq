@@ -100,6 +100,12 @@ jobs:
           done
         done
         test ! -s missing.log
+    - name: Acknowledge a message in client-individual mode
+      timeout-minutes: 2
+      run: |
+        ruby \
+          ${MQ_DISTRIBUTION_HOME}/examples/stomp/ruby/AckIndividualMsg.rb \
+            -s localhost:7672
     - name: Stop broker
       timeout-minutes: 2
       if: always()

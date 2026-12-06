@@ -13,6 +13,9 @@ SendMsg.rb		Source file for Ruby STOMP client that sends text
 			message to a MQ STOMP server.
 ReceiveMsg.rb		Source file for Ruby Stomp client that receives text
 			message from a MQ STOMP server.
+AckIndividualMsg.rb	Source file for Ruby STOMP client that receives a
+			message in client-individual mode, acknowledges it
+			and checks the RECEIPT.
 README			This file.
 
 Configuring the environment
