@@ -88,6 +88,11 @@
             <groupId>org.glassfish.mq</groupId>
             <artifactId>mqjmsra-api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.glassfish.mq</groupId>
+            <artifactId>mqpersist-file</artifactId>
+            <scope>test</scope>
+        </dependency>
 
         <!-- begin of websocket dependencies -->
         <dependency>
@@ -97,12 +102,63 @@
         <!-- end of websocket dependencies -->
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>reserve-network-port</goal>
+                        </goals>
+                        <configuration>
+                            <portNames>
+                                <EmbeddedBroker_PublishToTopic>EmbeddedBroker_PublishToTopicIT.reservedPort</EmbeddedBroker_PublishToTopic>
+                                <EmbeddedBroker_SendToQueue>EmbeddedBroker_SendToQueueIT.reservedPort</EmbeddedBroker_SendToQueue>
+                            </portNames>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <reuseForks>false</reuseForks>
+                    <forkCount>1C</forkCount>
+                    <systemPropertyVariables>
+                        <EmbeddedBrokerIT.libhome>${project.build.testOutputDirectory}${file.separator}EmbeddedBrokerITBase</EmbeddedBrokerIT.libhome>
+                        <EmbeddedBroker_PublishToTopic_IT.varhome>${project.build.directory}${file.separator}EmbeddedBroker_PublishToTopicIT</EmbeddedBroker_PublishToTopic_IT.varhome>
+                        <EmbeddedBroker_PublishToTopic_IT.port>${EmbeddedBroker_PublishToTopicIT.reservedPort}</EmbeddedBroker_PublishToTopic_IT.port>
+                        <EmbeddedBroker_SendToQueue_IT.varhome>${project.build.directory}${file.separator}EmbeddedBroker_SendToQueueIT</EmbeddedBroker_SendToQueue_IT.varhome>
+                        <EmbeddedBroker_SendToQueue_IT.port>${EmbeddedBroker_SendToQueueIT.reservedPort}</EmbeddedBroker_SendToQueue_IT.port>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
     <profiles>
         <profile>
             <id>cpd</id>
             <properties>
                 <minimumTokens>386</minimumTokens>
             </properties>
+        </profile>
+        <profile>
+            <id>dependency:analyze</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <configuration>
+                            <usedDependencies>
+                                <persist-file>org.glassfish.mq:mqpersist-file</persist-file>
+                            </usedDependencies>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
     </profiles>
 </project>
