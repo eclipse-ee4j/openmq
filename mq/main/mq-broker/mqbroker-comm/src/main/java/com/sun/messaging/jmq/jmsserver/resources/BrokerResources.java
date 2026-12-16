@@ -146,6 +146,7 @@ public class BrokerResources extends MQResourceBundle {
     public static final String M_CHANGE_MASTER_BROKER = "B0087";
     public static final String M_MSG_EXPIRED_ON_DELIVERY = "B0088";
     public static final String M_MSG_EXPIRED_BY_CLIENT = "B0089";
+    public static final String M_UNKNOWN_DESTINATION_TYPE = "B0090";
 
     // 1000-1999 Informational Messages
     public static final String I_NEW_CONNECTION = "B1000";

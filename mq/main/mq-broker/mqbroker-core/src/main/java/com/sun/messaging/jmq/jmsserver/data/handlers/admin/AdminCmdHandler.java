@@ -21,6 +21,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Hashtable;
+import java.util.Locale;
 
 import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketType;
@@ -175,7 +176,7 @@ public class AdminCmdHandler {
         } else if (DestType.isQueue(mask)) {
             return rb.getString(BrokerResources.M_QUEUE);
         } else {
-            return "?????";
+            return rb.getString(BrokerResources.M_UNKNOWN_DESTINATION_TYPE, String.format(Locale.getDefault(), "%#010x", mask));
         }
 
     }
