@@ -95,7 +95,7 @@
         <mockito.version>5.25.0</mockito.version>
         <lombok.version>1.18.48</lombok.version>
         <archunit.version>1.5.1</archunit.version>
-        <error-prone.version>2.53.0</error-prone.version>
+        <error-prone.version>2.54.0</error-prone.version>
         <checker.version>4.5.0</checker.version>
         <jdbc.postgresql.version>42.7.15</jdbc.postgresql.version>
         <jdbc.oracle.version>23.26.4.0.0</jdbc.oracle.version>
@@ -1142,6 +1142,7 @@
                                       -Xep:Finally:OFF \
                                       -Xep:FutureReturnValueIgnored:OFF \
                                       -Xep:HidingField:OFF \
+                                      -Xep:IfChainToSwitch:OFF \
                                       -Xep:ImmutableEnumChecker:OFF \
                                       -Xep:ImmutableMemberCollection:OFF \
                                       -Xep:InconsistentCapitalization:OFF \
