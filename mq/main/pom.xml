@@ -1103,6 +1103,7 @@
                                  <arg>
                                       -Xplugin:ErrorProne \
                                       -XepAllDisabledChecksAsWarnings \
+                                      -XepAllSuggestionsAsWarnings \
                                       -Xep:AddNullMarkedToClass:OFF \
                                       -Xep:AddressSelection:OFF \
                                       -Xep:AlmostJavadoc:OFF \
