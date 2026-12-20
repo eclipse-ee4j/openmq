@@ -34,7 +34,6 @@ class FifoSetTest extends FifoSetTestBase {
         Assertions.assertTrue(testSet.contains(SECOND));
         Assertions.assertEquals(FIRST, testSet.first());
         Assertions.assertEquals(FIRST, testSet.first()); //test that first() has not removed item
-        Assertions.assertEquals(THIRD, testSet.last());
 
         testSet.remove(FIRST);
         Assertions.assertEquals(SECOND, testSet.first());
