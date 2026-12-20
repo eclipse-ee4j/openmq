@@ -71,7 +71,7 @@ class BridgeStateTest {
 
     private static List<Object> extractStates(Object[][] keyStateAndString, int statePos) {
         return Stream.of(keyStateAndString).map((Object[] tuple) -> tuple[statePos])
-                .collect(Collectors.toList());
+                .collect(Collectors.toUnmodifiableList());
     }
 
     private static Stream<Arguments> extractStatesAndStrings(Object[][] keyStateAndString, int statePos, int stringPos) {
@@ -83,6 +83,6 @@ class BridgeStateTest {
     private static Object[][] extractKeysAndStrings(Object[][] keyStateAndString, int keyPos, int stringPos) {
         return (Stream.of(keyStateAndString).map((Object[] tuple) -> {
             return new Object[] { tuple[keyPos], tuple[stringPos] };
-        }).collect(Collectors.toList())).toArray(new Object[][] {});
+        }).collect(Collectors.toUnmodifiableList())).toArray(new Object[][] {});
     }
 }

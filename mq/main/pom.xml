@@ -1244,7 +1244,6 @@
                                       -Xep:WildcardImport:OFF \
                                       -Xep:YodaCondition:OFF \
                                       -Xep:CanonicalAnnotationSyntax:OFF \
-                                      -Xep:CollectorMutability:OFF \
                                       -Xep:ConstantNaming:OFF \
                                       -Xep:DirectReturn:OFF \
                                       -Xep:EmptyMethod:OFF \
