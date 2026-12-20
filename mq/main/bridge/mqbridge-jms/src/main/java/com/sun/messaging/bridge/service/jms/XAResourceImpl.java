@@ -130,8 +130,8 @@ public class XAResourceImpl implements XAResource {
      */
     @Override
     public boolean isSameRM(XAResource xares) throws XAException {
-        if (xares instanceof XAResourceImpl) {
-            return _xar.isSameRM(((XAResourceImpl) xares)._xar);
+        if (xares instanceof XAResourceImpl impl) {
+            return _xar.isSameRM(impl._xar);
         } else {
             return _xar.isSameRM(xares);
         }

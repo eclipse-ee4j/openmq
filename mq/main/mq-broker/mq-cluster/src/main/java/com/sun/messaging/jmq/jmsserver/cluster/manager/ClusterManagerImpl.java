@@ -972,8 +972,8 @@ public class ClusterManagerImpl implements ClusterManager, ConfigListener {
                 ClusteredBroker lcb = getLocalBroker();
 
                 if (addr.equals(getMQAddress())) {
-                    if (lcb instanceof ClusteredBrokerImpl) {
-                        ((ClusteredBrokerImpl) lcb).setConfigBroker(true);
+                    if (lcb instanceof ClusteredBrokerImpl impl) {
+                        impl.setConfigBroker(true);
                     }
                 } else {
                     addBroker(addr, false, true, null);

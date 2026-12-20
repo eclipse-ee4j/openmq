@@ -51,10 +51,10 @@ public abstract class RuntimeFaultInjection {
     }
 
     protected void setLogger(Object l) {
-        if (l instanceof com.sun.messaging.jmq.util.LoggerWrapper) {
-            logger = (LoggerWrapper) l;
-        } else if (l instanceof java.util.logging.Logger) {
-            jlogger = (java.util.logging.Logger) l;
+        if (l instanceof LoggerWrapper wrapper) {
+            logger = wrapper;
+        } else if (l instanceof java.util.logging.Logger logger1) {
+            jlogger = logger1;
         }
     }
 

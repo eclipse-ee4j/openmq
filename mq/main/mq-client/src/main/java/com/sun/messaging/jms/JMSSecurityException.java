@@ -61,8 +61,8 @@ public class JMSSecurityException extends jakarta.jms.JMSSecurityException imple
      **/
     public JMSSecurityException(String reason, String errorCode, Throwable cause) {
         super(reason, errorCode);
-        if (cause instanceof java.lang.Exception) {
-            setLinkedException((Exception) cause);
+        if (cause instanceof Exception exception) {
+            setLinkedException(exception);
         }
     }
 

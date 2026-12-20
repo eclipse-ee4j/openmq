@@ -479,8 +479,8 @@ public class PacketReference implements Sized, Ordered {
         while (itr.hasNext()) {
             Object o = itr.next();
             ConsumerUID cuid = null;
-            if (o instanceof Consumer) {
-                cuid = ((Consumer) o).getStoredConsumerUID();
+            if (o instanceof Consumer consumer) {
+                cuid = consumer.getStoredConsumerUID();
             } else {
                 cuid = (ConsumerUID) o;
             }
@@ -557,10 +557,10 @@ public class PacketReference implements Sized, Ordered {
 
     private ConsumerMessagePair getAck(Object obj) {
         ConsumerUID cuid = null;
-        if (obj instanceof ConsumerUID) {
-            cuid = (ConsumerUID) obj;
-        } else if (obj instanceof Consumer) {
-            cuid = ((Consumer) obj).getConsumerUID();
+        if (obj instanceof ConsumerUID iD) {
+            cuid = iD;
+        } else if (obj instanceof Consumer consumer) {
+            cuid = consumer.getConsumerUID();
         } else {
             throw new RuntimeException("Bogus ID");
         }
@@ -1290,8 +1290,8 @@ public class PacketReference implements Sized, Ordered {
         if (msgid == null) {
             return msgid == obj;
         }
-        if (obj instanceof PacketReference) {
-            return msgid.equals(((PacketReference) obj).msgid);
+        if (obj instanceof PacketReference reference) {
+            return msgid.equals(reference.msgid);
         }
         return false;
     }
@@ -1430,8 +1430,8 @@ public class PacketReference implements Sized, Ordered {
         while (itr.hasNext()) {
             Object o = itr.next();
             ConsumerUID cuid = null;
-            if (o instanceof Consumer) {
-                cuid = ((Consumer) o).getStoredConsumerUID();
+            if (o instanceof Consumer consumer) {
+                cuid = consumer.getStoredConsumerUID();
             } else {
                 cuid = (ConsumerUID) o;
             }
@@ -1993,8 +1993,8 @@ public class PacketReference implements Sized, Ordered {
                                     Destination.PERSIST_SYNC && sync, tuid, isLastAck);
 
                         } catch (Exception ex) {
-                            if (ex instanceof BrokerException && ((BrokerException) ex).getStatusCode() != Status.NOT_ALLOWED
-                                    && ((BrokerException) ex).getStatusCode() != Status.NOT_FOUND) {
+                            if (ex instanceof BrokerException exception && exception.getStatusCode() != Status.NOT_ALLOWED
+                                    && exception.getStatusCode() != Status.NOT_FOUND) {
                                 Globals.getLogger().log(Logger.WARNING,
                                         "Update consumer " + storedid + " state failed for message " + msgid + ": " + ex.getMessage());
                                 throw ex;
@@ -2121,8 +2121,8 @@ public class PacketReference implements Sized, Ordered {
             } else {
                 Globals.getLogger().logStack(Logger.ERROR, "Error in processing ack" + " on " + msgid + " for " + intid, thr);
             }
-            if (thr instanceof BrokerException) {
-                throw (BrokerException) thr;
+            if (thr instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException("Unable to process ack", thr);
         }
@@ -2156,8 +2156,8 @@ public class PacketReference implements Sized, Ordered {
 
         } catch (Throwable thr) { //NOPMD
             Globals.getLogger().logStack(Logger.ERROR, "Error in processing ack" + " on " + msgid + " for " + intid, thr);
-            if (thr instanceof BrokerException) {
-                throw (BrokerException) thr;
+            if (thr instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException("Unable to process ack", thr);
         }
@@ -2212,9 +2212,9 @@ public class PacketReference implements Sized, Ordered {
 
     public synchronized void clear() {
         props = null;
-        if (pktPtr instanceof Reference) {
-            ((Reference) pktPtr).clear();
-            ((Reference) pktPtr).enqueue();
+        if (pktPtr instanceof Reference reference) {
+            reference.clear();
+            reference.enqueue();
         }
         pktPtr = null;
         msgid = null;
@@ -2399,17 +2399,17 @@ public class PacketReference implements Sized, Ordered {
             }
         }
         props = null;
-        if (pktPtr instanceof Reference) {
-            ((Reference) pktPtr).clear();
-            ((Reference) pktPtr).enqueue();
+        if (pktPtr instanceof Reference reference) {
+            reference.clear();
+            reference.enqueue();
         }
         pktPtr = null;
     }
 
     void unload() {
         // clears out the reference
-        if (pktPtr instanceof SoftReference) {
-            ((SoftReference) pktPtr).clear();
+        if (pktPtr instanceof SoftReference reference) {
+            reference.clear();
         }
     }
 

@@ -606,8 +606,8 @@ public class JMSXAWrappedXAResourceImpl implements XAResource {
         XAResource r = s.getXAResource();
 
         String rc = null;
-        if (r instanceof com.sun.messaging.jmq.jmsclient.JMSXAWrappedXAResourceImpl) {
-            rc = ((com.sun.messaging.jmq.jmsclient.JMSXAWrappedXAResourceImpl) r).getDelegatedXAResource().getClass().getName();
+        if (r instanceof com.sun.messaging.jmq.jmsclient.JMSXAWrappedXAResourceImpl impl) {
+            rc = impl.getDelegatedXAResource().getClass().getName();
         } else {
             rc = r.getClass().getName();
         }

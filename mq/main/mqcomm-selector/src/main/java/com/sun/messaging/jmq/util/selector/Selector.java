@@ -1395,8 +1395,8 @@ public class Selector {
     private static SelectorToken propertyToToken(Object value) {
         if (value instanceof String) {
             return SelectorToken.getInstance(STRING, value);
-        } else if (value instanceof Boolean) {
-            boolean b = ((Boolean) value).booleanValue();
+        } else if (value instanceof Boolean boolean1) {
+            boolean b = boolean1.booleanValue();
             if (b) {
                 return SelectorToken.getInstance(TRUE);
             } else {
@@ -1404,19 +1404,19 @@ public class Selector {
             }
         } else if (value instanceof Double) {
             return SelectorToken.getInstance(DOUBLE, value);
-        } else if (value instanceof Float) {
-            double d = ((Float) value).floatValue();
+        } else if (value instanceof Float float1) {
+            double d = float1.floatValue();
             return SelectorToken.getInstance(DOUBLE, Double.valueOf(d));
         } else if (value instanceof Long) {
             return SelectorToken.getInstance(LONG, value);
-        } else if (value instanceof Integer) {
-            long l = ((Integer) value).intValue();
+        } else if (value instanceof Integer integer) {
+            long l = integer.intValue();
             return SelectorToken.getInstance(LONG, Long.valueOf(l));
-        } else if (value instanceof Short) {
-            long l = ((Short) value).shortValue();
+        } else if (value instanceof Short short1) {
+            long l = short1.shortValue();
             return SelectorToken.getInstance(LONG, Long.valueOf(l));
-        } else if (value instanceof Byte) {
-            long l = ((Byte) value).byteValue();
+        } else if (value instanceof Byte byte1) {
+            long l = byte1.byteValue();
             return SelectorToken.getInstance(LONG, Long.valueOf(l));
         }
 

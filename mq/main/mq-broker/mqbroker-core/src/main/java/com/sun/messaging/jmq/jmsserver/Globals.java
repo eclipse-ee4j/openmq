@@ -720,8 +720,8 @@ public final class Globals extends CommGlobals {
                 return (classname.equals(deftclassname));
 
             } catch (Exception ex) {
-                if (ex instanceof BrokerException) {
-                    throw (BrokerException) ex;
+                if (ex instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(getBrokerResources().getKString(BrokerResources.E_INITING_CLUSTER), ex);
             }
@@ -1042,8 +1042,8 @@ public final class Globals extends CommGlobals {
     public static void applyPoodleFix(Object socket, String caller) {
         javax.net.ssl.SSLServerSocket ssock = null;
         javax.net.ssl.SSLSocket sock = null;
-        if (socket instanceof javax.net.ssl.SSLServerSocket) {
-            ssock = (javax.net.ssl.SSLServerSocket) socket;
+        if (socket instanceof javax.net.ssl.SSLServerSocket serverSocket) {
+            ssock = serverSocket;
         } else {
             sock = (javax.net.ssl.SSLSocket) socket;
         }

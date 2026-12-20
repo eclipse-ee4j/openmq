@@ -52,16 +52,16 @@ public class MessageConvert {
         Message message = null;
 
         // 1. Convert message body
-        if (foreignMessage instanceof TextMessage) {
-            message = convertTextMessage((TextMessage) foreignMessage);
-        } else if (foreignMessage instanceof MapMessage) {
-            message = convertMapMessage((MapMessage) foreignMessage);
-        } else if (foreignMessage instanceof BytesMessage) {
-            message = convertBytesMessage((BytesMessage) foreignMessage);
-        } else if (foreignMessage instanceof ObjectMessage) {
-            message = convertObjectMessage((ObjectMessage) foreignMessage);
-        } else if (foreignMessage instanceof StreamMessage) {
-            message = convertStreamMessage((StreamMessage) foreignMessage);
+        if (foreignMessage instanceof TextMessage textMessage) {
+            message = convertTextMessage(textMessage);
+        } else if (foreignMessage instanceof MapMessage mapMessage) {
+            message = convertMapMessage(mapMessage);
+        } else if (foreignMessage instanceof BytesMessage bytesMessage) {
+            message = convertBytesMessage(bytesMessage);
+        } else if (foreignMessage instanceof ObjectMessage objectMessage) {
+            message = convertObjectMessage(objectMessage);
+        } else if (foreignMessage instanceof StreamMessage streamMessage) {
+            message = convertStreamMessage(streamMessage);
         } else {
             message = new MessageImpl();
         }

@@ -806,14 +806,14 @@ public class ConsumerHandler extends PacketHandler {
             } catch (Exception e3) {
             }
 
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
-            if (e instanceof IOException) {
-                throw (IOException) e;
+            if (e instanceof IOException exception) {
+                throw exception;
             }
-            if (e instanceof SelectorFormatException) {
-                throw (SelectorFormatException) e;
+            if (e instanceof SelectorFormatException exception) {
+                throw exception;
             }
             throw new BrokerException(emsg, e);
         }

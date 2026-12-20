@@ -85,8 +85,8 @@ public class ConnectionManager extends WeakValueHashMap<ConnectionUID, Connectio
         List<Connection> al = getConnectionList(null);
         for (Connection c : al) {
             Object v = c.getClientData(name);
-            if (v != null && value != null && (v instanceof List)) {
-                ((List) v).remove(value);
+            if (v != null && value != null && (v instanceof List list)) {
+                list.remove(value);
             }
         }
     }

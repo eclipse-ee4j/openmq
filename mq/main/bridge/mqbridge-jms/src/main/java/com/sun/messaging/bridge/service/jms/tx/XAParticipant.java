@@ -131,8 +131,8 @@ public class XAParticipant {
             _state = XAState.START_FAILED;
             _logger.log(Level.SEVERE, "start failed from " + this, t);
             String emsg = t.getMessage();
-            if (t instanceof XAException) {
-                emsg = xaEString(((XAException) t).errorCode) + ": " + t.getMessage();
+            if (t instanceof XAException exception) {
+                emsg = xaEString(exception.errorCode) + ": " + t.getMessage();
             }
             ex = new SystemException(emsg + " on start transaction from " + this);
             ex.initCause(t);
@@ -199,8 +199,8 @@ public class XAParticipant {
             _logger.log(Level.SEVERE, "end failed from " + this, t);
             _state = XAState.END_FAILED;
             String emsg = t.getMessage();
-            if (t instanceof XAException) {
-                emsg = xaEString(((XAException) t).errorCode) + ": " + t.getMessage();
+            if (t instanceof XAException exception) {
+                emsg = xaEString(exception.errorCode) + ": " + t.getMessage();
             }
             ex = new SystemException(emsg + " on end transaction from " + this);
             ex.initCause(t);
@@ -292,8 +292,8 @@ public class XAParticipant {
         } catch (Throwable t) { //NOPMD
             _state = XAState.ROLLBACK_FAILED;
             String emsg = t.getMessage();
-            if (t instanceof XAException) {
-                emsg = xaEString(((XAException) t).errorCode) + ": " + t.getMessage();
+            if (t instanceof XAException exception) {
+                emsg = xaEString(exception.errorCode) + ": " + t.getMessage();
             }
             ex = new SystemException(emsg + " on rollback transaction from " + this);
             ex.initCause(t);
@@ -356,12 +356,12 @@ public class XAParticipant {
             }
         } catch (Throwable t) { //NOPMD
             _state = XAState.PREPARE_FAILED;
-            if (t instanceof SystemException) {
-                throw (SystemException) t;
+            if (t instanceof SystemException exception) {
+                throw exception;
             }
             String emsg = t.getMessage();
-            if (t instanceof XAException) {
-                emsg = xaEString(((XAException) t).errorCode) + ": " + t.getMessage();
+            if (t instanceof XAException exception) {
+                emsg = xaEString(exception.errorCode) + ": " + t.getMessage();
             }
             ex = new SystemException(emsg + "on prepare transaction from " + this);
             ex.initCause(t);
@@ -465,8 +465,8 @@ public class XAParticipant {
         } catch (Throwable t) { //NOPMD
             _state = XAState.START_FAILED;
             String emsg = t.getMessage();
-            if (t instanceof XAException) {
-                emsg = xaEString(((XAException) t).errorCode) + ": " + t.getMessage();
+            if (t instanceof XAException exception) {
+                emsg = xaEString(exception.errorCode) + ": " + t.getMessage();
             }
             ex = new SystemException(emsg + " on commit transaction from " + this);
             ex.initCause(t);

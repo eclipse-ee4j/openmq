@@ -32,7 +32,7 @@ class ConnectionMetaDataTest {
         int minorVersion = cmdi.getJMSMinorVersion();
         String version = cmdi.getJMSVersion();
 
-        assertEquals(String.format("%d.%d", majorVersion, minorVersion), version);
+        assertEquals("%d.%d".formatted(majorVersion, minorVersion), version);
     }
 
     private static ConnectionMetaData makeConnectionMetaData() {

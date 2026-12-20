@@ -205,8 +205,8 @@ public class JMSObjFactory {
          * Copy the properties from old object to new object. Then set the new specified props into the new object. XXX REVISIT
          * - What if oldObj is not instance of AdministeredObject??
          */
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -221,8 +221,8 @@ public class JMSObjFactory {
          * Copy the properties from old object to new object. Then set the new specified props into the new object. XXX REVISIT
          * - What if oldObj is not instance of AdministeredObject??
          */
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -234,8 +234,8 @@ public class JMSObjFactory {
 
         newObj = new com.sun.messaging.TopicConnectionFactory();
 
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -247,8 +247,8 @@ public class JMSObjFactory {
 
         newObj = new com.sun.messaging.XATopicConnectionFactory();
 
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -260,8 +260,8 @@ public class JMSObjFactory {
 
         newObj = new com.sun.messaging.QueueConnectionFactory();
 
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -273,8 +273,8 @@ public class JMSObjFactory {
 
         newObj = new com.sun.messaging.ConnectionFactory();
 
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -286,8 +286,8 @@ public class JMSObjFactory {
 
         newObj = new com.sun.messaging.XAQueueConnectionFactory();
 
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);
@@ -299,8 +299,8 @@ public class JMSObjFactory {
 
         newObj = new com.sun.messaging.XAConnectionFactory();
 
-        if (oldObj instanceof AdministeredObject) {
-            updateAdministeredObject((AdministeredObject) oldObj, newObj, objProps, readOnlyValue);
+        if (oldObj instanceof AdministeredObject object) {
+            updateAdministeredObject(object, newObj, objProps, readOnlyValue);
         }
 
         return (newObj);

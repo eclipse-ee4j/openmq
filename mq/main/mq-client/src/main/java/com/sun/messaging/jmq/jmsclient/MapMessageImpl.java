@@ -303,8 +303,8 @@ public class MapMessageImpl extends MessageImpl implements MapMessage {
         Object obj = mapMessage.get(name);
         if (obj == null) {
             return null;
-        } else if (obj instanceof byte[]) {
-            return (byte[]) obj;
+        } else if (obj instanceof byte[] bytes) {
+            return bytes;
         } else {
             String errorString = AdministeredObject.cr.getKString(ClientResources.X_MESSAGE_FORMAT);
 

@@ -148,12 +148,12 @@ public class TransactionList implements ClusterListener, PartitionListener {
         }
         try {
 
-            if (Globals.isNewTxnLogEnabled() || ((pstore instanceof TxnLoggingStore) && ((TxnLoggingStore) pstore).isTxnConversionRequired())) {
+            if (Globals.isNewTxnLogEnabled() || ((pstore instanceof TxnLoggingStore store) && store.isTxnConversionRequired())) {
                 // start replaying the transaction log, if present
                 ((TxnLoggingStore) pstore).init();
             }
-            if ((pstore instanceof TxnLoggingStore) && ((TxnLoggingStore) pstore).isTxnConversionRequired()) {
-                ((TxnLoggingStore) pstore).convertTxnFormats(this);
+            if ((pstore instanceof TxnLoggingStore store) && store.isTxnConversionRequired()) {
+                store.convertTxnFormats(this);
             } else {
                 if (!Globals.isNewTxnLogEnabled()) {
                     loadTransactions();

@@ -40,8 +40,8 @@ public class ReplicationGroupInfoHandler extends GPacketHandler {
             } catch (Exception e) {
                 Object[] args = { ProtocolGlobals.getPacketTypeDisplayString(pkt.getType()), sender, e.getMessage() };
                 boolean logged = false;
-                if (e instanceof BrokerException) {
-                    if (((BrokerException) e).getStatusCode() == Status.NOT_ALLOWED) {
+                if (e instanceof BrokerException exception) {
+                    if (exception.getStatusCode() == Status.NOT_ALLOWED) {
                         logger.log(logger.WARNING, br.getKString(br.E_CLUSTER_PROCESS_PACKET_FROM_BROKER_FAIL, args));
                         logged = true;
                     }

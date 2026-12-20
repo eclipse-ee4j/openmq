@@ -138,9 +138,9 @@ public class ExceptionHandler {
         /**
          * in case we caught a JMSException, just propagate.
          */
-        if ((source instanceof JMSException) && ((JMSException) source).getErrorCode() != null) {
+        if ((source instanceof JMSException exception) && exception.getErrorCode() != null) {
             // throw (JMSException)source;
-            throwJMSException((JMSException) source);
+            throwJMSException(exception);
         }
 
         /**
@@ -186,8 +186,8 @@ public class ExceptionHandler {
      */
     public static void handleException(Exception source, String errorCode) throws JMSException {
 
-        if ((source instanceof JMSException) && ((JMSException) source).getErrorCode() != null) {
-            throwJMSException((JMSException) source);
+        if ((source instanceof JMSException exception) && exception.getErrorCode() != null) {
+            throwJMSException(exception);
         }
         handleException(source, getJMSException(source, errorCode));
     }
@@ -336,15 +336,15 @@ public class ExceptionHandler {
 
         // if it is a Loggable type, check the log state. Otherwise,
         // just log the exception.
-        if (e instanceof Loggable) {
+        if (e instanceof Loggable loggable) {
 
-            if (((Loggable) e).getLogState()) {
+            if (loggable.getLogState()) {
                 // if logged, set isLoggable to false so that it does not get
                 // logged.
                 isLoggable = false;
             } else {
                 // set log state to true so that it only get log once.
-                ((Loggable) e).setLogState(true);
+                loggable.setLogState(true);
             }
         }
 

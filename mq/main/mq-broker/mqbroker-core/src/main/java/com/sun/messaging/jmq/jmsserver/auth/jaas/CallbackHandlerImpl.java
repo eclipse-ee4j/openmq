@@ -69,50 +69,44 @@ public class CallbackHandlerImpl implements CallbackHandler {
 
         for (int i = 0; i < callbacks.length; i++) {
 
-            if (callbacks[i] instanceof LanguageCallback) {
-                LanguageCallback cb = (LanguageCallback) callbacks[i];
+            if (callbacks[i] instanceof LanguageCallback cb) {
                 if (DEBUG) {
                     logger.log(logger.INFO, "JAAS CallbackHander handle LanguageCallback -" + " returning " + rb.getLocale());
                 }
                 cb.setLocale(rb.getLocale());
                 continue;
             }
-            if (callbacks[i] instanceof NameCallback) {
+            if (callbacks[i] instanceof NameCallback cb) {
                 if (userName == null) {
                     String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_JAAS_CALLBACK_HANDLER_NOT_INITIALIZED, "NameCallback");
                     logger.log(logger.ERROR, emsg);
                     throw new UnsupportedCallbackException(callbacks[i], emsg);
                 }
-                NameCallback cb = (NameCallback) callbacks[i];
                 if (DEBUG) {
                     logger.log(logger.INFO,
-                            "JAAS CallbackHander handle NameCallback prompt: " + ((NameCallback) callbacks[i]).getPrompt() + " - returning " + userName);
+                            "JAAS CallbackHander handle NameCallback prompt: " + cb.getPrompt() + " - returning " + userName);
                 }
                 cb.setName(userName);
                 continue;
             }
-            if (callbacks[i] instanceof PasswordCallback) {
+            if (callbacks[i] instanceof PasswordCallback cb) {
                 if (password == null) {
                     String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_JAAS_CALLBACK_HANDLER_NOT_INITIALIZED, "PasswordCallback");
                     logger.log(logger.ERROR, emsg);
                     throw new UnsupportedCallbackException(callbacks[i], emsg);
                 }
-
-                PasswordCallback cb = (PasswordCallback) callbacks[i];
                 if (DEBUG) {
                     logger.log(logger.INFO, "JAAS CallbackHander handle PasswordCallback [" + cb.getClass().getName() + "] prompt:" + cb.getPrompt());
                 }
                 cb.setPassword(password.toCharArray());
                 continue;
             }
-            if (callbacks[i] instanceof TextInputCallback) {
+            if (callbacks[i] instanceof TextInputCallback cb) {
                 if (authProps == null) {
                     String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_JAAS_CALLBACK_HANDLER_NOT_INITIALIZED, "TextInputCallback");
                     logger.log(logger.ERROR, emsg);
                     throw new UnsupportedCallbackException(callbacks[i], emsg);
                 }
-
-                TextInputCallback cb = (TextInputCallback) callbacks[i];
                 String text = null;
                 if (cb.getPrompt().equals(AccessController.PROP_AUTHENTICATION_TYPE)) {
                     text = authProps.getProperty(AccessController.PROP_AUTHENTICATION_TYPE);
@@ -132,14 +126,13 @@ public class CallbackHandlerImpl implements CallbackHandler {
                 }
                 if (DEBUG) {
                     logger.log(logger.INFO,
-                            "JAAS CallbackHander handle TextInputCallback prompt: " + ((TextInputCallback) callbacks[i]).getPrompt() + " - returning " + text);
+                            "JAAS CallbackHander handle TextInputCallback prompt: " + cb.getPrompt() + " - returning " + text);
                 }
                 cb.setText(text);
                 continue;
             }
-            if (callbacks[i] instanceof TextOutputCallback) {
+            if (callbacks[i] instanceof TextOutputCallback cb) {
                 int level = logger.OFF;
-                TextOutputCallback cb = (TextOutputCallback) callbacks[i];
 
                 switch (cb.getMessageType()) {
                 case TextOutputCallback.INFORMATION:

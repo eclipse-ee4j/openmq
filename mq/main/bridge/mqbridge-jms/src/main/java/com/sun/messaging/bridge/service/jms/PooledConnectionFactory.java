@@ -122,8 +122,8 @@ public class PooledConnectionFactory implements Runnable {
 
         PooledConnection pconn = null;
         if (c != null) {
-            if (c instanceof XAConnection) {
-                pconn = new PooledXAConnectionImpl((XAConnection) c);
+            if (c instanceof XAConnection connection) {
+                pconn = new PooledXAConnectionImpl(connection);
             } else {
                 pconn = new PooledConnectionImpl(c);
             }
@@ -145,8 +145,8 @@ public class PooledConnectionFactory implements Runnable {
                 } finally {
                     _notifier.removeEventListener(l);
                 }
-                if (cn instanceof XAConnection) {
-                    pconn = new PooledXAConnectionImpl((XAConnection) cn);
+                if (cn instanceof XAConnection connection) {
+                    pconn = new PooledXAConnectionImpl(connection);
                 } else {
                     pconn = new PooledConnectionImpl(cn);
                 }

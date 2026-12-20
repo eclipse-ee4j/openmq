@@ -2142,8 +2142,7 @@ public class MessageImpl implements jakarta.jms.Message, com.sun.messaging.jms.M
     @SuppressWarnings("IfChainToSwitch")
     public static <T> T _getBody(Message message, Class<T> c) throws JMSException {
 
-        if (message instanceof TextMessage) {
-            TextMessage textMessage = (TextMessage) message;
+        if (message instanceof TextMessage textMessage) {
             String payload = textMessage.getText();
             if (payload == null) {
                 return null;
@@ -2156,8 +2155,7 @@ public class MessageImpl implements jakarta.jms.Message, com.sun.messaging.jms.M
                 MessageFormatException mfre = new com.sun.messaging.jms.MessageFormatException(errorString, ClientResources.X_BODY_CLASS_INVALID);
                 ExceptionHandler.throwJMSException(mfre);
             }
-        } else if (message instanceof ObjectMessage) {
-            ObjectMessage objectMessage = (ObjectMessage) message;
+        } else if (message instanceof ObjectMessage objectMessage) {
             Serializable payload = objectMessage.getObject();
             if (payload == null) {
                 return null;
@@ -2170,8 +2168,7 @@ public class MessageImpl implements jakarta.jms.Message, com.sun.messaging.jms.M
                 MessageFormatException mfre = new com.sun.messaging.jms.MessageFormatException(errorString, ClientResources.X_BODY_CLASS_INVALID);
                 ExceptionHandler.throwJMSException(mfre);
             }
-        } else if (message instanceof BytesMessage) {
-            BytesMessage bytesMessage = (BytesMessage) message;
+        } else if (message instanceof BytesMessage bytesMessage) {
             bytesMessage.reset();
             long numBytes = bytesMessage.getBodyLength();
             if (numBytes == 0) {
@@ -2188,8 +2185,7 @@ public class MessageImpl implements jakarta.jms.Message, com.sun.messaging.jms.M
                 MessageFormatException mfre = new com.sun.messaging.jms.MessageFormatException(errorString, ClientResources.X_BODY_CLASS_INVALID);
                 ExceptionHandler.throwJMSException(mfre);
             }
-        } else if (message instanceof MapMessage) {
-            MapMessage mapMessage = (MapMessage) message;
+        } else if (message instanceof MapMessage mapMessage) {
             if (!mapMessage.getMapNames().hasMoreElements()) {
                 return null;
             }

@@ -39,8 +39,7 @@ public class SelectorFilter {
         if (selector == null) {
             return false;
         }
-        if (o instanceof PacketReference) {
-            PacketReference ref = (PacketReference) o;
+        if (o instanceof PacketReference ref) {
             Map props = null;
             Map headers = null;
             try {

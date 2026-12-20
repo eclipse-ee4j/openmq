@@ -112,8 +112,7 @@ public class TransactionAcknowledgement implements Externalizable {
 
     @Override
     public boolean equals(Object o) {
-        if (o instanceof TransactionAcknowledgement) {
-            TransactionAcknowledgement that = (TransactionAcknowledgement) o;
+        if (o instanceof TransactionAcknowledgement that) {
             if (this.sysid.equals(that.sysid) && this.iid.equals(that.iid)) {
                 return true;
             }

@@ -72,8 +72,8 @@ public class MessageManagerConfig extends MQMBeanReadWrite {
 
         } catch (Exception e) {
             boolean logstack = true;
-            if (e instanceof BrokerException) {
-                int status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                int status = exception.getStatusCode();
                 if (status == Status.NOT_ALLOWED || status == Status.NOT_FOUND || status == Status.CONFLICT || status == Status.BAD_REQUEST) {
                     logstack = false;
                 }
@@ -107,8 +107,8 @@ public class MessageManagerConfig extends MQMBeanReadWrite {
             newMsgID = hd.replaceMessage(messageID, destinationName, messageBody, destinationType.equals(DestinationType.QUEUE));
         } catch (Exception e) {
             boolean logstack = true;
-            if (e instanceof BrokerException) {
-                int status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                int status = exception.getStatusCode();
                 if (status == Status.NOT_ALLOWED || status == Status.NOT_FOUND || status == Status.CONFLICT || status == Status.BAD_REQUEST) {
                     logstack = false;
                 }

@@ -411,8 +411,7 @@ public class ClusterConsumerInfo {
         boolean jmsshare = false;
         String ndsubname = null;
 
-        if (consumer instanceof Subscription) {
-            Subscription s = (Subscription) consumer;
+        if (consumer instanceof Subscription s) {
             maxcnt = s.getMaxNumActiveConsumers();
             setMaxCnt = true;
             jmsshare = s.getJMSShared();

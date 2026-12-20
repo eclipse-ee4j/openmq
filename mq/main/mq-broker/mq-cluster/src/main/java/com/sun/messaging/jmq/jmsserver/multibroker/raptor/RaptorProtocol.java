@@ -969,8 +969,8 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
         } catch (Exception e) {
             status = Status.ERROR;
             reason = e.getMessage();
-            if (e instanceof BrokerException) {
-                status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
             logger.logStack(logger.WARNING, e.getMessage(), e);
         }
@@ -1623,9 +1623,9 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
         } catch (Exception e) {
             String emsg = br.getKString(br.E_CHANGE_MASTER_BROKER_FAIL, e.getMessage());
             logger.logStack(logger.ERROR, emsg, e);
-            if (e instanceof BrokerException) {
-                ((BrokerException) e).overrideStatusCode(Status.PRECONDITION_FAILED);
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                exception.overrideStatusCode(Status.PRECONDITION_FAILED);
+                throw exception;
             }
             throw new BrokerException(emsg, e, Status.PRECONDITION_FAILED);
         }
@@ -1636,9 +1636,9 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
             } catch (Exception e) {
                 String emsg = br.getKString(br.E_CHANGE_MASTER_BROKER_FAIL, e.getMessage());
                 logger.logStack(logger.ERROR, emsg, e);
-                if (e instanceof BrokerException) {
-                    ((BrokerException) e).overrideStatusCode(Status.PRECONDITION_FAILED);
-                    throw (BrokerException) e;
+                if (e instanceof BrokerException exception) {
+                    exception.overrideStatusCode(Status.PRECONDITION_FAILED);
+                    throw exception;
                 }
                 throw new BrokerException(emsg, e, Status.PRECONDITION_FAILED);
             }
@@ -1650,9 +1650,9 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
             } catch (Exception e) {
                 String emsg = br.getKString(br.E_CHANGE_MASTER_BROKER_FAIL, e.getMessage());
                 logger.logStack(logger.ERROR, emsg, e);
-                if (e instanceof BrokerException) {
-                    ((BrokerException) e).overrideStatusCode(Status.ERROR);
-                    throw (BrokerException) e;
+                if (e instanceof BrokerException exception) {
+                    exception.overrideStatusCode(Status.ERROR);
+                    throw exception;
                 }
                 throw new BrokerException(emsg, e, Status.ERROR);
             }
@@ -2646,8 +2646,8 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
                     throw e1;
                 }
             }
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e, Status.ERROR);
         } finally {
@@ -2761,8 +2761,8 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
         }
 
         Subscription sub = null;
-        if (interest instanceof Subscription) {
-            sub = (Subscription) interest;
+        if (interest instanceof Subscription subscription) {
+            sub = subscription;
         } else {
             sub = interest.getSubscription();
         }
@@ -2879,7 +2879,7 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
                     continue;
                 }
                 if (((resowner.getClass() == owner.getClass()) && resowner.equals(owner))
-                        || ((resowner instanceof List) && ((List) resowner).contains(owner))) {
+                        || ((resowner instanceof List list) && list.contains(owner))) {
                     tmpList.add(resId);
                 }
             }
@@ -3141,8 +3141,8 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
         } catch (Exception e) {
             logger.log(Logger.WARNING, br.getKString(br.W_CLUSTER_BROADCAST_FAIL,
                     ProtocolGlobals.getPacketTypeDisplayString(gp.getType()) + "[" + res.getResId() + "]", e.getMessage()), e);
-            if (e instanceof HandshakeInProgressException) {
-                throw (HandshakeInProgressException) e;
+            if (e instanceof HandshakeInProgressException exception) {
+                throw exception;
             }
         }
     }
@@ -3447,8 +3447,8 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
         } catch (Exception e) {
             reason = e.getMessage();
             status = ProtocolGlobals.G_EVENT_LOG_FAILURE;
-            if (e instanceof BrokerException) {
-                status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
             if (nologstack) {
                 logger.log(logger.ERROR, e.getMessage(), e);
@@ -3865,8 +3865,8 @@ public class RaptorProtocol implements Protocol, PartitionListener, StoreSession
             Consumer c = Consumer.getConsumer(intid);
             if (c != null) {
                 cb.interestRemoved(c, null, false);
-                if (c instanceof Subscription) {
-                    cb.unsubscribe((Subscription) c);
+                if (c instanceof Subscription subscription) {
+                    cb.unsubscribe(subscription);
                 }
                 if (DEBUG) {
                     logger.log(logger.INFO, "Removed stale subscription : " + c);

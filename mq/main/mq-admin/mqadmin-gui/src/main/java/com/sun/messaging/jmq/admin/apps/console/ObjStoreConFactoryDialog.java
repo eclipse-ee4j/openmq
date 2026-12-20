@@ -288,8 +288,8 @@ public class ObjStoreConFactoryDialog extends AdminDialog {
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
 
-        if (source instanceof JComboBox) {
-            doComboBox((JComboBox) source);
+        if (source instanceof JComboBox box) {
+            doComboBox(box);
         } else {
             super.actionPerformed(e);
         }
@@ -304,28 +304,28 @@ public class ObjStoreConFactoryDialog extends AdminDialog {
 
     protected void setValue(JComponent c, String propType, String value) {
 
-        if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LIST) && c instanceof JComboBox) {
+        if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LIST) && c instanceof JComboBox box1) {
 
-            ((JComboBox) c).setSelectedItem(value);
+            box1.setSelectedItem(value);
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_STRING) && c instanceof JTextField) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_STRING) && c instanceof JTextField field2) {
 
-            ((JTextField) c).setText(value);
+            field2.setText(value);
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_INTEGER) && c instanceof JTextField) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_INTEGER) && c instanceof JTextField field1) {
 
-            ((JTextField) c).setText(value);
+            field1.setText(value);
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LONG) && c instanceof JTextField) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LONG) && c instanceof JTextField field) {
 
-            ((JTextField) c).setText(value);
+            field.setText(value);
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_BOOLEAN) && c instanceof JCheckBox) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_BOOLEAN) && c instanceof JCheckBox box) {
 
             if (value.equalsIgnoreCase("true")) {
-                ((JCheckBox) c).setSelected(true);
+                box.setSelected(true);
             } else {
-                ((JCheckBox) c).setSelected(false);
+                box.setSelected(false);
             }
 
         } else {
@@ -337,25 +337,25 @@ public class ObjStoreConFactoryDialog extends AdminDialog {
 
         String value = "";
 
-        if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LIST) && c instanceof JComboBox) {
+        if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LIST) && c instanceof JComboBox box1) {
 
-            value = (String) ((JComboBox) c).getSelectedItem();
+            value = (String) box1.getSelectedItem();
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_STRING) && c instanceof JTextField) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_STRING) && c instanceof JTextField field2) {
 
-            value = ((JTextField) c).getText();
+            value = field2.getText();
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_INTEGER) && c instanceof JTextField) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_INTEGER) && c instanceof JTextField field1) {
 
-            value = ((JTextField) c).getText();
+            value = field1.getText();
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LONG) && c instanceof JTextField) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_LONG) && c instanceof JTextField field) {
 
-            value = ((JTextField) c).getText();
+            value = field.getText();
 
-        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_BOOLEAN) && c instanceof JCheckBox) {
+        } else if (propType.equals(AdministeredObject.AO_PROPERTY_TYPE_BOOLEAN) && c instanceof JCheckBox box) {
 
-            if (((JCheckBox) c).isSelected()) {
+            if (box.isSelected()) {
                 value = "true";
             } else {
                 value = "false";

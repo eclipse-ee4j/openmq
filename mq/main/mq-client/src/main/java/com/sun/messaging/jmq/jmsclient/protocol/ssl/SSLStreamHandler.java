@@ -96,7 +96,7 @@ public class SSLStreamHandler implements StreamHandler, PropertyOwner {
                 return ("7676");
             } else {
                 if (ConnectionConfiguration.imqSSLProviderClassname.equals(propname)) {
-                    return "com.sun.net.ssl.internal.ssl.Provider";
+                    return "SunJSSE";
                 } else {
                     if (ConnectionConfiguration.imqSSLIsHostTrusted.equals(propname)) {
                         return "false"; // TCR#3 default to false

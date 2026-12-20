@@ -437,8 +437,8 @@ public class ReadChannel implements PacketDispatcher, Runnable {
 
             Object obj = it.next();
 
-            if (obj instanceof Hashtable) {
-                prop = (Hashtable) obj;
+            if (obj instanceof Hashtable hashtable) {
+                prop = hashtable;
 
                 isLocal = isLocalBroker(prop);
 
@@ -895,12 +895,10 @@ public class ReadChannel implements PacketDispatcher, Runnable {
             // add consumer to session table
             SessionImpl session = null;
             if (pkt.getPacketType() == PacketType.ADD_CONSUMER_REPLY) {
-                if (consumer instanceof TopicSubscriberImpl) {
-                    TopicSubscriberImpl ts = (TopicSubscriberImpl) consumer;
+                if (consumer instanceof TopicSubscriberImpl ts) {
                     session = ts.getSession();
                     session.addMessageConsumer((MessageConsumerImpl) consumer);
-                } else if (consumer instanceof QueueReceiverImpl) {
-                    QueueReceiverImpl qr = (QueueReceiverImpl) consumer;
+                } else if (consumer instanceof QueueReceiverImpl qr) {
                     session = qr.getSession();
                     session.addMessageConsumer((MessageConsumerImpl) consumer);
                 }
@@ -1018,8 +1016,8 @@ public class ReadChannel implements PacketDispatcher, Runnable {
                      *
                      * Note: flow control has no effect on browser consumer.
                      */
-                    if (consumer instanceof BrowserConsumer) {
-                        deliverToBrowserConsumer((BrowserConsumer) consumer, pkt);
+                    if (consumer instanceof BrowserConsumer browserConsumer) {
+                        deliverToBrowserConsumer(browserConsumer, pkt);
                     } else {
                         sessionQ.enqueueNotify(pkt);
                     }

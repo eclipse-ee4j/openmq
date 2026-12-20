@@ -159,8 +159,7 @@ public class IMQEmbeddedConnection extends IMQIPConnection implements DirectBrok
         // get and fill packet
         try {
             Object o = inputQueue.take();
-            if (o instanceof EOF) {
-                EOF eof = (EOF) o;
+            if (o instanceof EOF eof) {
                 throw new IOException("Connection has been closed:" + eof.getReason());
             }
             Packet newp = (Packet) o; // note of type ReadWritePacket

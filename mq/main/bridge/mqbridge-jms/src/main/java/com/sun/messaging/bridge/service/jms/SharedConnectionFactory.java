@@ -114,8 +114,8 @@ public class SharedConnectionFactory implements Runnable {
             throw new JMSException(_jbr.getString(_jbr.X_SHARED_CF_CLOSED, this.toString()));
         }
         if (c != null) {
-            if (c instanceof XAConnection) {
-                _conn = new SharedXAConnectionImpl((XAConnection) c);
+            if (c instanceof XAConnection connection) {
+                _conn = new SharedXAConnectionImpl(connection);
             } else {
                 _conn = new SharedConnectionImpl(c);
             }

@@ -343,8 +343,8 @@ public class ChangeRecord {
         } catch (Throwable t) { //NOPMD
             Globals.getLogger().logStack(Logger.ERROR, Globals.getBrokerResources().getKString(BrokerResources.E_FAIL_PROCESS_SHARECC_RECORDS, t.getMessage()),
                     t);
-            if (t instanceof BrokerException) {
-                throw (BrokerException) t;
+            if (t instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(t.getMessage(), t);
         }

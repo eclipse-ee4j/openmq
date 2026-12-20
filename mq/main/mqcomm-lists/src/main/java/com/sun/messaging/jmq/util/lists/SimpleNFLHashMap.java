@@ -230,8 +230,8 @@ public class SimpleNFLHashMap<K, V> extends HashMap<K, V> implements EventBroadc
             throw new ClassCastException("Unable to add object not of" + " type Sized when maxByteSize has been set");
         }
         long objsize = 0;
-        if (value instanceof Sized) {
-            objsize = ((Sized) value).byteSize();
+        if (value instanceof Sized sized) {
+            objsize = sized.byteSize();
         }
 
         long oldBytes = 0;
@@ -273,8 +273,8 @@ public class SimpleNFLHashMap<K, V> extends HashMap<K, V> implements EventBroadc
             }
             ret = super.put(key, value);
 
-            if (ret instanceof Sized) { // replaced
-                bytes -= ((Sized) ret).byteSize();
+            if (ret instanceof Sized sized) { // replaced
+                bytes -= sized.byteSize();
             }
         }
 
@@ -423,8 +423,8 @@ public class SimpleNFLHashMap<K, V> extends HashMap<K, V> implements EventBroadc
                 return null;
             }
 
-            if (value instanceof Sized) {
-                objsize = ((Sized) value).byteSize();
+            if (value instanceof Sized sized) {
+                objsize = sized.byteSize();
             }
             oldBytes = bytes;
             oldSize = size() + 1;
@@ -829,8 +829,7 @@ public class SimpleNFLHashMap<K, V> extends HashMap<K, V> implements EventBroadc
 
         @Override
         public boolean equals(Object o) {
-            if (o instanceof Map.Entry) {
-                Map.Entry me = (Map.Entry) o;
+            if (o instanceof Map.Entry me) {
                 return (me.getKey() == key || (key != null && key.equals(me.getKey())))
                         && (me.getValue() == value || (value != null && value.equals(me.getValue())));
             }

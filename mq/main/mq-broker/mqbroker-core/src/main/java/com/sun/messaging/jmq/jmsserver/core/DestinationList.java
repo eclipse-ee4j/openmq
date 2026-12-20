@@ -669,8 +669,8 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
                         String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_REPAIR_CORRUPTED_MSGID_IN_STORE, args);
                         Globals.getLogger().logStack(Logger.ERROR, emsg, ee);
 
-                        if (cause instanceof InvalidPacketException) {
-                            handleInvalidPacket(sysidstr, duidstr, emsg, (InvalidPacketException) cause, ps);
+                        if (cause instanceof InvalidPacketException exception) {
+                            handleInvalidPacket(sysidstr, duidstr, emsg, exception, ps);
                             itr.remove();
                             continue;
                         } else {
@@ -763,8 +763,8 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
         } catch (Exception e) {
             String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_PERSIST_MESSAGE_REMOVE_FAILED, sysidstr);
             Globals.getLogger().logStack(Logger.ERROR, emsg, e);
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(emsg, e);
         }
@@ -837,12 +837,12 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
                 p = storep.getMessage(dUID, msgID);
             } catch (BrokerException ex) {
                 Throwable cause = ex.getCause();
-                if (cause instanceof InvalidPacketException) {
+                if (cause instanceof InvalidPacketException exception) {
                     String[] args = { msgID, dst, cause.toString() };
                     String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_MSG_CORRUPTED_IN_STORE, args);
                     logger.logStack(Logger.ERROR, emsg, ex);
 
-                    handleInvalidPacket(msgID, dst, emsg, (InvalidPacketException) cause, storep);
+                    handleInvalidPacket(msgID, dst, emsg, exception, storep);
                     itr.remove();
                     continue;
                 }
@@ -1945,11 +1945,11 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
 
         ConnectionUID uid = null;
         boolean remote = false;
-        if (from instanceof ConnectionUID) {
-            uid = (ConnectionUID) from;
+        if (from instanceof ConnectionUID iD) {
+            uid = iD;
         }
-        if (from instanceof BrokerAddress) {
-            remote = ((BrokerAddress) from).equals(Globals.getMyAddress());
+        if (from instanceof BrokerAddress address) {
+            remote = address.equals(Globals.getMyAddress());
         }
 
         Destination[] ret = null;
@@ -2193,9 +2193,8 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
                     Iterator itr = cons.iterator();
                     while (itr.hasNext()) {
                         Consumer c = (Consumer) itr.next();
-                        if (c instanceof Subscription && ((Subscription) c).isDurable()) {
+                        if (c instanceof Subscription s && s.isDurable()) {
                             destroyDurables = true;
-                            Subscription s = (Subscription) c;
                             if (s.isActive()) {
                                 csize += s.getActiveSubscriberCnt();
                             }
@@ -2384,8 +2383,8 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
 
     public static void doCheckpoint(PartitionedStore ps, boolean sync) {
         if (ps != null) {
-            if (ps instanceof TxnLoggingStore) {
-                ((TxnLoggingStore) ps).doCheckpoint(sync);
+            if (ps instanceof TxnLoggingStore store) {
+                store.doCheckpoint(sync);
             }
             return;
         }
@@ -2396,9 +2395,9 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
         Iterator<PartitionedStore> itr = stores.iterator();
         while (itr.hasNext()) {
             ps = itr.next();
-            if (ps instanceof TxnLoggingStore) {
+            if (ps instanceof TxnLoggingStore store) {
                 Globals.getLogger().log(Logger.INFO, Globals.getBrokerResources().getKString(BrokerResources.I_CHECKPOINT_BROKER + "[" + ps + "]"));
-                ((TxnLoggingStore) ps).doCheckpoint(sync);
+                store.doCheckpoint(sync);
             }
         }
     }
@@ -3214,7 +3213,7 @@ public final class DestinationList implements ConnToPartitionStrategyContext {
                 try {
                     Globals.getClusterBroadcast().notifyPartitionArrival(partitionID, brokerID);
                 } catch (Exception e) {
-                    if (e instanceof BrokerException && ((BrokerException) e).getStatusCode() == Status.NOT_FOUND) {
+                    if (e instanceof BrokerException exception && exception.getStatusCode() == Status.NOT_FOUND) {
                         Globals.getLogger().log(Logger.INFO, e.getMessage());
                     } else {
                         Globals.getLogger().logStack(Logger.WARNING, e.getMessage(), e);

@@ -175,8 +175,8 @@ public class MetricManager implements ConfigListener {
                 Service svc = con.getService();
                 // See if connection belongs to the service
                 if (serviceName == null || serviceName.equals(svc.getName())) {
-                    if (con instanceof IMQConnection) {
-                        totals.update(((IMQConnection) con).getMetricCounters());
+                    if (con instanceof IMQConnection connection) {
+                        totals.update(connection.getMetricCounters());
                     }
                     n++;
                 }
@@ -200,10 +200,10 @@ public class MetricManager implements ConfigListener {
 
         while (iter != null && iter.hasNext()) {
             svc = sm.getService((String) iter.next());
-            if (svc instanceof IMQService) {
-                totals.threadsActive += ((IMQService) svc).getActiveThreadpool();
-                totals.threadsHighWater += ((IMQService) svc).getMaxThreadpool();
-                totals.threadsLowWater += ((IMQService) svc).getMinThreadpool();
+            if (svc instanceof IMQService service) {
+                totals.threadsActive += service.getActiveThreadpool();
+                totals.threadsHighWater += service.getMaxThreadpool();
+                totals.threadsLowWater += service.getMinThreadpool();
             }
         }
 

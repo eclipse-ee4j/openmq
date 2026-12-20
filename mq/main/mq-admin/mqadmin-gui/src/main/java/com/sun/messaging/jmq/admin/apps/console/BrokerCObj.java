@@ -233,8 +233,8 @@ public class BrokerCObj extends BrokerAdminCObj {
          */
         for (java.util.Enumeration e = bSvcListCObj.children(); e.hasMoreElements();) {
             ConsoleObj node = (ConsoleObj) e.nextElement();
-            if (node instanceof BrokerServiceCObj) {
-                ServiceInfo svcInfo = ((BrokerServiceCObj) node).getServiceInfo();
+            if (node instanceof BrokerServiceCObj obj) {
+                ServiceInfo svcInfo = obj.getServiceInfo();
                 if (svcInfo != null && svcInfo.type != ServiceType.ADMIN && svcInfo.state == ServiceState.RUNNING) {
                     answer = true;
                     break;
@@ -253,8 +253,8 @@ public class BrokerCObj extends BrokerAdminCObj {
          */
         for (java.util.Enumeration e = bSvcListCObj.children(); e.hasMoreElements();) {
             ConsoleObj node = (ConsoleObj) e.nextElement();
-            if (node instanceof BrokerServiceCObj) {
-                ServiceInfo svcInfo = ((BrokerServiceCObj) node).getServiceInfo();
+            if (node instanceof BrokerServiceCObj obj) {
+                ServiceInfo svcInfo = obj.getServiceInfo();
                 if (svcInfo != null && svcInfo.type != ServiceType.ADMIN && svcInfo.state == ServiceState.PAUSED) {
                     answer = true;
                     break;

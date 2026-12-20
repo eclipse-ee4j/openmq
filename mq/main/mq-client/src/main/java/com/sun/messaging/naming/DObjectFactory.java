@@ -72,8 +72,7 @@ public abstract class DObjectFactory extends AdministeredObjectFactory {
     @Override
     public Object getObjectInstance(Object obj, Name name, Context ctx, Hashtable env) throws Exception {
 
-        if (obj instanceof Reference) {
-            Reference ref = (Reference) obj;
+        if (obj instanceof Reference ref) {
             String refClassName;
             refClassName = ref.getClassName();
             Destination destObj = null;

@@ -93,9 +93,8 @@ public class GetClusterHandler extends AdminCmdHandler {
          */
         h.put("Version", String.valueOf(cb.getVersion()));
 
-        if (cb instanceof HAClusteredBroker) {
+        if (cb instanceof HAClusteredBroker hcb) {
             try {
-                HAClusteredBroker hcb = (HAClusteredBroker) cb;
                 h.put(BrokerClusterInfo.STATUS_TIMESTAMP, Long.valueOf(hcb.getHeartbeat()));
                 String tk = hcb.getTakeoverBroker();
                 if (tk != null) {

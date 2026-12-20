@@ -157,8 +157,8 @@ public class ClusterImpl implements Cluster, ClusterListener {
             Broker.getBroker().exit(1, br.getString(br.E_BADADDRESS_CLUSTER_SERVICE, ClusterManager.HOST_PROPERTY, e.getMessage()),
                     BrokerEvent.Type.FATAL_ERROR);
 
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             BrokerException be = new BrokerException(e.getMessage());
             be.initCause(e);
@@ -185,8 +185,8 @@ public class ClusterImpl implements Cluster, ClusterListener {
             Broker.getBroker().exit(1, br.getString(br.E_BADADDRESS_PORTMAPPER_FOR_CLUSTER, PortMapper.HOSTNAME_PROPERTY, e.getMessage()),
                     BrokerEvent.Type.FATAL_ERROR);
 
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             BrokerException be = new BrokerException(e.getMessage());
             be.initCause(e);
@@ -212,8 +212,8 @@ public class ClusterImpl implements Cluster, ClusterListener {
             }
             Broker.getBroker().exit(1, br.getString(br.E_BADADDRESS_THIS_BROKER, e.getMessage()), BrokerEvent.Type.FATAL_ERROR);
 
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             BrokerException be = new BrokerException(e.getMessage());
             be.initCause(e);
@@ -552,8 +552,8 @@ public class ClusterImpl implements Cluster, ClusterListener {
         BrokerAddressImpl remote = null;
         try {
             Object o = BrokerLink.consumeLinkInit(conn, null, this, true);
-            if (o instanceof BrokerAddressImpl) {
-                remote = (BrokerAddressImpl) o;
+            if (o instanceof BrokerAddressImpl impl) {
+                remote = impl;
             } else if (o == null) {
                 return;
             } else {
@@ -982,8 +982,8 @@ public class ClusterImpl implements Cluster, ClusterListener {
 
         } catch (Exception e) {
             logger.logStack(logger.ERROR, e.getMessage(), e);
-            if (e instanceof BrokerException) {
-                if (((BrokerException) e).getStatusCode() == Status.PRECONDITION_FAILED) {
+            if (e instanceof BrokerException exception) {
+                if (exception.getStatusCode() == Status.PRECONDITION_FAILED) {
                     link.shutdown();
                     return;
                 }
@@ -2115,8 +2115,8 @@ public class ClusterImpl implements Cluster, ClusterListener {
             String emsg = br.getKString(br.X_CLUSTER_FILE_TX_FAIL,
                     "[" + buf.toString() + "[" + uuid + "]]: " + ((t instanceof java.io.EOFException) ? "peer socket closed" : t.getMessage()), to);
             logger.log(logger.ERROR, emsg);
-            if (t instanceof BrokerException) {
-                throw (BrokerException) t;
+            if (t instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(emsg, t);
         }

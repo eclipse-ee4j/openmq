@@ -794,8 +794,8 @@ public class TransactionManagerImpl implements TransactionManager, TransactionMa
             return xid;
 
         } catch (Exception e) {
-            if (e instanceof SystemException) {
-                throw (SystemException) e;
+            if (e instanceof SystemException exception) {
+                throw exception;
             }
             SystemException se = new SystemException(e.getMessage());
             se.initCause(e);
@@ -833,8 +833,8 @@ public class TransactionManagerImpl implements TransactionManager, TransactionMa
             return bxid;
 
         } catch (Exception e) {
-            if (e instanceof SystemException) {
-                throw (SystemException) e;
+            if (e instanceof SystemException exception) {
+                throw exception;
             }
             SystemException se = new SystemException(e.getMessage());
             se.initCause(e);

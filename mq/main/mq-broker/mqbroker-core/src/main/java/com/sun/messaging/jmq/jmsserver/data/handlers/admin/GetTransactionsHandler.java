@@ -266,8 +266,8 @@ public class GetTransactionsHandler extends AdminCmdHandler {
         } catch (Exception e) {
             errMsg = e.getMessage();
             status = Status.ERROR;
-            if (e instanceof BrokerException) {
-                status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
         }
 

@@ -121,10 +121,10 @@ class VersionDAOImpl extends BaseDAOImpl implements VersionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -191,10 +191,10 @@ class VersionDAOImpl extends BaseDAOImpl implements VersionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -265,10 +265,10 @@ class VersionDAOImpl extends BaseDAOImpl implements VersionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectStoreVersionSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectStoreVersionSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -330,10 +330,10 @@ class VersionDAOImpl extends BaseDAOImpl implements VersionDAO {
 
             // Usually it's because the table does not exist
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectLockSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectLockSQL + "]", exception);
             } else {
                 ex = e;
             }

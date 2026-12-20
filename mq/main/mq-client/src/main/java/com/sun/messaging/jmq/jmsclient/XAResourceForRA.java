@@ -166,9 +166,7 @@ public class XAResourceForRA extends XAResourceForX implements XAResource, XARes
         } catch (Exception jmse) {
 
             // check remote exception.
-            if (jmse instanceof RemoteAcknowledgeException) {
-                // notify session that re-create consumer is required.
-                RemoteAcknowledgeException rae = (RemoteAcknowledgeException) jmse;
+            if (jmse instanceof RemoteAcknowledgeException rae) {
                 XASessionImpl session = (XASessionImpl) omr.getEndpointConsumer().getXASession();
                 session.notifyRemoteAcknowledgeException(rae);
                 if (checkrollback) {
@@ -182,10 +180,10 @@ public class XAResourceForRA extends XAResourceForX implements XAResource, XARes
             // Debug.println("*=*=*=*=*=*=*=*=*=*=XAR:commitXAException");
             Debug.printStackTrace(jmse);
 
-            if (!rbrollback && checkrollback && (jmse instanceof JMSException)) {
-                if (((JMSException) jmse).getErrorCode().equals(ClientResources.X_SERVER_ERROR)) {
-                    Exception e1 = ((JMSException) jmse).getLinkedException();
-                    if (e1 instanceof JMSException && !((JMSException) e1).getErrorCode().equals(Status.getString(Status.NOT_FOUND))) {
+            if (!rbrollback && checkrollback && (jmse instanceof JMSException exception1)) {
+                if (exception1.getErrorCode().equals(ClientResources.X_SERVER_ERROR)) {
+                    Exception e1 = exception1.getLinkedException();
+                    if (e1 instanceof JMSException exception && !exception.getErrorCode().equals(Status.getString(Status.NOT_FOUND))) {
                         SessionImpl.sessionLogger.log(Level.WARNING, "Exception on 1-phase commit transaction " + jmqXid + ", will rollback", jmse);
                         rbrollbackex = jmse;
                         rbrollback = true;
@@ -506,9 +504,7 @@ public class XAResourceForRA extends XAResourceForX implements XAResource, XARes
         } catch (Exception jmse) {
 
             // check remote exception.
-            if (jmse instanceof RemoteAcknowledgeException) {
-                // notify session that re-create consumer is required.
-                RemoteAcknowledgeException rae = (RemoteAcknowledgeException) jmse;
+            if (jmse instanceof RemoteAcknowledgeException rae) {
                 ((XASessionImpl) omr.getEndpointConsumer().getXASession()).notifyRemoteAcknowledgeException(rae);
             }
 
@@ -658,10 +654,10 @@ public class XAResourceForRA extends XAResourceForX implements XAResource, XARes
 
         } catch (Exception ex) {
             // throw the original type of exception.
-            if (ex instanceof JMSException) {
-                throw (JMSException) ex;
-            } else if (ex instanceof XAException) {
-                throw (XAException) ex;
+            if (ex instanceof JMSException exception1) {
+                throw exception1;
+            } else if (ex instanceof XAException exception) {
+                throw exception;
             } else {
                 XAException xae = new XAException(XAException.XAER_RMFAIL);
                 xae.initCause(ex);

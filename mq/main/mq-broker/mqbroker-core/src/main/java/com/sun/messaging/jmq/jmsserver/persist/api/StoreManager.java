@@ -179,8 +179,8 @@ public class StoreManager {
                     }
                 } while (reload);
             } catch (Exception e) {
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
+                if (e instanceof BrokerException exception) {
+                    throw exception;
                 } else {
                     throw new BrokerException(br.getString(br.E_OPEN_STORE_FAILED), e);
                 }

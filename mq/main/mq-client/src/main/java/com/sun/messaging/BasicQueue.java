@@ -61,11 +61,11 @@ public class BasicQueue extends com.sun.messaging.Destination implements jakarta
         if (this == anObject) {
             return true;
         }
-        if (anObject instanceof BasicQueue) {
+        if (anObject instanceof BasicQueue queue) {
             try {
                 // null test - since getQueueName could also return null
                 String name = getQueueName();
-                return Objects.equals(name, ((BasicQueue) anObject).getQueueName());
+                return Objects.equals(name, queue.getQueueName());
             } catch (JMSException e) {
                 return false;
             }

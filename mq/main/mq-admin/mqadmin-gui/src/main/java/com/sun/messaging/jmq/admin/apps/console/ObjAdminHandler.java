@@ -82,10 +82,10 @@ public class ObjAdminHandler implements AdminEventListener {
      */
     @Override
     public void adminEventDispatched(AdminEvent e) {
-        if (e instanceof DialogEvent) {
-            handleDialogEvents((DialogEvent) e);
-        } else if (e instanceof ObjAdminEvent) {
-            handleObjAdminEvents((ObjAdminEvent) e);
+        if (e instanceof DialogEvent event1) {
+            handleDialogEvents(event1);
+        } else if (e instanceof ObjAdminEvent event) {
+            handleObjAdminEvents(event);
         }
     }
     /*
@@ -99,15 +99,15 @@ public class ObjAdminHandler implements AdminEventListener {
 
         switch (dialogType) {
         case DialogEvent.ADD_DIALOG:
-            if (selObj instanceof ObjStoreListCObj) {
+            if (selObj instanceof ObjStoreListCObj obj2) {
                 if (objStoreAddDialog == null) {
-                    objStoreAddDialog = new ObjStoreAddDialog(app.getFrame(), (ObjStoreListCObj) selObj);
+                    objStoreAddDialog = new ObjStoreAddDialog(app.getFrame(), obj2);
                     objStoreAddDialog.addAdminEventListener(this);
                     objStoreAddDialog.setLocationRelativeTo(app.getFrame());
                 }
                 objStoreAddDialog.setVisible(true);
 
-            } else if (selObj instanceof ObjStoreDestListCObj) {
+            } else if (selObj instanceof ObjStoreDestListCObj obj1) {
                 if (objStoreDestAddDialog == null) {
                     objStoreDestAddDialog = new ObjStoreDestAddDialog(app.getFrame());
                     objStoreDestAddDialog.addAdminEventListener(this);
@@ -115,29 +115,29 @@ public class ObjAdminHandler implements AdminEventListener {
                 }
 
                 // This should't happen - menu item should be disabled.
-                ObjStore os = ((ObjStoreDestListCObj) selObj).getObjStore();
+                ObjStore os = obj1.getObjStore();
                 if (!os.isOpen()) {
                     JOptionPane.showOptionDialog(app.getFrame(), acr.getString(acr.E_OBJSTORE_NOT_CONNECTED, os.getID()),
                             acr.getString(acr.I_ADD_OBJSTORE_DEST) + ": " + acr.getString(acr.I_ERROR_CODE, AdminConsoleResources.E_OBJSTORE_NOT_CONNECTED),
                             JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE, null, close, close[0]);
                 }
-                objStoreDestAddDialog.show((ObjStoreDestListCObj) selObj);
+                objStoreDestAddDialog.show(obj1);
 
-            } else if (selObj instanceof ObjStoreConFactoryListCObj) {
+            } else if (selObj instanceof ObjStoreConFactoryListCObj obj) {
                 if (objStoreConFactoryAddDialog == null) {
                     objStoreConFactoryAddDialog = new ObjStoreConFactoryAddDialog(app.getFrame());
                     objStoreConFactoryAddDialog.addAdminEventListener(this);
                     objStoreConFactoryAddDialog.setLocationRelativeTo(app.getFrame());
                 }
                 // This should't happen - menu item should be disabled.
-                ObjStore os = ((ObjStoreConFactoryListCObj) selObj).getObjStore();
+                ObjStore os = obj.getObjStore();
                 if (!os.isOpen()) {
                     JOptionPane.showOptionDialog(app.getFrame(), acr.getString(acr.E_OBJSTORE_NOT_CONNECTED, os.getID()),
                             acr.getString(acr.I_ADD_OBJSTORE_CF) + ": " + acr.getString(acr.I_ERROR_CODE, AdminConsoleResources.E_OBJSTORE_NOT_CONNECTED),
                             JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE, null, close, close[0]);
                     return;
                 }
-                objStoreConFactoryAddDialog.show((ObjStoreConFactoryListCObj) selObj);
+                objStoreConFactoryAddDialog.show(obj);
 
             }
             break;
@@ -153,45 +153,44 @@ public class ObjAdminHandler implements AdminEventListener {
             break;
 
         case DialogEvent.PROPS_DIALOG:
-            if (selObj instanceof ObjStoreCObj) {
+            if (selObj instanceof ObjStoreCObj osCObj) {
                 if (objStorePropsDialog == null) {
-                    ObjStoreCObj osCObj = (ObjStoreCObj) selObj;
                     ObjStoreListCObj oslCObj = (ObjStoreListCObj) osCObj.getParent();
                     objStorePropsDialog = new ObjStorePropsDialog(app.getFrame(), oslCObj);
                     objStorePropsDialog.addAdminEventListener(this);
                     objStorePropsDialog.setLocationRelativeTo(app.getFrame());
                 }
-                objStorePropsDialog.show((ObjStoreCObj) selObj);
-            } else if (selObj instanceof ObjStoreDestCObj) {
+                objStorePropsDialog.show(osCObj);
+            } else if (selObj instanceof ObjStoreDestCObj obj1) {
                 if (objStoreDestPropsDialog == null) {
                     objStoreDestPropsDialog = new ObjStoreDestPropsDialog(app.getFrame());
                     objStoreDestPropsDialog.addAdminEventListener(this);
                     objStoreDestPropsDialog.setLocationRelativeTo(app.getFrame());
                 }
                 // This should't happen - menu item should be disabled.
-                ObjStore os = ((ObjStoreDestCObj) selObj).getObjStore();
+                ObjStore os = obj1.getObjStore();
                 if (!os.isOpen()) {
                     JOptionPane.showOptionDialog(app.getFrame(), acr.getString(acr.E_OBJSTORE_NOT_CONNECTED, os.getID()),
                             acr.getString(acr.I_OBJSTORE_DEST_PROPS) + ": " + acr.getString(acr.I_ERROR_CODE, AdminConsoleResources.E_OBJSTORE_NOT_CONNECTED),
                             JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE, null, close, close[0]);
                     return;
                 }
-                objStoreDestPropsDialog.show((ObjStoreDestCObj) selObj);
-            } else if (selObj instanceof ObjStoreConFactoryCObj) {
+                objStoreDestPropsDialog.show(obj1);
+            } else if (selObj instanceof ObjStoreConFactoryCObj obj) {
                 if (objStoreConFactoryPropsDialog == null) {
                     objStoreConFactoryPropsDialog = new ObjStoreConFactoryPropsDialog(app.getFrame());
                     objStoreConFactoryPropsDialog.addAdminEventListener(this);
                     objStoreConFactoryPropsDialog.setLocationRelativeTo(app.getFrame());
                 }
                 // This should't happen - menu item should be disabled.
-                ObjStore os = ((ObjStoreConFactoryCObj) selObj).getObjStore();
+                ObjStore os = obj.getObjStore();
                 if (!os.isOpen()) {
                     JOptionPane.showOptionDialog(app.getFrame(), acr.getString(acr.E_OBJSTORE_NOT_CONNECTED, os.getID()),
                             acr.getString(acr.I_OBJSTORE_CF_PROPS) + ": " + acr.getString(acr.I_ERROR_CODE, AdminConsoleResources.E_OBJSTORE_NOT_CONNECTED),
                             JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE, null, close, close[0]);
                     return;
                 }
-                objStoreConFactoryPropsDialog.show((ObjStoreConFactoryCObj) selObj);
+                objStoreConFactoryPropsDialog.show(obj);
             }
             break;
 
@@ -1264,16 +1263,12 @@ public class ObjAdminHandler implements AdminEventListener {
             doRefreshObjStore(selObj);
         } else if (selObj instanceof ObjStoreDestListCObj) {
             doRefreshObjStore(selObj);
-        } else if (selObj instanceof ObjStoreDestCObj) {
-            // doRefreshDestination(selObj);
-            ObjStoreDestCObj destCObj = (ObjStoreDestCObj) selObj;
+        } else if (selObj instanceof ObjStoreDestCObj destCObj) {
             ObjStoreCObj osCObj = destCObj.getObjStoreCObj();
             doRefreshObjStore(osCObj.getObjStoreDestListCObj());
         } else if (selObj instanceof ObjStoreConFactoryListCObj) {
             doRefreshObjStore(selObj);
-        } else if (selObj instanceof ObjStoreConFactoryCObj) {
-            // doRefreshConnFactory(selObj);
-            ObjStoreConFactoryCObj cfCObj = (ObjStoreConFactoryCObj) selObj;
+        } else if (selObj instanceof ObjStoreConFactoryCObj cfCObj) {
             ObjStoreCObj osCObj = cfCObj.getObjStoreCObj();
             doRefreshObjStore(osCObj.getObjStoreConFactoryListCObj());
         }
@@ -1320,14 +1315,14 @@ public class ObjAdminHandler implements AdminEventListener {
         ObjStore os = null;
         ConsoleObj cObj = selObj;
 
-        if (selObj instanceof ObjStoreCObj) {
-            os = ((ObjStoreCObj) selObj).getObjStore();
+        if (selObj instanceof ObjStoreCObj obj2) {
+            os = obj2.getObjStore();
             cObj = selObj;
-        } else if (selObj instanceof ObjStoreDestListCObj) {
-            os = ((ObjStoreDestListCObj) selObj).getObjStore();
+        } else if (selObj instanceof ObjStoreDestListCObj obj1) {
+            os = obj1.getObjStore();
             cObj = (ConsoleObj) selObj.getParent();
-        } else if (selObj instanceof ObjStoreConFactoryListCObj) {
-            os = ((ObjStoreConFactoryListCObj) selObj).getObjStore();
+        } else if (selObj instanceof ObjStoreConFactoryListCObj obj) {
+            os = obj.getObjStore();
             cObj = (ConsoleObj) selObj.getParent();
         }
 

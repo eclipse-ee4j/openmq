@@ -90,14 +90,14 @@ public class BrokerAdminHandler implements AdminEventListener {
      */
     @Override
     public void adminEventDispatched(AdminEvent e) {
-        if (e instanceof DialogEvent) {
-            handleDialogEvents((DialogEvent) e);
-        } else if (e instanceof BrokerAdminEvent) {
-            handleBrokerAdminEvents((BrokerAdminEvent) e);
-        } else if (e instanceof BrokerErrorEvent) {
-            handleBrokerErrorEvents((BrokerErrorEvent) e);
-        } else if (e instanceof BrokerCmdStatusEvent) {
-            handleBrokerCmdStatusEvent((BrokerCmdStatusEvent) e);
+        if (e instanceof DialogEvent event3) {
+            handleDialogEvents(event3);
+        } else if (e instanceof BrokerAdminEvent event2) {
+            handleBrokerAdminEvents(event2);
+        } else if (e instanceof BrokerErrorEvent event1) {
+            handleBrokerErrorEvents(event1);
+        } else if (e instanceof BrokerCmdStatusEvent event) {
+            handleBrokerCmdStatusEvent(event);
         }
     }
     /*
@@ -110,9 +110,9 @@ public class BrokerAdminHandler implements AdminEventListener {
 
         switch (dialogType) {
         case DialogEvent.ADD_DIALOG:
-            if (selObj instanceof BrokerListCObj) {
+            if (selObj instanceof BrokerListCObj obj) {
                 if (brokerAddDialog == null) {
-                    brokerAddDialog = new BrokerAddDialog(app.getFrame(), (BrokerListCObj) selObj);
+                    brokerAddDialog = new BrokerAddDialog(app.getFrame(), obj);
                     brokerAddDialog.addAdminEventListener(this);
                     brokerAddDialog.setLocationRelativeTo(app.getFrame());
                 }
@@ -129,103 +129,102 @@ public class BrokerAdminHandler implements AdminEventListener {
             break;
 
         case DialogEvent.DELETE_DIALOG:
-            if (selObj instanceof BrokerCObj) {
-                doDeleteBroker((BrokerCObj) selObj);
-            } else if (selObj instanceof BrokerDestCObj) {
-                doDeleteDestination((BrokerDestCObj) selObj);
+            if (selObj instanceof BrokerCObj obj1) {
+                doDeleteBroker(obj1);
+            } else if (selObj instanceof BrokerDestCObj obj) {
+                doDeleteDestination(obj);
             }
             break;
 
         case DialogEvent.PURGE_DIALOG:
-            if (selObj instanceof BrokerDestCObj) {
-                doPurgeDestination((BrokerDestCObj) selObj);
+            if (selObj instanceof BrokerDestCObj obj) {
+                doPurgeDestination(obj);
             }
             break;
 
         case DialogEvent.PROPS_DIALOG:
-            if (selObj instanceof BrokerDestCObj) {
+            if (selObj instanceof BrokerDestCObj obj1) {
                 BrokerDestCObj bDestCObj;
                 if (brokerDestPropsDialog == null) {
                     brokerDestPropsDialog = new BrokerDestPropsDialog(app.getFrame());
                     brokerDestPropsDialog.addAdminEventListener(this);
                     brokerDestPropsDialog.setLocationRelativeTo(app.getFrame());
                 }
-                bDestCObj = (BrokerDestCObj) selObj;
+                bDestCObj = obj1;
                 if (refreshBrokerDestCObj(bDestCObj)) {
                     app.getInspector().selectedObjectUpdated();
                     brokerDestPropsDialog.show(bDestCObj.getDestinationInfo(), bDestCObj.getDurables());
                 }
 
-            } else if (selObj instanceof BrokerServiceCObj) {
+            } else if (selObj instanceof BrokerServiceCObj obj) {
                 BrokerServiceCObj bSvcCObj;
                 if (brokerSvcPropsDialog == null) {
                     brokerSvcPropsDialog = new BrokerServicePropsDialog(app.getFrame());
                     brokerSvcPropsDialog.addAdminEventListener(this);
                     brokerSvcPropsDialog.setLocationRelativeTo(app.getFrame());
                 }
-                bSvcCObj = (BrokerServiceCObj) selObj;
+                bSvcCObj = obj;
                 if (refreshBrokerServiceCObj(bSvcCObj)) {
                     app.getInspector().selectedObjectUpdated();
                     brokerSvcPropsDialog.show(bSvcCObj.getServiceInfo());
                 }
 
-            } else if (selObj instanceof BrokerCObj) {
+            } else if (selObj instanceof BrokerCObj bCObj) {
                 if (brokerBkrPropsDialog == null) {
                     brokerBkrPropsDialog = new BrokerPropsDialog(app.getFrame());
                     brokerBkrPropsDialog.addAdminEventListener(this);
                     brokerBkrPropsDialog.setLocationRelativeTo(app.getFrame());
                 }
-                BrokerCObj bCObj = (BrokerCObj) selObj;
                 brokerBkrPropsDialog.setBrokerCObj(bCObj);
                 brokerBkrPropsDialog.setVisible(true);
             }
             break;
 
         case DialogEvent.CONNECT_DIALOG:
-            if (selObj instanceof BrokerCObj) {
-                doConnectToBroker((BrokerCObj) selObj);
+            if (selObj instanceof BrokerCObj obj) {
+                doConnectToBroker(obj);
             }
             break;
 
         case DialogEvent.DISCONNECT_DIALOG:
-            if (selObj instanceof BrokerCObj) {
-                doDisconnectFromBroker((BrokerCObj) selObj);
+            if (selObj instanceof BrokerCObj obj) {
+                doDisconnectFromBroker(obj);
             }
             break;
 
         case DialogEvent.SHUTDOWN_DIALOG:
-            if (selObj instanceof BrokerCObj) {
-                doShutdownBroker((BrokerCObj) selObj);
+            if (selObj instanceof BrokerCObj obj) {
+                doShutdownBroker(obj);
             }
             break;
 
         case DialogEvent.RESTART_DIALOG:
-            if (selObj instanceof BrokerCObj) {
-                doRestartBroker((BrokerCObj) selObj);
+            if (selObj instanceof BrokerCObj obj) {
+                doRestartBroker(obj);
             }
             break;
 
         case DialogEvent.PAUSE_DIALOG:
-            if (selObj instanceof BrokerServiceCObj) {
-                doPauseService((BrokerServiceCObj) selObj);
-            } else if (selObj instanceof BrokerCObj) {
-                doPauseBroker((BrokerCObj) selObj);
-            } else if (selObj instanceof BrokerDestCObj) {
-                doPauseDest((BrokerDestCObj) selObj);
-            } else if (selObj instanceof BrokerDestListCObj) {
-                doPauseAllDests((BrokerDestListCObj) selObj);
+            if (selObj instanceof BrokerServiceCObj obj3) {
+                doPauseService(obj3);
+            } else if (selObj instanceof BrokerCObj obj2) {
+                doPauseBroker(obj2);
+            } else if (selObj instanceof BrokerDestCObj obj1) {
+                doPauseDest(obj1);
+            } else if (selObj instanceof BrokerDestListCObj obj) {
+                doPauseAllDests(obj);
             }
             break;
 
         case DialogEvent.RESUME_DIALOG:
-            if (selObj instanceof BrokerServiceCObj) {
-                doResumeService((BrokerServiceCObj) selObj);
-            } else if (selObj instanceof BrokerCObj) {
-                doResumeBroker((BrokerCObj) selObj);
-            } else if (selObj instanceof BrokerDestCObj) {
-                doResumeDest((BrokerDestCObj) selObj);
-            } else if (selObj instanceof BrokerDestListCObj) {
-                doResumeAllDests((BrokerDestListCObj) selObj);
+            if (selObj instanceof BrokerServiceCObj obj3) {
+                doResumeService(obj3);
+            } else if (selObj instanceof BrokerCObj obj2) {
+                doResumeBroker(obj2);
+            } else if (selObj instanceof BrokerDestCObj obj1) {
+                doResumeDest(obj1);
+            } else if (selObj instanceof BrokerDestListCObj obj) {
+                doResumeAllDests(obj);
             }
             break;
 
@@ -297,9 +296,9 @@ public class BrokerAdminHandler implements AdminEventListener {
             break;
 
         case BrokerAdminEvent.ADD_DEST:
-            if (selObj instanceof BrokerDestListCObj) {
+            if (selObj instanceof BrokerDestListCObj obj) {
                 BrokerDestCObj bDestCObj = null;
-                bCObj = ((BrokerDestListCObj) selObj).getBrokerCObj();
+                bCObj = obj.getBrokerCObj();
                 if ((bDestCObj = addDestination(bCObj, bae)) == null) {
                     return;
                 }
@@ -384,8 +383,7 @@ public class BrokerAdminHandler implements AdminEventListener {
          */
         for (Enumeration e = blCObj.children(); e.hasMoreElements();) {
             ConsoleObj node = (ConsoleObj) e.nextElement();
-            if (node instanceof BrokerCObj) {
-                BrokerCObj bCObj = (BrokerCObj) node;
+            if (node instanceof BrokerCObj bCObj) {
 
                 if ((brokerName != null) && (brokerName.equals(bCObj.getExplorerLabel()))) {
                     bCObj.setBrokerProps(null);
@@ -435,9 +433,9 @@ public class BrokerAdminHandler implements AdminEventListener {
             /*
              * We need to refresh the console if 'connect' is successful but 'query broker' is not upon connecting to a broker.
              */
-            if (refreshObj instanceof BrokerCObj) {
+            if (refreshObj instanceof BrokerCObj obj) {
                 app.getExplorer().nodeChanged((DefaultMutableTreeNode) refreshObj);
-                controller.setActions((BrokerCObj) refreshObj);
+                controller.setActions(obj);
             }
             return;
         }
@@ -461,8 +459,7 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_BROKER_CONNECT, bkrName);
 
-                if (refreshObj instanceof BrokerCObj) {
-                    BrokerCObj bCObj = (BrokerCObj) refreshObj;
+                if (refreshObj instanceof BrokerCObj bCObj) {
                     /*
                      * Connection is considered created when the hello protocol handshake takes place successfully.
                      */
@@ -484,8 +481,7 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_BROKER_DEST_ADD, dstInfo.name, bkrName);
 
-                if (refreshObj instanceof BrokerCObj) {
-                    BrokerCObj bCObj = (BrokerCObj) refreshObj;
+                if (refreshObj instanceof BrokerCObj bCObj) {
                     BrokerDestListCObj bDestlCObj = bCObj.getBrokerDestListCObj();
                     BrokerDestCObj bDestCObj = new BrokerDestCObj(bCObj, dstInfo);
                     app.getExplorer().addToParent(bDestlCObj, bDestCObj);
@@ -500,8 +496,8 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_BROKER_DEST_DELETE, dstName, bkrName);
 
-                if (refreshObj instanceof BrokerDestCObj) {
-                    app.getExplorer().removeFromParent((BrokerDestCObj) refreshObj);
+                if (refreshObj instanceof BrokerDestCObj obj) {
+                    app.getExplorer().removeFromParent(obj);
                     app.getInspector().refresh();
                 }
             } else {
@@ -529,8 +525,7 @@ public class BrokerAdminHandler implements AdminEventListener {
         case BrokerCmdStatusEvent.DESTROY_DUR:
             if (success) {
                 msg = acr.getString(acr.S_BROKER_DESTROY_DUR, BrokerAdminUtil.getDSubLogString(clientID, durName));
-                if (refreshObj instanceof BrokerDestCObj) {
-                    BrokerDestCObj bDestCObj = (BrokerDestCObj) refreshObj;
+                if (refreshObj instanceof BrokerDestCObj bDestCObj) {
                     refreshBrokerDestCObj(bDestCObj, BrokerAdminEvent.DELETE_DUR);
                     Vector durables = bDestCObj.getDurables();
                     if (durables != null) {
@@ -549,14 +544,12 @@ public class BrokerAdminHandler implements AdminEventListener {
                 Object obj = cse.getReturnedObject();
                 BrokerDestListCObj bDestlCObj;
 
-                if (obj instanceof Vector) {
-                    Vector dests = (Vector) obj;
+                if (obj instanceof Vector dests) {
 
-                    if (refreshObj instanceof BrokerDestListCObj) {
-                        bDestlCObj = (BrokerDestListCObj) refreshObj;
+                    if (refreshObj instanceof BrokerDestListCObj cObj) {
+                        bDestlCObj = cObj;
 
-                    } else if (refreshObj instanceof BrokerCObj) {
-                        BrokerCObj bCObj = (BrokerCObj) refreshObj;
+                    } else if (refreshObj instanceof BrokerCObj bCObj) {
                         bDestlCObj = bCObj.getBrokerDestListCObj();
 
                     } else {
@@ -575,8 +568,7 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_SERVICE_PAUSE, svcName, bkrName);
 
-                if (refreshObj instanceof BrokerServiceCObj) {
-                    BrokerServiceCObj bSvcCObj = (BrokerServiceCObj) refreshObj;
+                if (refreshObj instanceof BrokerServiceCObj bSvcCObj) {
                     if (refreshBrokerServiceCObj(bSvcCObj)) {
                         app.getInspector().refresh();
                         controller.setActions(bSvcCObj);
@@ -592,8 +584,7 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_SERVICE_RESUME, svcName, bkrName);
 
-                if (refreshObj instanceof BrokerServiceCObj) {
-                    BrokerServiceCObj bSvcCObj = (BrokerServiceCObj) refreshObj;
+                if (refreshObj instanceof BrokerServiceCObj bSvcCObj) {
                     if (refreshBrokerServiceCObj(bSvcCObj)) {
                         app.getInspector().refresh();
                         controller.setActions(bSvcCObj);
@@ -609,8 +600,8 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_BROKER_UPDATE_SVC, svcInfo.name);
 
-                if (refreshObj instanceof BrokerServiceCObj) {
-                    if (refreshBrokerServiceCObj((BrokerServiceCObj) refreshObj)) {
+                if (refreshObj instanceof BrokerServiceCObj obj) {
+                    if (refreshBrokerServiceCObj(obj)) {
                         app.getInspector().refresh();
                     }
                 }
@@ -627,14 +618,12 @@ public class BrokerAdminHandler implements AdminEventListener {
                 Object obj = cse.getReturnedObject();
                 BrokerServiceListCObj bSvclCObj;
 
-                if (obj instanceof Vector) {
-                    Vector svcs = (Vector) obj;
+                if (obj instanceof Vector svcs) {
 
-                    if (refreshObj instanceof BrokerServiceListCObj) {
-                        bSvclCObj = (BrokerServiceListCObj) refreshObj;
+                    if (refreshObj instanceof BrokerServiceListCObj cObj) {
+                        bSvclCObj = cObj;
 
-                    } else if (refreshObj instanceof BrokerCObj) {
-                        BrokerCObj bCObj = (BrokerCObj) refreshObj;
+                    } else if (refreshObj instanceof BrokerCObj bCObj) {
                         bSvclCObj = bCObj.getBrokerServiceListCObj();
 
                     } else {
@@ -653,8 +642,7 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_BROKER_PAUSE, bkrName);
 
-                if (refreshObj instanceof BrokerCObj) {
-                    BrokerCObj bCObj = (BrokerCObj) refreshObj;
+                if (refreshObj instanceof BrokerCObj bCObj) {
                     if (refreshBrokerServiceListCObj(bCObj.getBrokerServiceListCObj())) {
                         app.getInspector().refresh();
                         controller.setActions(bCObj);
@@ -669,8 +657,7 @@ public class BrokerAdminHandler implements AdminEventListener {
             if (success) {
                 msg = acr.getString(acr.S_BROKER_RESUME, bkrName);
 
-                if (refreshObj instanceof BrokerCObj) {
-                    BrokerCObj bCObj = (BrokerCObj) refreshObj;
+                if (refreshObj instanceof BrokerCObj bCObj) {
                     if (refreshBrokerServiceListCObj(bCObj.getBrokerServiceListCObj())) {
                         app.getInspector().refresh();
                         controller.setActions(bCObj);
@@ -696,8 +683,8 @@ public class BrokerAdminHandler implements AdminEventListener {
         }
 
         if (!success) {
-            if (ex instanceof BrokerAdminException) {
-                msg = msg + "\n" + printBrokerAdminExceptionDetails((BrokerAdminException) ex);
+            if (ex instanceof BrokerAdminException exception) {
+                msg = msg + "\n" + printBrokerAdminExceptionDetails(exception);
             } else {
                 msg = msg + "\n" + ex;
             }
@@ -844,9 +831,7 @@ public class BrokerAdminHandler implements AdminEventListener {
 
     private void doUpdateLogin(BrokerAdminEvent bae, ConsoleObj selObj) {
 
-        if (selObj instanceof BrokerCObj) {
-
-            BrokerCObj bCObj = (BrokerCObj) selObj;
+        if (selObj instanceof BrokerCObj bCObj) {
             BrokerAdmin ba = bCObj.getBrokerAdmin();
 
             String tempUsername = bae.getUsername();
@@ -1599,10 +1584,10 @@ public class BrokerAdminHandler implements AdminEventListener {
         // Get the reference to the instance of BrokerDestListCObj
         for (Enumeration e = bCObj.children(); e.hasMoreElements();) {
             ConsoleObj node = (ConsoleObj) e.nextElement();
-            if (node instanceof BrokerDestListCObj) {
-                bDestlCObj = (BrokerDestListCObj) node;
-            } else if (node instanceof BrokerServiceListCObj) {
-                bSvclCObj = (BrokerServiceListCObj) node;
+            if (node instanceof BrokerDestListCObj obj1) {
+                bDestlCObj = obj1;
+            } else if (node instanceof BrokerServiceListCObj obj) {
+                bSvclCObj = obj;
             }
         }
 
@@ -1846,8 +1831,8 @@ public class BrokerAdminHandler implements AdminEventListener {
             BrokerServiceListCObj bSvclCObj = null;
             while (e.hasMoreElements()) {
                 ConsoleObj cObj = (ConsoleObj) e.nextElement();
-                if (cObj instanceof BrokerServiceListCObj) {
-                    bSvclCObj = (BrokerServiceListCObj) cObj;
+                if (cObj instanceof BrokerServiceListCObj obj) {
+                    bSvclCObj = obj;
                 }
             }
 
@@ -1900,8 +1885,8 @@ public class BrokerAdminHandler implements AdminEventListener {
             BrokerServiceListCObj bSvclCObj = null;
             while (e.hasMoreElements()) {
                 ConsoleObj cObj = (ConsoleObj) e.nextElement();
-                if (cObj instanceof BrokerServiceListCObj) {
-                    bSvclCObj = (BrokerServiceListCObj) cObj;
+                if (cObj instanceof BrokerServiceListCObj obj) {
+                    bSvclCObj = obj;
                 }
             }
 
@@ -2573,8 +2558,7 @@ public class BrokerAdminHandler implements AdminEventListener {
     private void doRefresh() {
         ConsoleObj selObj = app.getSelectedObj();
 
-        if (selObj instanceof BrokerCObj) {
-            BrokerCObj bCObj = (BrokerCObj) selObj;
+        if (selObj instanceof BrokerCObj bCObj) {
 
             /*
              * Not necessary since the broker should always be running or else exception must have been caught and have been taken
@@ -2592,8 +2576,7 @@ public class BrokerAdminHandler implements AdminEventListener {
                 }
             }
 
-        } else if (selObj instanceof BrokerServiceListCObj) {
-            BrokerServiceListCObj bSvclCObj = (BrokerServiceListCObj) selObj;
+        } else if (selObj instanceof BrokerServiceListCObj bSvclCObj) {
             BrokerCObj bCObj = bSvclCObj.getBrokerCObj();
 
             /*
@@ -2604,8 +2587,7 @@ public class BrokerAdminHandler implements AdminEventListener {
                 app.getStatusArea().appendText(acr.getString(acr.S_BROKER_REFRESH_SVCLIST, bCObj.toString()));
             }
 
-        } else if (selObj instanceof BrokerServiceCObj) {
-            BrokerServiceCObj bSvcCObj = (BrokerServiceCObj) selObj;
+        } else if (selObj instanceof BrokerServiceCObj bSvcCObj) {
             BrokerCObj bCObj = bSvcCObj.getBrokerCObj();
             BrokerServiceListCObj bSvclCObj = bCObj.getBrokerServiceListCObj();
 
@@ -2617,8 +2599,7 @@ public class BrokerAdminHandler implements AdminEventListener {
                 app.getStatusArea().appendText(acr.getString(acr.S_BROKER_REFRESH_SVCLIST, bCObj.toString()));
             }
 
-        } else if (selObj instanceof BrokerDestListCObj) {
-            BrokerDestListCObj bDestlCObj = (BrokerDestListCObj) selObj;
+        } else if (selObj instanceof BrokerDestListCObj bDestlCObj) {
             BrokerCObj bCObj = bDestlCObj.getBrokerCObj();
 
             /*
@@ -2629,8 +2610,7 @@ public class BrokerAdminHandler implements AdminEventListener {
                 app.getStatusArea().appendText(acr.getString(acr.S_BROKER_REFRESH_DESTLIST, bCObj.toString()));
             }
 
-        } else if (selObj instanceof BrokerDestCObj) {
-            BrokerDestCObj bDestCObj = (BrokerDestCObj) selObj;
+        } else if (selObj instanceof BrokerDestCObj bDestCObj) {
             BrokerCObj bCObj = bDestCObj.getBrokerCObj();
             BrokerDestListCObj bDestlCObj = bCObj.getBrokerDestListCObj();
 

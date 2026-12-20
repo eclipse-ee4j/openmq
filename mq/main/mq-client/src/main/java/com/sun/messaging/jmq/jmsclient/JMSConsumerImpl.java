@@ -196,8 +196,8 @@ public class JMSConsumerImpl implements JMSConsumer, Traceable {
         ps.println("------ JMSConsumerImpl dump start ------");
         ps.println("closed=" + closed);
         ps.println("Here is the MessageConsumer:");
-        if (messageConsumer instanceof Traceable) {
-            ((Traceable) messageConsumer).dump(ps);
+        if (messageConsumer instanceof Traceable traceable) {
+            traceable.dump(ps);
         }
         ps.println("------ JMSConsumerImpl dump end ------");
     }

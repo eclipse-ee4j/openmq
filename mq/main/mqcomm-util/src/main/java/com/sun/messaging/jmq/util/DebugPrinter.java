@@ -116,11 +116,10 @@ public class DebugPrinter extends MultiColumnPrinter {
      */
     @Override
     public boolean printObject(Object obj, int indent) {
-        if (obj instanceof String) {
-            doPrint((String) obj);
+        if (obj instanceof String string) {
+            doPrint(string);
             return (true);
-        } else if (obj instanceof Hashtable) {
-            Hashtable hashObj = (Hashtable) obj;
+        } else if (obj instanceof Hashtable hashObj) {
             DebugPrinter dbp;
             String tmp = obj.getClass().getName();
             doPrintln(tmp);
@@ -131,8 +130,7 @@ public class DebugPrinter extends MultiColumnPrinter {
             dbp.close();
 
             return (false);
-        } else if (obj instanceof Vector) {
-            Vector vobj = (Vector) obj;
+        } else if (obj instanceof Vector vobj) {
             if (vobj.isEmpty()) {
                 String tmp = "Empty    (" + obj.getClass().getName() + ")";
                 doPrint(tmp);

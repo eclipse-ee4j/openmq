@@ -224,10 +224,10 @@ public class DMQ {
             public void onException(JMSException exception) {
                 _logger.log(Level.WARNING, _jbr.getKString(_jbr.W_ON_CONN_EXCEPTION, this.toString()), exception);
                 _connException = true;
-                if (_conn instanceof PooledConnection) {
-                    ((PooledConnection) _conn).invalid();
-                } else if (_conn instanceof SharedConnection) {
-                    ((SharedConnection) _conn).invalid();
+                if (_conn instanceof PooledConnection connection1) {
+                    connection1.invalid();
+                } else if (_conn instanceof SharedConnection connection) {
+                    connection.invalid();
                 }
             }
         });
@@ -238,18 +238,17 @@ public class DMQ {
         } catch (Exception e) {
             _providerName = null;
             _logger.log(Level.WARNING,
-                    () -> String.format("Unable to get JMSProvider from conn %s in dmq %s: %s",
-                            _conn,
-                            this,
-                            e.getMessage()));
+                    () -> "Unable to get JMSProvider from conn %s in dmq %s: %s".formatted(
+                    _conn,
+                    this,
+                    e.getMessage()));
         }
 
         _session = _conn.createSession(false, Session.AUTO_ACKNOWLEDGE);
 
-        if (_dest instanceof Destination) {
-            _producer = _session.createProducer((Destination) _dest);
-        } else if (_dest instanceof AutoDestination) {
-            AutoDestination ad = (AutoDestination) _dest;
+        if (_dest instanceof Destination destination) {
+            _producer = _session.createProducer(destination);
+        } else if (_dest instanceof AutoDestination ad) {
             if (ad.isQueue()) {
                 _producer = _session.createProducer(_session.createQueue(ad.getName()));
             } else {
@@ -286,7 +285,7 @@ public class DMQ {
 
     private void logWarning(String msg, Throwable t) {
         if (_state == DMQState.STOPPING || _state == DMQState.STOPPED) {
-            _logger.log(Level.WARNING, () -> String.format("%s: %s", msg, t.getMessage()));
+            _logger.log(Level.WARNING, () -> "%s: %s".formatted(msg, t.getMessage()));
         } else {
             _logger.log(Level.WARNING, msg, t);
         }
@@ -480,10 +479,10 @@ public class DMQ {
                             }
                         }
                         boolean truncate = true;
-                        if (msgToSend instanceof Serializable) {
+                        if (msgToSend instanceof Serializable serializable) {
                             truncate = false;
                             try {
-                                om.setObject((Serializable) msgToSend);
+                                om.setObject(serializable);
                             } catch (Exception e) {
                                 truncate = true;
                                 String[] eparam = { "ObjectMessage.setObject()", "" + mid, l.toString() };
@@ -625,10 +624,10 @@ public class DMQ {
     public String getDestinationName() {
         try {
 
-            if (_dest instanceof Queue) {
-                return "queue:" + ((Queue) (_dest)).getQueueName();
-            } else if (_dest instanceof Topic) {
-                return "topic:" + ((Topic) (_dest)).getTopicName();
+            if (_dest instanceof Queue queue) {
+                return "queue:" + queue.getQueueName();
+            } else if (_dest instanceof Topic topic) {
+                return "topic:" + topic.getTopicName();
             } else {
                 return _dest.toString();
             }

@@ -222,8 +222,8 @@ public class ConnectionInitiator {
 
                     if (connection.isCloseCalled) { // CCC
                         // connection is closed. quit now.
-                        if (e instanceof JMSException) {
-                            throw ((JMSException) e);
+                        if (e instanceof JMSException exception) {
+                            throw exception;
                         } else {
                             ExceptionHandler.handleConnectException(e, null);
                         }
@@ -368,8 +368,8 @@ public class ConnectionInitiator {
 
             JMSException jmse = null;
 
-            if (e instanceof JMSException) {
-                jmse = (JMSException) e;
+            if (e instanceof JMSException exception) {
+                jmse = exception;
             } else {
                 jmse = ExceptionHandler.getJMSException(e, ClientResources.X_CAUGHT_EXCEPTION);
                 jmse.setLinkedException(e);
@@ -737,8 +737,8 @@ public class ConnectionInitiator {
 
     private static JMSException getJMSException(Exception e) {
 
-        if (e instanceof JMSException) {
-            return (JMSException) e;
+        if (e instanceof JMSException exception) {
+            return exception;
         } else {
             JMSException jmse = ExceptionHandler.getJMSException(e, ClientResources.X_CAUGHT_EXCEPTION);
             jmse.setLinkedException(e);

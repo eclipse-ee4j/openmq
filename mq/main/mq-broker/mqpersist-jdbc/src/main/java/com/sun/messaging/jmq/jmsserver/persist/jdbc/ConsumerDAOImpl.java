@@ -120,8 +120,7 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
         ConsumerUID consumerUID = consumer.getConsumerUID();
         String durableName = null;
         String clientID = null;
-        if (consumer instanceof Subscription) {
-            Subscription sub = (Subscription) consumer;
+        if (consumer instanceof Subscription sub) {
             durableName = sub.getDurableName();
             clientID = sub.getClientID();
         }
@@ -185,12 +184,12 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + sql + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + sql + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -206,9 +205,7 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
     }
 
     private void throwConflictException(Consumer existc, Consumer c) throws BrokerException {
-        if (existc instanceof Subscription && c instanceof Subscription) {
-            Subscription existsub = (Subscription) existc;
-            Subscription sub = (Subscription) c;
+        if (existc instanceof Subscription existsub && c instanceof Subscription sub) {
 
             if (existsub.getShared() != sub.getShared() || existsub.getJMSShared() != sub.getJMSShared()) {
                 throw new BrokerException(br.getKString(BrokerResources.X_DURABLE_SUB_EXIST_IN_STORE_ALREADY,
@@ -260,10 +257,10 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -344,10 +341,10 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -410,10 +407,10 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -481,12 +478,12 @@ class ConsumerDAOImpl extends BaseDAOImpl implements ConsumerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + sql + "]", (IOException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof SQLException exception1) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception1);
+            } else if (e instanceof IOException exception) {
+                ex = DBManager.wrapIOException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }

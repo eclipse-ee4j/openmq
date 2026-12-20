@@ -61,11 +61,11 @@ public class BasicTopic extends com.sun.messaging.Destination implements jakarta
         if (this == anObject) {
             return true;
         }
-        if (anObject instanceof BasicTopic) {
+        if (anObject instanceof BasicTopic topic) {
             try {
                 // null test - since getTopicName could also return null
                 String name = getTopicName();
-                return Objects.equals(name, ((BasicTopic) anObject).getTopicName());
+                return Objects.equals(name, topic.getTopicName());
             } catch (JMSException e) {
                 return false;
             }

@@ -160,8 +160,8 @@ public class UniformLogFormatter extends Formatter {
                         buf.append(NVPAIR_SEPARATOR);
 
                     }
-                } else if (obj instanceof java.util.Collection) {
-                    for (Object entry : ((Collection) obj)) {
+                } else if (obj instanceof Collection collection) {
+                    for (Object entry : collection) {
                         // handle null values (remember the specs)...
                         buf.append(entry);
                         buf.append(NVPAIR_SEPARATOR);

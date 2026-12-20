@@ -593,8 +593,8 @@ public class ClusterBroadcaster implements ClusterBroadcast, MessageBusCallback,
         } catch (Exception ex) {
 
             int loglevel = Logger.ERROR;
-            if (ex instanceof BrokerException) {
-                if (((BrokerException) ex).getStatusCode() == Status.PRECONDITION_FAILED || ((BrokerException) ex).getStatusCode() == Status.NOT_FOUND) {
+            if (ex instanceof BrokerException exception) {
+                if (exception.getStatusCode() == Status.PRECONDITION_FAILED || exception.getStatusCode() == Status.NOT_FOUND) {
                     loglevel = Logger.WARNING;
                 }
             }

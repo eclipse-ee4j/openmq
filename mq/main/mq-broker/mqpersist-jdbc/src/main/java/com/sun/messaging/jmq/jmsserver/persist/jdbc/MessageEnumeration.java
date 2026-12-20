@@ -63,10 +63,10 @@ public class MessageEnumeration implements Enumeration {
         } catch (Throwable e) { //NOPMD
             Throwable myex = e;
             nextPacket = null;
-            if (e instanceof IOException) {
-                myex = DBManager.wrapIOException("[" + sql + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                myex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof IOException exception1) {
+                myex = DBManager.wrapIOException("[" + sql + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                myex = DBManager.wrapSQLException("[" + sql + "]", exception);
             }
             dao.logger.logStack(Logger.ERROR, myex.getMessage(), e);
             if (setClosed()) {

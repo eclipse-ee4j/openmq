@@ -562,7 +562,7 @@ public abstract class IMQIPService extends IMQService implements Runnable, Proto
                     connectionList.removeConnection(con.getConnectionUID(), true, GoodbyeReason.CON_FATAL_ERROR, ex.toString());
                     if (!isShuttingDown()) {
                         int level = Logger.ERROR;
-                        if (ex instanceof BrokerException && ((BrokerException) ex).getStatusCode() == Status.NOT_ALLOWED) {
+                        if (ex instanceof BrokerException exception && exception.getStatusCode() == Status.NOT_ALLOWED) {
                             level = Logger.DEBUG;
                         }
 

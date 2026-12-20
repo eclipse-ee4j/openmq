@@ -2083,9 +2083,9 @@ public class ConnectionImpl implements com.sun.messaging.jms.Connection, Traceab
         Object tmp[] = interestTable.toArray();
 
         for (int i = 0; i < tmp.length; i++) {
-            if (tmp[i] instanceof MessageConsumerImpl) {
-                ((MessageConsumerImpl) tmp[i]).receiveQueue.close();
-                ((MessageConsumerImpl) tmp[i]).isClosed = true;
+            if (tmp[i] instanceof MessageConsumerImpl impl) {
+                impl.receiveQueue.close();
+                impl.isClosed = true;
 
                 connectionLogger.log(Level.FINEST, "Message consumer closed: " + tmp[i]);
             }

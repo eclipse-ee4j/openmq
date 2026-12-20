@@ -67,9 +67,9 @@ public class ObjStoreDestListInspector extends TabledInspector {
             }
         } else if (col == 2) {
             Object object = ((ObjStoreDestCObj) conObj).getObject();
-            if (object instanceof AdministeredObject) {
+            if (object instanceof AdministeredObject administeredObject) {
                 try {
-                    String destName = ((AdministeredObject) object).getProperty(DestinationConfiguration.imqDestinationName);
+                    String destName = administeredObject.getProperty(DestinationConfiguration.imqDestinationName);
                     return destName;
                 } catch (Exception ex) {
                     return "";

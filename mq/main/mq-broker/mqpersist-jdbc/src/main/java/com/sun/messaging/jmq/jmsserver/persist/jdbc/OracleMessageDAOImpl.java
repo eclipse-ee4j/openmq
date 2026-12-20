@@ -208,12 +208,12 @@ class OracleMessageDAOImpl extends MessageDAOImpl {
                 }
 
                 Exception ex;
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
-                } else if (e instanceof IOException) {
-                    ex = DBManager.wrapIOException("[" + insertSQL + "]", (IOException) e);
-                } else if (e instanceof SQLException) {
-                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+                if (e instanceof BrokerException exception2) {
+                    throw exception2;
+                } else if (e instanceof IOException exception1) {
+                    ex = DBManager.wrapIOException("[" + insertSQL + "]", exception1);
+                } else if (e instanceof SQLException exception) {
+                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
                 } else {
                     ex = e;
                 }
@@ -326,10 +326,10 @@ class OracleMessageDAOImpl extends MessageDAOImpl {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateDestinationSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateDestinationSQL + "]", exception);
             } else {
                 ex = e;
             }

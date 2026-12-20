@@ -379,8 +379,8 @@ public class MultibrokerRouter implements ClusterRouter {
         for (int i = 0; i < ignoreVector.size(); i++) {
             try {
                 o = ignoreVector.get(i);
-                if (o instanceof Consumer) {
-                    cuid = ((Consumer) o).getConsumerUID();
+                if (o instanceof Consumer consumer) {
+                    cuid = consumer.getConsumerUID();
                 } else {
                     cuid = (ConsumerUID) o;
                 }

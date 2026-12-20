@@ -471,8 +471,7 @@ public class Agent {
             } catch (Exception e) {
                 String name;
 
-                if (mbean instanceof MQMBeanReadOnly) {
-                    MQMBeanReadOnly mqmb = (MQMBeanReadOnly) mbean;
+                if (mbean instanceof MQMBeanReadOnly mqmb) {
                     name = mqmb.getMBeanName();
                 } else {
                     name = mbeanName.toString();

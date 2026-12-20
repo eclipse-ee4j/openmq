@@ -93,8 +93,7 @@ public class GetServicesHandler extends AdminCmdHandler {
             si.nConnections = cm.getNumConnections(service);
             si.state = service.getState();
 
-            if (service instanceof IMQService) {
-                IMQService ss = (IMQService) service;
+            if (service instanceof IMQService ss) {
                 si.currentThreads = ss.getActiveThreadpool();
                 si.minThreads = ss.getMinThreadpool();
                 si.maxThreads = ss.getMaxThreadpool();

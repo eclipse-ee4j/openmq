@@ -76,8 +76,8 @@ class TransactionReaper implements TimerEventHandler {
 
         @Override
         public boolean equals(Object obj) {
-            if (obj instanceof TIDEntry) {
-                return tid.equals(((TIDEntry) obj).tid);
+            if (obj instanceof TIDEntry entry) {
+                return tid.equals(entry.tid);
             }
             return false;
         }
@@ -145,7 +145,7 @@ class TransactionReaper implements TimerEventHandler {
             brokers = translist.getClusterTransactionBrokers(tid);
         } catch (Exception e) {
             boolean logstack = true;
-            if (e instanceof BrokerException && ((BrokerException) e).getStatusCode() == Status.NOT_FOUND) {
+            if (e instanceof BrokerException exception && exception.getStatusCode() == Status.NOT_FOUND) {
                 logstack = false;
             }
             String emsg = translist.br.getKString(translist.br.W_UNABLE_GET_TXN_BROKERS_ON_TXN_COMPLETE, tid, e.getMessage());

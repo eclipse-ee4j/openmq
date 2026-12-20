@@ -354,12 +354,12 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
                 }
 
                 Exception ex;
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
-                } else if (e instanceof IOException) {
-                    ex = DBManager.wrapIOException("[" + insertSQL + "]", (IOException) e);
-                } else if (e instanceof SQLException) {
-                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+                if (e instanceof BrokerException exception2) {
+                    throw exception2;
+                } else if (e instanceof IOException exception1) {
+                    ex = DBManager.wrapIOException("[" + insertSQL + "]", exception1);
+                } else if (e instanceof SQLException exception) {
+                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
                 } else {
                     ex = e;
                 }
@@ -450,10 +450,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateDestinationSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateDestinationSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -550,14 +550,14 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                if (!(e instanceof StoreBeingTakenOverException) && ((BrokerException) e).getStatusCode() != Status.NOT_FOUND) {
-                    ((BrokerException) e).setSQLRecoverable(true);
-                    ((BrokerException) e).setSQLReplayCheck(replayck);
+            if (e instanceof BrokerException exception1) {
+                if (!(e instanceof StoreBeingTakenOverException) && exception1.getStatusCode() != Status.NOT_FOUND) {
+                    exception1.setSQLRecoverable(true);
+                    exception1.setSQLReplayCheck(replayck);
                 }
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", (SQLException) e);
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -637,10 +637,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -729,10 +729,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -805,20 +805,18 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof InvalidPacketException) {
-                InvalidPacketException ipe = (InvalidPacketException) e;
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof InvalidPacketException ipe) {
                 ipe.appendMessage("[" + id + ", " + dstUID + "][" + selectSQL + "]");
                 ex = ipe;
-            } else if (e instanceof PacketReadEOFException) {
-                PacketReadEOFException pre = (PacketReadEOFException) e;
+            } else if (e instanceof PacketReadEOFException pre) {
                 pre.appendMessage("[" + id + ", " + dstUID + "][" + selectSQL + "]");
                 ex = pre;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + selectSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + selectSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -880,20 +878,18 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof InvalidPacketException) {
-                InvalidPacketException ipe = (InvalidPacketException) e;
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof InvalidPacketException ipe) {
                 ipe.appendMessage("[" + selectMsgsByBrokerSQL + "]");
                 ex = ipe;
-            } else if (e instanceof PacketReadEOFException) {
-                PacketReadEOFException pre = (PacketReadEOFException) e;
+            } else if (e instanceof PacketReadEOFException pre) {
                 pre.appendMessage("[" + selectMsgsByBrokerSQL + "]");
                 ex = pre;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + selectMsgsByBrokerSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectMsgsByBrokerSQL + "]", (SQLException) e);
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + selectMsgsByBrokerSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectMsgsByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -957,12 +953,12 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + selectMsgIDsAndDstIDsByBrokerSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectMsgIDsAndDstIDsByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + selectMsgIDsAndDstIDsByBrokerSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectMsgIDsAndDstIDsByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1035,10 +1031,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1137,10 +1133,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
         } catch (Throwable e) { //NOPMD
             Throwable ex = e;
             try {
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
-                } else if (e instanceof SQLException) {
-                    ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+                if (e instanceof BrokerException exception1) {
+                    throw exception1;
+                } else if (e instanceof SQLException exception) {
+                    ex = DBManager.wrapSQLException("[" + sql + "]", exception);
                 }
                 throw new BrokerException(br.getKString(BrokerResources.X_LOAD_MESSAGES_FOR_DST_FAILED), dstID, ex);
             } finally {
@@ -1198,13 +1194,13 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                if (((BrokerException) e).getStatusCode() != Status.NOT_FOUND) {
-                    ((BrokerException) e).setSQLRecoverable(true);
+            if (e instanceof BrokerException exception1) {
+                if (exception1.getStatusCode() != Status.NOT_FOUND) {
+                    exception1.setSQLRecoverable(true);
                 }
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectCountByConsumerAckedSQL + "]", (SQLException) e);
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectCountByConsumerAckedSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1271,10 +1267,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectExistSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectExistSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1412,10 +1408,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectCountByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectCountByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1492,10 +1488,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1597,8 +1593,8 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
                         }
                     } else {
                         bytes = rs.getBytes(1);
-                        if (bytes != null && (origex instanceof PacketReadEOFException)) {
-                            if (((PacketReadEOFException) origex).getBytesRead() < bytes.length) {
+                        if (bytes != null && (origex instanceof PacketReadEOFException exception)) {
+                            if (exception.getBytesRead() < bytes.length) {
                                 throw origex;
                             }
                         }
@@ -1721,10 +1717,10 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1821,8 +1817,8 @@ class MessageDAOImpl extends BaseDAOImpl implements MessageDAO {
             }
 
             Exception ex = e;
-            if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             }
             String[] args = { badSysIdStr, realId, duidStr, e.getMessage() };
             throw new BrokerException(br.getKString(BrokerResources.X_REPAIR_CORRUPTED_MSGID_IN_STORE, args), ex);

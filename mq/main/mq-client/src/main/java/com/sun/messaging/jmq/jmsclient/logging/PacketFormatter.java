@@ -82,8 +82,8 @@ public class PacketFormatter extends SimpleFormatter {
         if (obj != null) {
 
             for (int i = 0; i < obj.length; i++) {
-                if (obj[i] instanceof ReadOnlyPacket) {
-                    pkt = (ReadOnlyPacket) obj[i];
+                if (obj[i] instanceof ReadOnlyPacket packet) {
+                    pkt = packet;
                     break;
                 }
             }

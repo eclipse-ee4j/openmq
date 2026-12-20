@@ -101,8 +101,7 @@ public class UpdateProperties extends Properties {
     public Object put(Object name, Object value) {
         Object o = super.get(name);
         Object retobj = null;
-        if (o instanceof WatchedProperty) {
-            WatchedProperty wp = (WatchedProperty) o;
+        if (o instanceof WatchedProperty wp) {
             retobj = wp.getValue();
             wp.setValue((String) value);
         } else {
@@ -115,8 +114,7 @@ public class UpdateProperties extends Properties {
     public Object remove(Object key) {
         Object o = super.get(key);
         Object retobj = null;
-        if (o instanceof WatchedProperty) {
-            WatchedProperty wp = (WatchedProperty) o;
+        if (o instanceof WatchedProperty wp) {
             retobj = wp.getValue();
             wp.setValue((String) null);
         } else {
@@ -261,8 +259,8 @@ public class UpdateProperties extends Properties {
     public void updateProperty(String key, String value, boolean save) throws PropertyUpdateException, IOException {
         // first get the old property
         Object prop = super.get(key);
-        if (prop instanceof WatchedProperty) {
-            Vector listeners = ((WatchedProperty) prop).getListeners();
+        if (prop instanceof WatchedProperty property) {
+            Vector listeners = property.getListeners();
             if (listeners != null) {
                 synchronized (listeners) {
                     for (int i = 0; i < listeners.size(); i++) {
@@ -276,7 +274,7 @@ public class UpdateProperties extends Properties {
                     }
                 }
             }
-            ((WatchedProperty) prop).setValue(value);
+            property.setValue(value);
         } else {
             super.setProperty(key, value);
         }
@@ -334,8 +332,8 @@ public class UpdateProperties extends Properties {
             String key = (String) _enum.nextElement();
             String value = (String) values.get(key);
             Object prop = super.get(key);
-            if (prop instanceof WatchedProperty) {
-                Vector listeners = ((WatchedProperty) prop).getListeners();
+            if (prop instanceof WatchedProperty property) {
+                Vector listeners = property.getListeners();
                 if (listeners != null) {
                     synchronized (listeners) {
                         for (int i = 0; i < listeners.size(); i++) {
@@ -396,12 +394,12 @@ public class UpdateProperties extends Properties {
             return null;
         }
 
-        if (prop instanceof WatchedProperty) {
-            return ((WatchedProperty) prop).getValue();
+        if (prop instanceof WatchedProperty property) {
+            return property.getValue();
         }
 
-        if (prop instanceof String) {
-            return (String) prop;
+        if (prop instanceof String string) {
+            return string;
         }
 
         return null;
@@ -523,8 +521,7 @@ public class UpdateProperties extends Properties {
      */
     public void removeListener(String name, ConfigListener listener) {
         Object prop = super.get(name);
-        if (prop instanceof WatchedProperty) {
-            WatchedProperty watcher = (WatchedProperty) prop;
+        if (prop instanceof WatchedProperty watcher) {
             watcher.removeListener(listener);
         }
     }

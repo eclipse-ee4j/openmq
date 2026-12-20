@@ -424,8 +424,8 @@ public class HeartbeatService implements HeartbeatCallback, ClusterListener, Con
             if (DEBUG) {
                 logger.logStack(logger.INFO, "HEARTBEAT: Ignore data from " + sender + " because " + e.getMessage(), e);
             }
-            if (e instanceof IOException) {
-                throw (IOException) e;
+            if (e instanceof IOException exception) {
+                throw exception;
             }
             throw new IOException(e.getMessage());
         }

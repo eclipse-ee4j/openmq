@@ -344,8 +344,8 @@ public abstract class IMQConnection extends Connection implements com.sun.messag
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof Connection) {
-            return ((Connection) obj).getConnectionUID().equals(this.getConnectionUID());
+        if (obj instanceof Connection connection) {
+            return connection.getConnectionUID().equals(this.getConnectionUID());
         }
         return false;
     }

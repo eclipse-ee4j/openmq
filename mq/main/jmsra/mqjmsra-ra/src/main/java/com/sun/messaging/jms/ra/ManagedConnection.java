@@ -408,8 +408,7 @@ public class ManagedConnection implements jakarta.resource.spi.ManagedConnection
             return;
         }
         // Check that 'connection' is our ConnectionAdapter
-        if (connection instanceof ConnectionAdapter) {
-            ConnectionAdapter connection_adapter = (ConnectionAdapter) connection;
+        if (connection instanceof ConnectionAdapter connection_adapter) {
             connection_adapter.associateManagedConnection(this);
             this.ca = connection_adapter;
 

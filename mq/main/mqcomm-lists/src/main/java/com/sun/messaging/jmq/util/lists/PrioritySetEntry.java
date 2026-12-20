@@ -46,13 +46,13 @@ class PrioritySetEntry<E> extends SetEntry<E> {
 
         @Override
         public int compare(Object o1, Object o2) {
-            if (o1 instanceof PrioritySetEntry && o2 instanceof PrioritySetEntry) {
+            if (o1 instanceof PrioritySetEntry entry && o2 instanceof PrioritySetEntry entry1) {
                 // compare
-                if (((PrioritySetEntry) o1).priority != ((PrioritySetEntry) o2).priority) {
-                    return ((PrioritySetEntry) o1).priority - ((PrioritySetEntry) o2).priority;
+                if (entry.priority != entry1.priority) {
+                    return entry.priority - entry1.priority;
                 }
-                Object d1 = ((PrioritySetEntry) o1).data;
-                Object d2 = ((PrioritySetEntry) o2).data;
+                Object d1 = entry.data;
+                Object d2 = entry1.data;
                 return datacmp.compare(d1, d2);
             } else if (o1 instanceof PrioritySetEntry) {
                 Object d1 = ((SetEntry) o1).data;

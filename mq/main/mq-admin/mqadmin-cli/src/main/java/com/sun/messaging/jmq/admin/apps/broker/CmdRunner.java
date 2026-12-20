@@ -182,8 +182,7 @@ public class CmdRunner implements BrokerCmdOptions, BrokerConstants, AdminEventL
      */
     @Override
     public void adminEventDispatched(AdminEvent e) {
-        if (e instanceof BrokerCmdStatusEvent) {
-            BrokerCmdStatusEvent be = (BrokerCmdStatusEvent) e;
+        if (e instanceof BrokerCmdStatusEvent be) {
             int type = be.getType();
 
             if (type == BrokerCmdStatusEvent.BROKER_BUSY) {

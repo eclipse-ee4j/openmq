@@ -78,8 +78,8 @@ public class MQResourceBundle extends ResourceBundle {
                 if (o == null) {
                     // Not in cache. Convert if string
                     o = rb.getObject(key);
-                    if (o instanceof String) {
-                        o = unix2native((String) o);
+                    if (o instanceof String string) {
+                        o = unix2native(string);
                         cache.put(key, o);
                     }
                 }
@@ -102,8 +102,8 @@ public class MQResourceBundle extends ResourceBundle {
         // the following check is needed because when the
         // second argument is of type Object[], this method
         // is called instead of getString(String, Object[])
-        if (arg instanceof Object[]) {
-            return MessageFormat.format(getString(key), (Object[]) arg);
+        if (arg instanceof Object[] objects) {
+            return MessageFormat.format(getString(key), objects);
         } else {
             Object[] args = { arg };
 

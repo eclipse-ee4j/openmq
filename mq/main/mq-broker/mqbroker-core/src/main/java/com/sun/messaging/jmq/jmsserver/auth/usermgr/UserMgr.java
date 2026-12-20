@@ -655,8 +655,7 @@ public class UserMgr {
              */
             Output.stdErrPrintln(br.getString(br.E_ERROR), br.getKString(br.E_MISSING_ARG, option));
 
-        } else if (e instanceof BadNameValueArgException) {
-            BadNameValueArgException bnvae = (BadNameValueArgException) e;
+        } else if (e instanceof BadNameValueArgException bnvae) {
             String badArg = bnvae.getArg();
 
             Output.stdErrPrintln(br.getString(br.E_ERROR), br.getKString(br.E_BAD_NV_ARG, badArg, option));

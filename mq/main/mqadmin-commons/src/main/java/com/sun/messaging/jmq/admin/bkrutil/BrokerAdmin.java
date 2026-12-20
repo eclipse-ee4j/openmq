@@ -273,11 +273,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     if (getDebug()) {
-                        printServiceInfoList((Vector) obj);
+                        printServiceInfoList(vector);
                     }
-                    return (Vector) obj;
+                    return vector;
                 }
             }
 
@@ -805,11 +805,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     if (getDebug()) {
-                        printDestinationInfoList((Vector) obj);
+                        printDestinationInfoList(vector);
                     }
-                    return (Vector) obj;
+                    return vector;
                 }
             }
         } catch (Exception e) {
@@ -1008,8 +1008,8 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Properties) {
-                    return (Properties) obj;
+                if (obj instanceof Properties properties) {
+                    return properties;
                 }
             }
 
@@ -1299,11 +1299,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     if (getDebug()) {
-                        printDurableInfoList((Vector) obj);
+                        printDurableInfoList(vector);
                     }
-                    return (Vector) obj;
+                    return vector;
                 }
             }
 
@@ -1653,11 +1653,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     if (getDebug()) {
-                        printClusterList((Vector) obj);
+                        printClusterList(vector);
                     }
-                    return (Vector) obj;
+                    return vector;
                 }
             }
         } catch (Exception e) {
@@ -1713,11 +1713,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     if (getDebug()) {
-                        printJMXList((Vector) obj);
+                        printJMXList(vector);
                     }
-                    return (Vector) obj;
+                    return vector;
                 }
             }
         } catch (Exception e) {
@@ -1787,11 +1787,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     /*
                      * if (getDebug()) { printJMXList((Vector)obj); }
                      */
-                    return (Vector) obj;
+                    return vector;
                 }
             }
         } catch (Exception e) {
@@ -2030,11 +2030,11 @@ public class BrokerAdmin extends BrokerAdminConn {
                 CommonGlobals.stdOutPrintln("JMQ_QUANTTY: " + quantity);
             }
 
-            if (obj instanceof Vector) {
+            if (obj instanceof Vector vector) {
                 if (getDebug()) {
-                    printTxnInfoList((Vector) obj);
+                    printTxnInfoList(vector);
                 }
-                return (Vector) obj;
+                return vector;
             }
         } catch (Exception e) {
             handleReceiveExceptions(e);
@@ -2163,11 +2163,11 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Vector) {
+                if (obj instanceof Vector vector) {
                     if (getDebug()) {
-                        printConnectionInfoList((Vector) obj);
+                        printConnectionInfoList(vector);
                     }
-                    return (Vector) obj;
+                    return vector;
                 }
             }
         } catch (Exception e) {
@@ -2296,8 +2296,8 @@ public class BrokerAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Hashtable) {
-                    return (Hashtable) obj;
+                if (obj instanceof Hashtable hashtable) {
+                    return hashtable;
                 }
             }
 

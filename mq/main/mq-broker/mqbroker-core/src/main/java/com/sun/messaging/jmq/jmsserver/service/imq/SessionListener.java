@@ -412,9 +412,7 @@ class SessionListener implements com.sun.messaging.jmq.util.lists.EventListener,
         }
 
         // deal with consumers (the synchronous case)
-        if (target instanceof com.sun.messaging.jmq.jmsserver.core.Consumer) {
-            // notify on the ConsumerUID
-            com.sun.messaging.jmq.jmsserver.core.Consumer cc = (com.sun.messaging.jmq.jmsserver.core.Consumer) target;
+        if (target instanceof com.sun.messaging.jmq.jmsserver.core.Consumer cc) {
             ConsumerUID cuid = cc.getConsumerUID();
             if (cc.isBusy()) {
                 synchronized (cuid) {

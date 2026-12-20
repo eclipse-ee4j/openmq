@@ -25,8 +25,8 @@ public class DebugConverters {
     }
 
     public static String toString(Xid foreignXid) {
-         return String.format("(GlobalTransactionID=%s, BranchQualifier=%s) ",
-                              Arrays.toString(foreignXid.getGlobalTransactionId()),
-                              Arrays.toString(foreignXid.getBranchQualifier()));
+         return "(GlobalTransactionID=%s, BranchQualifier=%s) ".formatted(
+         Arrays.toString(foreignXid.getGlobalTransactionId()),
+         Arrays.toString(foreignXid.getBranchQualifier()));
     }
 }

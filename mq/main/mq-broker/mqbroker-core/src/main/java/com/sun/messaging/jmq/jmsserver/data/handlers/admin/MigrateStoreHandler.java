@@ -154,8 +154,8 @@ public class MigrateStoreHandler extends AdminCmdHandler {
                 } catch (Throwable t) { //NOPMD
                     status = Status.NOT_MODIFIED;
                     errMsg = "Unable to get a connected broker to takeover this broker's store: " + t.getMessage();
-                    if ((t instanceof OperationNotAllowedException)
-                            && ((OperationNotAllowedException) t).getOperation().equals(MessageType.getString(MessageType.MIGRATESTORE_BROKER))) {
+                    if ((t instanceof OperationNotAllowedException exception)
+                            && exception.getOperation().equals(MessageType.getString(MessageType.MIGRATESTORE_BROKER))) {
                         logger.log(logger.ERROR, errMsg);
                     } else {
                         logger.logStack(logger.ERROR, errMsg, t);
@@ -171,8 +171,8 @@ public class MigrateStoreHandler extends AdminCmdHandler {
             BrokerStateHandler.setExclusiveRequestLock(ExclusiveRequest.MIGRATE_STORE);
         } catch (Throwable t) { //NOPMD
             status = Status.PRECONDITION_FAILED;
-            if (t instanceof BrokerException) {
-                status = ((BrokerException) t).getStatusCode();
+            if (t instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
             errMsg = MessageType.getString(MessageType.MIGRATESTORE_BROKER) + ": " + Status.getString(status) + " - " + t.getMessage();
             logger.log(Logger.ERROR, errMsg);
@@ -201,8 +201,8 @@ public class MigrateStoreHandler extends AdminCmdHandler {
                     }
                 } catch (Throwable t) { //NOPMD
                     status = Status.PRECONDITION_FAILED;
-                    if (t instanceof BrokerException) {
-                        status = ((BrokerException) t).getStatusCode();
+                    if (t instanceof BrokerException exception) {
+                        status = exception.getStatusCode();
                     }
                     errMsg = MessageType.getString(MessageType.MIGRATESTORE_BROKER) + ": " + Status.getString(status) + " - " + t.getMessage();
                     logger.log(Logger.ERROR, errMsg);
@@ -227,8 +227,8 @@ public class MigrateStoreHandler extends AdminCmdHandler {
 
                             status = Status.PRECONDITION_FAILED;
 
-                            if (ex instanceof OperationNotAllowedException) {
-                                if (((OperationNotAllowedException) ex).getOperation().equals(MessageType.getString(MessageType.MIGRATESTORE_BROKER))) {
+                            if (ex instanceof OperationNotAllowedException exception) {
+                                if (exception.getOperation().equals(MessageType.getString(MessageType.MIGRATESTORE_BROKER))) {
                                     status = Status.NOT_MODIFIED;
                                     noop = true;
                                 }
@@ -265,8 +265,7 @@ public class MigrateStoreHandler extends AdminCmdHandler {
 
                 if (!noop) {
                     try {
-                        if (con instanceof IMQBasicConnection) {
-                            IMQBasicConnection ipCon = (IMQBasicConnection) con;
+                        if (con instanceof IMQBasicConnection ipCon) {
                             ipCon.flushControl(1000);
                         }
                         try {
@@ -362,8 +361,8 @@ public class MigrateStoreHandler extends AdminCmdHandler {
             status = Status.ERROR;
             errMsg = e.getMessage();
             logger.logStack(logger.ERROR, errMsg, e);
-            if (e instanceof BrokerException) {
-                status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
             if (status == Status.BAD_REQUEST || status == Status.NOT_ALLOWED || status == Status.NOT_MODIFIED || status == Status.UNAVAILABLE
                     || status == Status.PRECONDITION_FAILED) {

@@ -443,8 +443,8 @@ public class PHashMap extends ConcurrentHashMap {
             boolean b = set.remove(o);
             if (b) {
                 Object key = null;
-                if (o instanceof Map.Entry) {
-                    key = ((Map.Entry) o).getKey();
+                if (o instanceof Map.Entry entry) {
+                    key = entry.getKey();
                 } else {
                     key = o;
                 }
@@ -530,8 +530,8 @@ public class PHashMap extends ConcurrentHashMap {
         public void remove() {
             iterator.remove();
             Object key = null;
-            if (current instanceof Map.Entry) {
-                key = ((Map.Entry) current).getKey();
+            if (current instanceof Map.Entry entry) {
+                key = entry.getKey();
             } else {
                 key = current;
             }

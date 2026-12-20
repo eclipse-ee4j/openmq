@@ -377,8 +377,8 @@ class BridgeAdmin extends BrokerAdminConn {
             Object obj;
 
             if ((obj = mesg.getObject()) != null) {
-                if (obj instanceof Hashtable) {
-                    return (Hashtable) obj;
+                if (obj instanceof Hashtable hashtable) {
+                    return hashtable;
                 }
             }
 

@@ -153,8 +153,8 @@ class BrokerLinkWriter extends Thread {
     }
 
     private void sendPacketDirect(Object p) throws IOException {
-        if (p instanceof GPacket) {
-            sendPacketDirect((GPacket) p, true);
+        if (p instanceof GPacket packet) {
+            sendPacketDirect(packet, true);
         } else {
             sendPacketDirect((Packet) p, true);
         }

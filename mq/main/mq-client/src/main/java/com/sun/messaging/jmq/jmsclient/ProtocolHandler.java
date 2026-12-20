@@ -1174,8 +1174,7 @@ public class ProtocolHandler {
      */
     private void createDestination(com.sun.messaging.Destination destination, boolean isRetry) throws JMSException {
         if (destination.isTemporary()) {
-            if (destination instanceof TemporaryDestination) {
-                TemporaryDestination tmpDest = (TemporaryDestination) destination;
+            if (destination instanceof TemporaryDestination tmpDest) {
 
                 if (!tmpDest.checkSendCreateDest(destination, this.connection)) {
                     return;
@@ -2033,8 +2032,8 @@ public class ProtocolHandler {
 
         // XXX PROTOCOL3.5 --
         // Session support
-        if (consumer instanceof MessageConsumerImpl) {
-            props.put("JMQSessionID", Long.valueOf(((MessageConsumerImpl) consumer).getSession().getBrokerSessionID()));
+        if (consumer instanceof MessageConsumerImpl impl) {
+            props.put("JMQSessionID", Long.valueOf(impl.getSession().getBrokerSessionID()));
         } else if (consumer instanceof ConnectionConsumerImpl) {
             this.hasConnectionConsumer = true;
         }
@@ -2132,9 +2131,9 @@ public class ProtocolHandler {
         // XXX PROTOCOL3.5
         // Add last delivered SysMessageID as body and set the
         // JMQBodyType property.
-        if (consumer instanceof MessageConsumerImpl) {
-            SysMessageID lastID = ((MessageConsumerImpl) consumer).getLastDeliveredID();
-            boolean lastIDInTransaction = ((MessageConsumerImpl) consumer).getLastDeliveredIDInTransaction();
+        if (consumer instanceof MessageConsumerImpl impl) {
+            SysMessageID lastID = impl.getLastDeliveredID();
+            boolean lastIDInTransaction = impl.getLastDeliveredIDInTransaction();
             if (lastID != null) {
                 ByteArrayOutputStream bos = new ByteArrayOutputStream(ACK_MESSAGE_BODY_SIZE);
                 DataOutputStream dos = new DataOutputStream(bos);

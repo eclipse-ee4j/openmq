@@ -932,20 +932,20 @@ public class MessageProducerImpl implements MessageProducer {
     }
 
     protected void checkTemporaryDestination(Destination dest) throws JMSException {
-        if (dest instanceof TemporaryDestination) {
+        if (dest instanceof TemporaryDestination temporaryDestination) {
             // check whether the temporary destination has been deleted
-            if (((TemporaryDestination) dest).isDeleted()) {
+            if (temporaryDestination.isDeleted()) {
                 String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_TEMP_DESTINATION_DELETED,
-                        ((TemporaryDestination) dest).getName());
+                        temporaryDestination.getName());
                 ExceptionHandler.throwJMSException(new InvalidDestinationException(errorString, AdministeredObject.cr.X_TEMP_DESTINATION_DELETED));
             }
 
             // check whether the owning connection is closed
-            ConnectionImpl connection = ((TemporaryDestination) dest).connection;
+            ConnectionImpl connection = temporaryDestination.connection;
             if (connection != null) { // local temp destination.
                 if (connection.isClosed) {
                     String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_TEMP_DESTINATION_INVALID,
-                            ((TemporaryDestination) dest).getName());
+                            temporaryDestination.getName());
                     ExceptionHandler.throwJMSException(new InvalidDestinationException(errorString, AdministeredObject.cr.X_TEMP_DESTINATION_INVALID));
                 }
             }
@@ -1088,8 +1088,8 @@ public class MessageProducerImpl implements MessageProducer {
 
         if (destination != null) {
             ht.put("Destination Class", destination.getClass().getName());
-            if (destination instanceof com.sun.messaging.Destination) {
-                ht.put("Destination", ((com.sun.messaging.Destination) destination).getName());
+            if (destination instanceof com.sun.messaging.Destination destination1) {
+                ht.put("Destination", destination1.getName());
             }
 
             Enumeration enum2 = producerStates.elements();

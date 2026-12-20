@@ -93,8 +93,8 @@ public class ChangeClusterMasterBrokerHandler extends AdminCmdHandler {
             BrokerStateHandler.setExclusiveRequestLock(ExclusiveRequest.CHANGE_MASTER_BROKER);
         } catch (Throwable t) { //NOPMD
             status = Status.PRECONDITION_FAILED;
-            if (t instanceof BrokerException) {
-                status = ((BrokerException) t).getStatusCode();
+            if (t instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
             emsg = MessageType.getString(MessageType.CHANGE_CLUSTER_MASTER_BROKER) + ": " + Status.getString(status) + " - " + t.getMessage();
             logger.log(Logger.ERROR, emsg);
@@ -185,8 +185,8 @@ public class ChangeClusterMasterBrokerHandler extends AdminCmdHandler {
         } catch (Exception e) {
             status = Status.ERROR;
             emsg = e.getMessage();
-            if (e instanceof BrokerException) {
-                status = ((BrokerException) e).getStatusCode();
+            if (e instanceof BrokerException exception) {
+                status = exception.getStatusCode();
                 emsg = emsg + "[" + Status.getString(status) + "]";
             }
             logger.logStack(Logger.ERROR, emsg, e);

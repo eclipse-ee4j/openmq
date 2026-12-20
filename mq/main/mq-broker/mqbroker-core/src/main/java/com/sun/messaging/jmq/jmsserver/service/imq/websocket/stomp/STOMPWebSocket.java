@@ -155,8 +155,8 @@ public class STOMPWebSocket extends MQWebSocket implements StompOutputHandler {
         }
         Exception ex = message.getParseException();
         if (ex != null) {
-            if (ex instanceof StompFrameParseException) {
-                message = (StompFrameMessageImpl) ((StompFrameParseException) ex).getStompMessageERROR(StompFrameMessageImpl.getFactory(), logger);
+            if (ex instanceof StompFrameParseException exception) {
+                message = (StompFrameMessageImpl) exception.getStompMessageERROR(StompFrameMessageImpl.getFactory(), logger);
             } else {
                 message = (StompFrameMessageImpl) (new StompFrameParseException(ex.getMessage(), ex)).getStompMessageERROR(StompFrameMessageImpl.getFactory(),
                         logger);

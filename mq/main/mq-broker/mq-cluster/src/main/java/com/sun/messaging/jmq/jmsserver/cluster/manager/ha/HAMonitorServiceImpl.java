@@ -728,8 +728,8 @@ public class HAMonitorServiceImpl implements HAMonitorService, ClusterListener {
         dbroker.brokerSession = cb.getBrokerSessionUID();
         dbroker.storeSession = cb.getStoreSessionUID();
         dbroker.extraInfo = extraInfo1;
-        if (cb instanceof RepHAClusteredBrokerImpl) {
-            dbroker.brokerName = ((RepHAClusteredBrokerImpl) cb).getNodeName();
+        if (cb instanceof RepHAClusteredBrokerImpl impl) {
+            dbroker.brokerName = impl.getNodeName();
             dbroker.storeSession = (UID) extraInfo2;
         } else {
             dbroker.brokerName = cb.getBrokerName();
@@ -748,8 +748,8 @@ public class HAMonitorServiceImpl implements HAMonitorService, ClusterListener {
         try {
             ((TakeoverThread) takeoverRunnable).doTakeover();
         } catch (Exception e) {
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e, Status.ERROR);
         }
@@ -1065,10 +1065,10 @@ public class HAMonitorServiceImpl implements HAMonitorService, ClusterListener {
 
                         itr.remove();
                     } catch (Exception ex) {
-                        if (ex instanceof TakeoverLockException) {
+                        if (ex instanceof TakeoverLockException exception1) {
                             BrokerState state = null;
                             String takeoverBy = null;
-                            HABrokerInfo bkrInfo = ((TakeoverLockException) ex).getBrokerInfo();
+                            HABrokerInfo bkrInfo = exception1.getBrokerInfo();
                             if (bkrInfo == null) {
                                 // This shouldn't happens but just in case
                                 try {
@@ -1102,7 +1102,7 @@ public class HAMonitorServiceImpl implements HAMonitorService, ClusterListener {
                                 logger.logStack(Logger.ERROR, ex2.getMessage(), ex2);
                             }
 
-                        } else if (ex instanceof BrokerException && ((BrokerException) ex).getStatusCode() == Status.CONFLICT) {
+                        } else if (ex instanceof BrokerException exception && exception.getStatusCode() == Status.CONFLICT) {
                             logger.log(Logger.WARNING, ex.getMessage());
                         } else {
                             if (tracker.getStage() >= TakingoverTracker.AFTER_DB_SWITCH_OWNER) {

@@ -257,28 +257,28 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
             throws JMSException {
         DirectPacket jmsMsg = null;
 
-        if (foreignMessage instanceof jakarta.jms.TextMessage) {
-            DirectTextPacket dtp = new DirectTextPacket(ds, ((jakarta.jms.TextMessage) foreignMessage).getText());
+        if (foreignMessage instanceof jakarta.jms.TextMessage message4) {
+            DirectTextPacket dtp = new DirectTextPacket(ds, message4.getText());
             jmsMsg = dtp;
-        } else if (foreignMessage instanceof jakarta.jms.MapMessage) {
+        } else if (foreignMessage instanceof jakarta.jms.MapMessage message3) {
             DirectMapPacket dmp = new DirectMapPacket(ds);
             String tkey = null;
-            Enumeration keys = ((jakarta.jms.MapMessage) foreignMessage).getMapNames();
+            Enumeration keys = message3.getMapNames();
             while (keys.hasMoreElements()) {
                 tkey = (String) keys.nextElement();
-                dmp.setObject(tkey, ((jakarta.jms.MapMessage) foreignMessage).getObject(tkey));
+                dmp.setObject(tkey, message3.getObject(tkey));
             }
             jmsMsg = dmp;
-        } else if (foreignMessage instanceof jakarta.jms.ObjectMessage) {
-            DirectObjectPacket dop = new DirectObjectPacket(ds, ((jakarta.jms.ObjectMessage) foreignMessage).getObject());
+        } else if (foreignMessage instanceof jakarta.jms.ObjectMessage message2) {
+            DirectObjectPacket dop = new DirectObjectPacket(ds, message2.getObject());
             jmsMsg = dop;
-        } else if (foreignMessage instanceof jakarta.jms.BytesMessage) {
+        } else if (foreignMessage instanceof jakarta.jms.BytesMessage message1) {
             DirectBytesPacket dbp = new DirectBytesPacket(ds);
-            ((jakarta.jms.BytesMessage) foreignMessage).reset();
+            message1.reset();
             try {
                 byte b;
                 while (true) {
-                    b = ((jakarta.jms.BytesMessage) foreignMessage).readByte();
+                    b = message1.readByte();
                     dbp.writeByte(b);
                 }
             } catch (jakarta.jms.MessageEOFException meofe) {
@@ -291,13 +291,13 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
                 throw jmse;
             }
             jmsMsg = dbp;
-        } else if (foreignMessage instanceof jakarta.jms.StreamMessage) {
+        } else if (foreignMessage instanceof jakarta.jms.StreamMessage message) {
             DirectStreamPacket dsp = new DirectStreamPacket(ds);
-            ((jakarta.jms.StreamMessage) foreignMessage).reset();
+            message.reset();
             Object obj = null;
             try {
                 while (true) {
-                    obj = ((jakarta.jms.StreamMessage) foreignMessage).readObject();
+                    obj = message.readObject();
                     dsp.writeObject(obj);
                 }
             } catch (jakarta.jms.MessageEOFException meofe) {
@@ -1602,11 +1602,11 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
      * Get the name of the JMS Destination for this JMS Message
      */
     protected String _getJMSDestinationName() throws JMSException {
-        if (this.jmsDestination instanceof jakarta.jms.Queue) {
-            return ((jakarta.jms.Queue) this.jmsDestination).getQueueName();
+        if (this.jmsDestination instanceof jakarta.jms.Queue queue) {
+            return queue.getQueueName();
         }
-        if (this.jmsDestination instanceof jakarta.jms.Topic) {
-            return ((jakarta.jms.Topic) this.jmsDestination).getTopicName();
+        if (this.jmsDestination instanceof jakarta.jms.Topic topic) {
+            return topic.getTopicName();
         }
         return null;
     }
@@ -1615,11 +1615,11 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
      * Get the name of the JMS ReplyTo Destination for this JMS Message
      */
     protected String _getJMSReplyToName() throws JMSException {
-        if (this.jmsReplyTo instanceof jakarta.jms.Queue) {
-            return ((jakarta.jms.Queue) this.jmsReplyTo).getQueueName();
+        if (this.jmsReplyTo instanceof jakarta.jms.Queue queue) {
+            return queue.getQueueName();
         }
-        if (this.jmsReplyTo instanceof jakarta.jms.Topic) {
-            return ((jakarta.jms.Topic) this.jmsReplyTo).getTopicName();
+        if (this.jmsReplyTo instanceof jakarta.jms.Topic topic) {
+            return topic.getTopicName();
         }
         return null;
     }

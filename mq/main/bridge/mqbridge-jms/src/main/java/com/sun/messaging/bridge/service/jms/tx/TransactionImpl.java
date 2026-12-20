@@ -235,17 +235,17 @@ public class TransactionImpl implements Transaction {
             }
         }
         if (ex != null) {
-            if (ex instanceof SystemException) {
-                throw (SystemException) ex;
+            if (ex instanceof SystemException exception) {
+                throw exception;
             }
-            if (ex instanceof HeuristicMixedException) {
-                throw (HeuristicMixedException) ex;
+            if (ex instanceof HeuristicMixedException exception) {
+                throw exception;
             }
-            if (ex instanceof IllegalStateException) {
-                throw (IllegalStateException) ex;
+            if (ex instanceof IllegalStateException exception) {
+                throw exception;
             }
-            if (ex instanceof HeuristicRollbackException) {
-                throw (HeuristicRollbackException) ex;
+            if (ex instanceof HeuristicRollbackException exception) {
+                throw exception;
             }
             SystemException uex = new SystemException(ex.getMessage()); // should not hapen
             uex.initCause(ex);
@@ -298,8 +298,8 @@ public class TransactionImpl implements Transaction {
             return true;
         } catch (Throwable t) { //NOPMD
             setRollbackOnly();
-            if (t instanceof SystemException) {
-                throw (SystemException) t;
+            if (t instanceof SystemException exception) {
+                throw exception;
             }
             _logger.log(Level.SEVERE, "Unexpected exception occurred on end from " + party, t);
             SystemException ex = new SystemException(t.getMessage());
@@ -372,11 +372,11 @@ public class TransactionImpl implements Transaction {
             throw e;
         } catch (Throwable t) { //NOPMD
             setRollbackOnly();
-            if (t instanceof RollbackException) {
-                throw (RollbackException) t;
+            if (t instanceof RollbackException exception) {
+                throw exception;
             }
-            if (t instanceof SystemException) {
-                throw (SystemException) t;
+            if (t instanceof SystemException exception) {
+                throw exception;
             }
             _logger.log(Level.SEVERE, "Unexpected exception occurred on start from " + party, t);
             SystemException ex = new SystemException(t.getMessage());
@@ -519,11 +519,11 @@ public class TransactionImpl implements Transaction {
             _status = Status.STATUS_NO_TRANSACTION;
         }
         if (ex != null) {
-            if (ex instanceof SystemException) {
-                throw (SystemException) ex;
+            if (ex instanceof SystemException exception) {
+                throw exception;
             }
-            if (ex instanceof IllegalStateException) {
-                throw (IllegalStateException) ex;
+            if (ex instanceof IllegalStateException exception) {
+                throw exception;
             }
             SystemException uex = new SystemException(ex.getMessage());
             uex.initCause(ex);

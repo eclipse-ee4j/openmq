@@ -98,10 +98,10 @@ class MySQLMessageDAOImpl extends MessageDAOImpl {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = CommDBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = CommDBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -146,10 +146,10 @@ class MySQLMessageDAOImpl extends MessageDAOImpl {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = CommDBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = CommDBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -233,10 +233,10 @@ class MySQLMessageDAOImpl extends MessageDAOImpl {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = CommDBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = CommDBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }

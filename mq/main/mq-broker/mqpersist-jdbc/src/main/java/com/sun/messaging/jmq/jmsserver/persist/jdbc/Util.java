@@ -416,7 +416,7 @@ public class Util implements DBConstants {
                 originalException = e;
             }
 
-            if (e instanceof StoreBeingTakenOverException && Globals.getHAEnabled()) {
+            if (e instanceof StoreBeingTakenOverException exception && Globals.getHAEnabled()) {
 
                 String msg = Globals.getBrokerResources().getKString(BrokerResources.E_SPLIT_BRAIN);
                 Globals.getLogger().logStack(Logger.ERROR, msg, e);
@@ -424,11 +424,11 @@ public class Util implements DBConstants {
                 Broker.getBroker().exit(BrokerStateHandler.getRestartCode(), msg, BrokerEvent.Type.RESTART, e, true, false, true);
 
                 // Re-throw the exception
-                throw (StoreBeingTakenOverException) e;
+                throw exception;
             }
             if (dbMgr.getIsClosing()) {
-                if (originalException instanceof BrokerException) {
-                    throw (BrokerException) originalException;
+                if (originalException instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(Globals.getBrokerResources().getKString(BrokerResources.I_STORE_CLOSING), originalException);
             }
@@ -458,12 +458,11 @@ public class Util implements DBConstants {
 
             boolean retry = false; // Assume operation cannot be retry
 
-            if (cause instanceof SQLException) {
-                SQLException ex = (SQLException) cause;
+            if (cause instanceof SQLException ex) {
                 int errorCode = ex.getErrorCode();
                 String sqlState = ex.getSQLState();
 
-                if (retryConnect || (retryConnectRequestOnly && (e instanceof BrokerException) && ((BrokerException) e).getSQLReconnect())) {
+                if (retryConnect || (retryConnectRequestOnly && (e instanceof BrokerException exception) && exception.getSQLReconnect())) {
                     if (dbMgr.TRANSIENT_CONNECTION_SQLEX_CLASS != null && dbMgr.TRANSIENT_CONNECTION_SQLEX_CLASS.isInstance(ex)) {
                         retry = true;
                         transientretry = true;
@@ -502,42 +501,42 @@ public class Util implements DBConstants {
                     retry = true;
                     transientretry = true;
                 } else if (dbMgr.RECOVERABLE_SQLEX_CLASS != null && dbMgr.RECOVERABLE_SQLEX_CLASS.isInstance(ex)) {
-                    if (e instanceof BrokerException) {
-                        if (((BrokerException) e).getSQLRecoverable()) {
+                    if (e instanceof BrokerException exception) {
+                        if (exception.getSQLRecoverable()) {
                             retry = true;
                             recoverableretry = true;
                         }
-                        if (((BrokerException) e).getSQLReplayCheck()) {
+                        if (exception.getSQLReplayCheck()) {
                             replaycheck = true;
                         }
                     }
                 } else if (sqlState != null) {
                     if (sqlState.startsWith("40") || sqlState.startsWith("08")) {
-                        if (e instanceof BrokerException) {
-                            if (((BrokerException) e).getSQLRecoverable()) {
+                        if (e instanceof BrokerException exception) {
+                            if (exception.getSQLRecoverable()) {
                                 retry = true;
                                 recoverableretry = true;
                             }
-                            if (((BrokerException) e).getSQLReplayCheck()) {
+                            if (exception.getSQLReplayCheck()) {
                                 replaycheck = true;
                             }
                         }
                     }
                 } else if (isConnectionError(ex, dbMgr, false)) {
-                    if (e instanceof BrokerException) {
-                        if (((BrokerException) e).getSQLRecoverable()) {
+                    if (e instanceof BrokerException exception) {
+                        if (exception.getSQLRecoverable()) {
                             retry = true;
                             recoverableretry = true;
                         }
-                        if (((BrokerException) e).getSQLReplayCheck()) {
+                        if (exception.getSQLReplayCheck()) {
                             replaycheck = true;
                         }
                     }
                 }
 
                 if (!retry) {
-                    if (e instanceof BrokerException) {
-                        if (((BrokerException) e).getSQLRecoverable()) {
+                    if (e instanceof BrokerException exception) {
+                        if (exception.getSQLRecoverable()) {
                             if (dbMgr.isOracle()) {
                                 if (errorCode == 30006 || errorCode == 28) /* 00028 */ {
                                     retry = true;
@@ -548,7 +547,7 @@ public class Util implements DBConstants {
                                 retry = true;
                                 recoverableretry = true;
                             }
-                            if (((BrokerException) e).getSQLReplayCheck()) {
+                            if (exception.getSQLReplayCheck()) {
                                 replaycheck = true;
                             }
                         }
@@ -588,8 +587,8 @@ public class Util implements DBConstants {
                 retryCount++;
                 Globals.getLogger().log(Logger.INFO,
                         Globals.getBrokerResources().getKString(BrokerResources.I_RETRY_DB_OP, retryCount + "," + delayTime,
-                                cause.getMessage() + (cause instanceof SQLException
-                                        ? "[" + ((SQLException) cause).getErrorCode() + "][" + ((SQLException) cause).getSQLState() + "]"
+                                cause.getMessage() + (cause instanceof SQLException sqle
+                                        ? "[" + sqle.getErrorCode() + "][" + sqle.getSQLState() + "]"
                                         : ""))
                                 + "(" + transientretry + "," + recoverableretry + "[" + replaycheck + "]" + "," + matchretry + ")");
                 long remain = delayTime;
@@ -601,8 +600,8 @@ public class Util implements DBConstants {
                     }
                 }
                 if (dbMgr.getIsClosing()) {
-                    if (originalException instanceof BrokerException) {
-                        throw (BrokerException) originalException;
+                    if (originalException instanceof BrokerException exception) {
+                        throw exception;
                     }
                     throw new BrokerException(Globals.getBrokerResources().getKString(BrokerResources.I_STORE_CLOSING), originalException);
                 }
@@ -656,8 +655,8 @@ public class Util implements DBConstants {
         if (t instanceof BrokerException) {
             cause = t.getCause();
         }
-        if (cause instanceof MQSQLException) {
-            cause = ((MQSQLException) cause).getNextException();
+        if (cause instanceof MQSQLException exception) {
+            cause = exception.getNextException();
         }
 
         if (!(cause instanceof SQLException) && !(cause instanceof IOException)) {
@@ -672,9 +671,9 @@ public class Util implements DBConstants {
         String eSQLState = null;
         String eMessage = cause.getMessage();
 
-        if (cause instanceof SQLException) {
-            eCode = ((SQLException) cause).getErrorCode();
-            eSQLState = ((SQLException) cause).getSQLState();
+        if (cause instanceof SQLException exception) {
+            eCode = exception.getErrorCode();
+            eSQLState = exception.getSQLState();
         }
 
         if (mgr.TRANSIENT_CONNECTION_SQLEX_CLASS != null && mgr.TRANSIENT_CONNECTION_SQLEX_CLASS.isInstance(cause)) {

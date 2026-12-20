@@ -105,8 +105,7 @@ public class ConsumerManagerConfig extends MQMBeanReadWrite {
             return;
         }
 
-        if (con instanceof Subscription) {
-            Subscription sub = (Subscription) con;
+        if (con instanceof Subscription sub) {
 
             try {
                 sub.purge();

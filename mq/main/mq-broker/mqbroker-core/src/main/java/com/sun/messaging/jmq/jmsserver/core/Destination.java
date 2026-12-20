@@ -323,10 +323,10 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
 
         Object o = packetProps.get(DMQ.VERBOSE);
         if (o != null) {
-            if (o instanceof Boolean) {
-                useVerbose = ((Boolean) o).booleanValue();
-            } else if (o instanceof String) {
-                useVerbose = Boolean.parseBoolean((String) o);
+            if (o instanceof Boolean boolean1) {
+                useVerbose = boolean1.booleanValue();
+            } else if (o instanceof String string) {
+                useVerbose = Boolean.parseBoolean(string);
             } else {
                 logger.log(Logger.WARNING, BrokerResources.E_INTERNAL_BROKER_ERROR, "Unknown type for verbose " + o.getClass());
                 useVerbose = DL.getVerbose();
@@ -348,10 +348,10 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
 
         o = packetProps.get(DMQ.PRESERVE_UNDELIVERED);
         if (o != null) {
-            if (o instanceof Boolean) {
-                useDMQforMsg = ((Boolean) o).booleanValue();
-            } else if (o instanceof String) {
-                useDMQforMsg = Boolean.parseBoolean((String) o);
+            if (o instanceof Boolean boolean1) {
+                useDMQforMsg = boolean1.booleanValue();
+            } else if (o instanceof String string) {
+                useDMQforMsg = Boolean.parseBoolean(string);
             } else {
                 logger.log(Logger.WARNING, BrokerResources.E_INTERNAL_BROKER_ERROR, "Unknown type for preserve undelivered " + o.getClass());
                 useDMQforMsg = useDMQ;
@@ -381,10 +381,10 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
         boolean truncateBody = false;
         o = packetProps.get(DMQ.TRUNCATE_BODY);
         if (o != null) {
-            if (o instanceof Boolean) {
-                truncateBody = ((Boolean) o).booleanValue();
-            } else if (o instanceof String) {
-                truncateBody = Boolean.parseBoolean((String) o);
+            if (o instanceof Boolean boolean1) {
+                truncateBody = boolean1.booleanValue();
+            } else if (o instanceof String string) {
+                truncateBody = Boolean.parseBoolean(string);
             } else {
                 logger.log(Logger.WARNING, BrokerResources.E_INTERNAL_BROKER_ERROR, "Unknown type for preserve undelivered " + o.getClass());
                 truncateBody = !DL.getStoreBodyInDMQ();
@@ -479,8 +479,8 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
         } catch (Exception ex) {
             // depending on the type, we either ignore or throw out
             if (reason == RemoveReason.UNDELIVERABLE || reason == RemoveReason.ERROR) {
-                if (ex instanceof BrokerException) {
-                    throw (BrokerException) ex;
+                if (ex instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(br.getKString(BrokerResources.X_DMQ_MOVE_INVALID), ex);
             }
@@ -2096,8 +2096,8 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
                 logger.logStack(Logger.WARNING, BrokerResources.E_PURGE_DST_FAILED, getName(), ex);
             }
 
-            if (ex instanceof BrokerException) {
-                throw (BrokerException) ex;
+            if (ex instanceof BrokerException exception) {
+                throw exception;
             }
 
             throw new BrokerException(br.getKString(BrokerResources.E_PURGE_DST_FAILED, getName()), ex);
@@ -2509,8 +2509,8 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
             Consumer c = null;
             while (itr.hasNext()) {
                 c = (Consumer) itr.next();
-                if (c instanceof Subscription) {
-                    cnt += ((Subscription) c).getChildConsumers().size();
+                if (c instanceof Subscription subscription) {
+                    cnt += subscription.getChildConsumers().size();
                 } else {
                     cnt++;
                 }
@@ -2570,11 +2570,11 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
 
     @Override
     public boolean equals(Object o) {
-        if (o instanceof Destination) {
-            if (uid == ((Destination) o).uid) {
+        if (o instanceof Destination destination) {
+            if (uid == destination.uid) {
                 return true;
             }
-            return uid.equals(((Destination) o).uid);
+            return uid.equals(destination.uid);
         }
         return false;
     }
@@ -3941,8 +3941,8 @@ public abstract class Destination implements DestinationSpi, Serializable, com.s
             Consumer c = null;
             while (itr.hasNext()) {
                 c = (Consumer) itr.next();
-                if (c instanceof Subscription) {
-                    l.addAll(((Subscription) c).getChildConsumers());
+                if (c instanceof Subscription subscription) {
+                    l.addAll(subscription.getChildConsumers());
                 } else {
                     l.add(c);
                 }

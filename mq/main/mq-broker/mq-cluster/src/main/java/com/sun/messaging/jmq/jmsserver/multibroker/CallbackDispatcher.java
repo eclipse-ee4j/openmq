@@ -193,8 +193,8 @@ public final class CallbackDispatcher extends Thread {
                     } catch (Throwable t) { //NOPMD
                         Object[] args = { tuid, sender + "[" + ClusterMessageAckInfo.toString(pkt) + "]", t.getMessage() };
                         String emsg = br.getKString(br.W_UNABLE_UPDATE_CLUSTER_TXN_COMPLETE_STATE, args);
-                        if (t instanceof BrokerException) {
-                            if (((BrokerException) t).getStatusCode() == Status.NOT_FOUND) {
+                        if (t instanceof BrokerException exception) {
+                            if (exception.getStatusCode() == Status.NOT_FOUND) {
                                 if (DEBUG_CLUSTER_TXN || DEBUG) {
                                     logger.log(logger.WARNING, emsg + " - already completed");
                                 }

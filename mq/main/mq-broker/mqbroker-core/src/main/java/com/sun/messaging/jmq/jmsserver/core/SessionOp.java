@@ -131,8 +131,8 @@ public class SessionOp extends SessionOpSpi {
         }
 
         public PacketReference getReference() {
-            if (pref instanceof WeakReference) {
-                return (PacketReference) ((WeakReference) pref).get();
+            if (pref instanceof WeakReference reference) {
+                return (PacketReference) reference.get();
             } else {
                 return (PacketReference) pref;
             }
@@ -200,8 +200,8 @@ public class SessionOp extends SessionOpSpi {
                 } else {
                     logger.log(Logger.WARNING, emsg);
                 }
-                if (ex instanceof BrokerException) {
-                    throw (BrokerException) ex;
+                if (ex instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(emsg, ex);
             }

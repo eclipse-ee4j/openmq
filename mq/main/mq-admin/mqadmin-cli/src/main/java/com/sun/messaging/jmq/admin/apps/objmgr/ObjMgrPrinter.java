@@ -69,8 +69,8 @@ public class ObjMgrPrinter extends MultiColumnPrinter {
             CommonGlobals.stdOutPrintln(ar.getString(ar.I_CF_ATTRS_HDR));
         }
 
-        if (obj instanceof AdministeredObject) {
-            printObjPropertiesFromObj((AdministeredObject) obj);
+        if (obj instanceof AdministeredObject object) {
+            printObjPropertiesFromObj(object);
         }
     }
 

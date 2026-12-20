@@ -122,8 +122,7 @@ public class ShutdownHandler extends AdminCmdHandler {
             // currently we return OK even if we had an error during the shutdown
             setProperties(reply, MessageType.SHUTDOWN_REPLY, Status.OK, null);
             parent.sendReply(con, cmd_msg, reply);
-            if (con instanceof IMQBasicConnection) {
-                IMQBasicConnection ipCon = (IMQBasicConnection) con;
+            if (con instanceof IMQBasicConnection ipCon) {
                 ipCon.flushControl(1000);
             }
 

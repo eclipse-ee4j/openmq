@@ -229,10 +229,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -290,10 +290,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -371,10 +371,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + takeoverSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + takeoverSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -421,10 +421,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -473,10 +473,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -572,8 +572,8 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             return reaped;
         } catch (Exception e) {
             myex = e;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
 
             throw new BrokerException(br.getKString(BrokerResources.X_JDBC_QUERY_FAILED, selectAllOldSessionsSQL), e);
@@ -633,10 +633,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectCurrentSessionSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectCurrentSessionSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -698,10 +698,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -759,10 +759,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectIfOwnStoreSessionSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectIfOwnStoreSessionSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -822,10 +822,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -895,10 +895,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -957,10 +957,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectIDsByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectIDsByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1047,10 +1047,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1108,10 +1108,10 @@ class StoreSessionDAOImpl extends BaseDAOImpl implements StoreSessionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }

@@ -81,16 +81,16 @@ class SetEntry<E> {
 
         @Override
         public int compare(Object o1, Object o2) {
-            if (o1 instanceof SetEntry && o2 instanceof SetEntry) {
+            if (o1 instanceof SetEntry entry2 && o2 instanceof SetEntry entry3) {
                 // compare
-                Object d1 = ((SetEntry) o1).data;
-                Object d2 = ((SetEntry) o2).data;
+                Object d1 = entry2.data;
+                Object d2 = entry3.data;
                 return datacmp.compare(d1, d2);
-            } else if (o1 instanceof SetEntry) {
-                Object d1 = ((SetEntry) o1).data;
+            } else if (o1 instanceof SetEntry entry1) {
+                Object d1 = entry1.data;
                 return datacmp.compare(d1, o2);
-            } else if (o2 instanceof SetEntry) {
-                Object d2 = ((SetEntry) o2).data;
+            } else if (o2 instanceof SetEntry entry) {
+                Object d2 = entry.data;
                 return datacmp.compare(o1, d2);
             } else if (o1 == null && o2 == null) {
                 return 0;

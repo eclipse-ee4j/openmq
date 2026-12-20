@@ -243,8 +243,8 @@ public final class ShareConfigChangeDBManager extends CommDBManager {
             }
         } catch (Throwable t) { //NOPMD
             BrokerException ex = null;
-            if (t instanceof BrokerException) {
-                ex = (BrokerException) t;
+            if (t instanceof BrokerException exception) {
+                ex = exception;
             } else {
                 String emsg = "[" + sql + "]: " + t.getMessage();
                 ex = new BrokerException(emsg, t);

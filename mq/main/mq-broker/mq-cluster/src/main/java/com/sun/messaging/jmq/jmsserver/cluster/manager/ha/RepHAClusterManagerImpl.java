@@ -226,10 +226,10 @@ public class RepHAClusterManagerImpl extends ClusterManagerImpl {
         if (!initialized) {
             throw new RuntimeException("Cluster manager is not initialized");
         }
-        if (allBrokers instanceof AutoClusterBrokerMap) {
+        if (allBrokers instanceof AutoClusterBrokerMap map) {
             try {
                 synchronized (allBrokers) {
-                    ((AutoClusterBrokerMap) allBrokers).updateMap();
+                    map.updateMap();
                 }
             } catch (BrokerException e) {
                 logger.logStack(logger.WARNING, e.getMessage(), e);
@@ -261,10 +261,10 @@ public class RepHAClusterManagerImpl extends ClusterManagerImpl {
             throw new RuntimeException("Cluster manager is not initialized");
         }
 
-        if (refresh && (allBrokers instanceof AutoClusterBrokerMap)) {
+        if (refresh && (allBrokers instanceof AutoClusterBrokerMap map)) {
             try {
                 synchronized (allBrokers) {
-                    ((AutoClusterBrokerMap) allBrokers).updateMap(true);
+                    map.updateMap(true);
                 }
             } catch (BrokerException e) {
                 logger.logStack(logger.WARNING, e.getMessage(), e);
@@ -276,14 +276,14 @@ public class RepHAClusterManagerImpl extends ClusterManagerImpl {
     @Override
     public ClusteredBroker getBroker(String brokerid) {
 
-        if (allBrokers instanceof AutoClusterBrokerMap) {
+        if (allBrokers instanceof AutoClusterBrokerMap map) {
             ClusteredBroker cb = super.getBroker(brokerid);
             if (cb != null) {
                 return cb;
             }
             try {
                 synchronized (allBrokers) {
-                    ((AutoClusterBrokerMap) allBrokers).updateMap(true);
+                    map.updateMap(true);
                 }
             } catch (BrokerException e) {
                 logger.logStack(logger.WARNING, e.getMessage(), e);

@@ -25,9 +25,7 @@ class LoadComparator implements Comparator, Serializable {
 
     @Override
     public int compare(Object o1, Object o2) {
-        if (o1 instanceof PacketReference && o2 instanceof PacketReference) {
-            PacketReference ref1 = (PacketReference) o1;
-            PacketReference ref2 = (PacketReference) o2;
+        if (o1 instanceof PacketReference ref1 && o2 instanceof PacketReference ref2) {
             // compare priority
             long dif = ref2.getPriority() - ref1.getPriority();
 

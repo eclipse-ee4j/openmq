@@ -244,17 +244,17 @@ public class JMSAdminImpl implements JMSAdmin, ExceptionListener {
      */
     @Override
     public Object wrapJMSConnectionFactoryObject(Object obj) throws JMSException {
-        if (obj instanceof jakarta.jms.XAQueueConnectionFactory) {
-            return new JMSXAWrappedConnectionFactoryImpl((jakarta.jms.XAQueueConnectionFactory) obj);
+        if (obj instanceof jakarta.jms.XAQueueConnectionFactory factory) {
+            return new JMSXAWrappedConnectionFactoryImpl(factory);
         }
-        if (obj instanceof jakarta.jms.XATopicConnectionFactory) {
-            return new JMSXAWrappedConnectionFactoryImpl((jakarta.jms.XATopicConnectionFactory) obj);
+        if (obj instanceof jakarta.jms.XATopicConnectionFactory factory) {
+            return new JMSXAWrappedConnectionFactoryImpl(factory);
         }
-        if (obj instanceof jakarta.jms.QueueConnectionFactory) {
-            return new JMSXAWrappedConnectionFactoryImpl((jakarta.jms.QueueConnectionFactory) obj);
+        if (obj instanceof jakarta.jms.QueueConnectionFactory factory) {
+            return new JMSXAWrappedConnectionFactoryImpl(factory);
         }
-        if (obj instanceof jakarta.jms.TopicConnectionFactory) {
-            return new JMSXAWrappedConnectionFactoryImpl((jakarta.jms.TopicConnectionFactory) obj);
+        if (obj instanceof jakarta.jms.TopicConnectionFactory factory) {
+            return new JMSXAWrappedConnectionFactoryImpl(factory);
         }
 
         throw new JMSException(ar.getKString(ar.X_JMSSPI_INVALID_OBJECT_TYPE));
@@ -559,8 +559,7 @@ public class JMSAdminImpl implements JMSAdmin, ExceptionListener {
 
         Object obj;
         if ((obj = mesg.getObject()) != null) {
-            if (obj instanceof Vector) {
-                Vector dests = (Vector) obj;
+            if (obj instanceof Vector dests) {
 
                 /*
                  * Remove temporary, internal and admin destinations by creating a new Vector and adding all the valid destinations into
@@ -792,8 +791,7 @@ public class JMSAdminImpl implements JMSAdmin, ExceptionListener {
         Object obj;
 
         if ((obj = replyMesg.getObject()) != null) {
-            if (obj instanceof Properties) {
-                Properties props = (Properties) obj;
+            if (obj instanceof Properties props) {
                 propVal = props.getProperty(propName);
             }
         }
@@ -1152,8 +1150,8 @@ public class JMSAdminImpl implements JMSAdmin, ExceptionListener {
             tmpProps = new Properties();
         }
 
-        else if (properties instanceof Properties) {
-            tmpProps = (Properties) properties;
+        else if (properties instanceof Properties properties1) {
+            tmpProps = properties1;
 
         } else {
             tmpProps = new Properties();

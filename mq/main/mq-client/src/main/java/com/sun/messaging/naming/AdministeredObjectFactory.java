@@ -68,8 +68,7 @@ public class AdministeredObjectFactory implements javax.naming.spi.ObjectFactory
     @Override
     public Object getObjectInstance(Object obj, Name name, Context ctx, Hashtable env) throws Exception {
 
-        if (obj instanceof Reference) {
-            Reference ref = (Reference) obj;
+        if (obj instanceof Reference ref) {
             String version = null;
             boolean readOnly = false;
 

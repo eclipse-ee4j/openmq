@@ -376,8 +376,8 @@ public class StompTransactedSession extends StompSenderSession {
                 }
 
             } catch (Exception e) {
-                if (e instanceof ConsumerClosedNoDeliveryException) {
-                    throw (ConsumerClosedNoDeliveryException) e;
+                if (e instanceof ConsumerClosedNoDeliveryException exception) {
+                    throw exception;
                 }
                 logger.logStack(logger.WARNING, e.getMessage(), e);
             }

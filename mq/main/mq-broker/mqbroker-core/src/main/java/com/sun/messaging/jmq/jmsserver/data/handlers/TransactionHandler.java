@@ -189,9 +189,9 @@ public class TransactionHandler extends PacketHandler {
     public long getJMQTransactionID(Hashtable props) {
         if (props != null) {
             Object obj = props.get("JMQTransactionID");
-            if (obj instanceof Integer) {
+            if (obj instanceof Integer integer) {
                 // old protocol
-                return ((Integer) obj).intValue();
+                return integer.intValue();
             } else if (obj != null) {
                 // new protocol
                 return ((Long) obj).longValue();
@@ -536,8 +536,8 @@ public class TransactionHandler extends PacketHandler {
                 status = Status.ERROR;
                 logger.logStack(Logger.ERROR, ex.toString() + ": TUID=" + id + " Xid=" + xid, ex);
                 reason = ex.getMessage();
-                if (ex instanceof BrokerException) {
-                    status = ((BrokerException) ex).getStatusCode();
+                if (ex instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
                 }
             }
             sendReply(con, msg, PacketType.START_TRANSACTION_REPLY, status, id.longValue(), reason);
@@ -555,8 +555,8 @@ public class TransactionHandler extends PacketHandler {
             } catch (Exception ex) {
                 status = Status.ERROR;
                 reason = ex.getMessage();
-                if (ex instanceof BrokerException) {
-                    status = ((BrokerException) ex).getStatusCode();
+                if (ex instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
                 }
             }
             sendReply(con, msg, msg.getPacketType() + 1, status, id.longValue(), reason);
@@ -574,9 +574,9 @@ public class TransactionHandler extends PacketHandler {
                     logger.log(((ex instanceof AckEntryNotFoundException) ? Logger.WARNING : Logger.ERROR), ex.toString() + ": TUID=" + id + " Xid=" + xid);
                 }
                 reason = ex.getMessage();
-                if (ex instanceof BrokerException) {
-                    status = ((BrokerException) ex).getStatusCode();
-                    bex = (BrokerException) ex;
+                if (ex instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
+                    bex = exception;
                 }
                 if (ts.getState() == TransactionState.FAILED) {
                     tmpp = new HashMap();
@@ -739,8 +739,8 @@ public class TransactionHandler extends PacketHandler {
                     if (maxrbex == null) {
                         status = Status.ERROR;
                         reason = ex.getMessage();
-                        if (ex instanceof BrokerException) {
-                            status = ((BrokerException) ex).getStatusCode();
+                        if (ex instanceof BrokerException exception) {
+                            status = exception.getStatusCode();
                         }
                     }
                 }
@@ -1385,8 +1385,8 @@ public class TransactionHandler extends PacketHandler {
                 status = Status.ERROR;
                 logger.logStack(Logger.ERROR, BrokerResources.E_INTERNAL_BROKER_ERROR, ex.toString() + ": TUID=" + id + " Xid=" + xid, ex);
                 reason = ex.getMessage();
-                if (ex instanceof BrokerException) {
-                    status = ((BrokerException) ex).getStatusCode();
+                if (ex instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
                 }
             }
         }
@@ -2438,8 +2438,8 @@ public class TransactionHandler extends PacketHandler {
                     throw e;
                 }
 
-                if (e instanceof AckEntryNotFoundException) {
-                    mcll = ((AckEntryNotFoundException) e).getAckEntries();
+                if (e instanceof AckEntryNotFoundException exception) {
+                    mcll = exception.getAckEntries();
                 }
 
                 for (int j = 0; j < mcll[0].size(); j++) {
@@ -2819,8 +2819,8 @@ public class TransactionHandler extends PacketHandler {
                 logger.logStack(Logger.ERROR, ex.toString() + ": TUID=" + id + " Xid=" + xid, ex);
             }
             reason = ex.getMessage();
-            if (ex instanceof BrokerException) {
-                status = ((BrokerException) ex).getStatusCode();
+            if (ex instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
             throw new BrokerException(reason, status);
         }

@@ -34,8 +34,8 @@ class ConnectionInfo {
     ConnectionInfo(Object conn, ConnectionEventListener listener) {
         this.conn = conn;
         this.listener = listener;
-        if (conn instanceof PooledConnection) {
-            ((PooledConnection) conn).addConnectionEventListener(listener);
+        if (conn instanceof PooledConnection connection) {
+            connection.addConnectionEventListener(listener);
         }
     }
 
@@ -72,8 +72,8 @@ class ConnectionInfo {
     }
 
     public Connection getConnection() throws SQLException {
-        if (conn instanceof PooledConnection) {
-            return ((PooledConnection) conn).getConnection();
+        if (conn instanceof PooledConnection connection) {
+            return connection.getConnection();
         } else {
             return (Connection) conn;
         }
@@ -81,9 +81,9 @@ class ConnectionInfo {
 
     public void destroy() {
         try {
-            if (conn instanceof PooledConnection) {
-                ((PooledConnection) conn).removeConnectionEventListener(listener);
-                ((PooledConnection) conn).close();
+            if (conn instanceof PooledConnection connection) {
+                connection.removeConnectionEventListener(listener);
+                connection.close();
             } else {
                 ((Connection) conn).close();
             }

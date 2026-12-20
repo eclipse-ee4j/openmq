@@ -389,8 +389,8 @@ public class Queue extends Destination {
             throw new BrokerException(ex.toString(), ex);
         }
         Destination odest = oldRef.getDestination();
-        if (odest instanceof Queue) {
-            ((Queue) odest).pending.remove(oldRef);
+        if (odest instanceof Queue queue) {
+            queue.pending.remove(oldRef);
         }
         pending.add(10 - newRef.getPriority(), newRef);
         return null; // not an explicit set

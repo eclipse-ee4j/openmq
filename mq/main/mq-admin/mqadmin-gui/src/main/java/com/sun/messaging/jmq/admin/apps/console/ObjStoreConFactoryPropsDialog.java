@@ -250,8 +250,8 @@ public class ObjStoreConFactoryPropsDialog extends ObjStoreConFactoryDialog {
                     // comes before the getting of the connection handler
                     // properties. Also, hard codes JMQConnectionType
                     // setting.
-                    if (comp instanceof JComboBox) {
-                        doComboBox((JComboBox) comp);
+                    if (comp instanceof JComboBox box) {
+                        doComboBox(box);
                     }
                 }
             } catch (Exception e) {

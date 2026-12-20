@@ -186,8 +186,8 @@ public class DirectMapPacket extends DirectPacket implements jakarta.jms.MapMess
         if (obj == null) {
             return null;
         } else {
-            if (obj instanceof byte[]) {
-                return (byte[]) obj;
+            if (obj instanceof byte[] bytes) {
+                return bytes;
             } else {
                 String errMsg = _lgrMID_EXC + ":MapMessage:getBytes[]:Key=" + name + ":cannot be rea as a byte array.";
                 _loggerJM.severe(errMsg);

@@ -243,10 +243,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -382,10 +382,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + _updatesql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + _updatesql + "]", exception);
             } else {
                 ex = e;
             }
@@ -447,10 +447,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateHeartbeatSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateHeartbeatSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -535,10 +535,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateHeartbeatAndCheckStateSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateHeartbeatAndCheckStateSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -624,10 +624,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + _updatesql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + _updatesql + "]", exception);
             } else {
                 ex = e;
             }
@@ -704,10 +704,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + takeoverSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + takeoverSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -754,10 +754,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -828,10 +828,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectHeartbeatSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectHeartbeatSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -889,10 +889,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllHeartbeatsSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllHeartbeatsSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -958,10 +958,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectStateSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectStateSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1027,10 +1027,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllStatesSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllStatesSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1088,10 +1088,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1165,10 +1165,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1227,10 +1227,10 @@ class BrokerDAOImpl extends BaseDAOImpl implements BrokerDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllByStateSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllByStateSQL + "]", exception);
             } else {
                 ex = e;
             }

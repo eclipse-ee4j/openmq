@@ -181,8 +181,8 @@ public class DirectConsumer implements MQMessageConsumer, jakarta.jms.QueueRecei
             if (this.durableName != null) {
                 this.ds.dc.removeDurableConsumer(this);
             }
-            if (destination != null && (destination instanceof TemporaryDestination)) {
-                this.ds.dc._decrementTemporaryDestinationUsage((TemporaryDestination) destination);
+            if (destination != null && (destination instanceof TemporaryDestination temporaryDestination)) {
+                this.ds.dc._decrementTemporaryDestinationUsage(temporaryDestination);
             }
             this._close();
         }
@@ -313,8 +313,8 @@ public class DirectConsumer implements MQMessageConsumer, jakarta.jms.QueueRecei
     @Override
     public Queue getQueue() throws JMSException {
         this._checkIfClosed("getQueue()");
-        if (destination instanceof jakarta.jms.Queue) {
-            return (Queue) this.destination;
+        if (destination instanceof Queue queue) {
+            return queue;
         } else {
             String excMsg = _lgrMID_EXC + "getQueue():" + "Invalid to Topic destination=" + this.destination;
             _loggerJMC.warning(excMsg);
@@ -334,8 +334,8 @@ public class DirectConsumer implements MQMessageConsumer, jakarta.jms.QueueRecei
     @Override
     public Topic getTopic() throws JMSException {
         this._checkIfClosed("getTopic()");
-        if (destination instanceof jakarta.jms.Topic) {
-            return (Topic) this.destination;
+        if (destination instanceof Topic topic) {
+            return topic;
         } else {
             String excMsg = _lgrMID_EXC + "getTopic():" + "Invalid to Queue destination=" + this.destination;
             _loggerJMC.warning(excMsg);

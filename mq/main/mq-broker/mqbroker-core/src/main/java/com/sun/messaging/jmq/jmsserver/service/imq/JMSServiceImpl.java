@@ -927,8 +927,8 @@ public class JMSServiceImpl implements JMSService {
 
             logger.logStack(Logger.ERROR, errStr, e);
             props.put("JMQStatus", getErrorReplyStatus(e));
-            if (e instanceof BrokerException) {
-                String ecode = ((BrokerException) e).getErrorCode();
+            if (e instanceof BrokerException exception) {
+                String ecode = exception.getErrorCode();
                 if (ecode != null) {
                     props.put(JMSPacketProperties.JMQErrorCode, ecode);
                 }
@@ -1063,8 +1063,8 @@ public class JMSServiceImpl implements JMSService {
             } else {
                 props.put("JMQStatus", getErrorReplyStatus(e));
             }
-            if (e instanceof BrokerException) {
-                String ecode = ((BrokerException) e).getErrorCode();
+            if (e instanceof BrokerException exception) {
+                String ecode = exception.getErrorCode();
                 if (ecode != null) {
                     props.put(JMSPacketProperties.JMQErrorCode, ecode);
                 }
@@ -1979,8 +1979,8 @@ public class JMSServiceImpl implements JMSService {
                 } else {
                     props.put("JMQStatus", getErrorReplyStatus(e));
                 }
-                if (e instanceof BrokerException) {
-                    String ecode = ((BrokerException) e).getErrorCode();
+                if (e instanceof BrokerException exception) {
+                    String ecode = exception.getErrorCode();
                     if (ecode != null) {
                         props.put(JMSPacketProperties.JMQErrorCode, ecode);
                     }
@@ -2139,8 +2139,7 @@ public class JMSServiceImpl implements JMSService {
     private static JMSServiceReply.Status getErrorReplyStatus(Exception e) {
         JMSServiceReply.Status retStatus = JMSServiceReply.Status.ERROR;
 
-        if (e instanceof BrokerException) {
-            BrokerException be = (BrokerException) e;
+        if (e instanceof BrokerException be) {
             int status = be.getStatusCode();
 
             switch (status) {

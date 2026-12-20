@@ -651,8 +651,7 @@ public class DestinationUtil {
          */
 
         case DestinationInfo.DEST_LIMIT:
-            if (value instanceof Integer) {
-                Integer i = (Integer) value;
+            if (value instanceof Integer i) {
                 return (DestinationUtil.toExternalDestLimitBehavior(i.intValue()));
             } else {
                 return (DestinationLimitBehavior.UNKNOWN);

@@ -240,12 +240,12 @@ public class AckHandler extends PacketHandler {
 
             } catch (Throwable thr) { //NOPMD
                 status = Status.ERROR;
-                if (thr instanceof BrokerException) {
-                    status = ((BrokerException) thr).getStatusCode();
-                    remoteStatus = ((BrokerException) thr).isRemote();
+                if (thr instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
+                    remoteStatus = exception.isRemote();
                     if (remoteStatus && ids != null && cids != null) {
                         remoteConsumerUIDs = new StringBuilder();
-                        remoteConsumerUIDs.append(((BrokerException) thr).getRemoteConsumerUIDs());
+                        remoteConsumerUIDs.append(exception.getRemoteConsumerUIDs());
                         remoteConsumerUIDs.append(' ');
                         String cidstr = null;
                         ArrayList remoteConsumerUIDa = new ArrayList();
@@ -260,7 +260,7 @@ public class AckHandler extends PacketHandler {
                                 continue;
                             }
                             BrokerAddress ba = (ref == null ? null : ref.getBrokerAddress());
-                            BrokerAddress rba = (BrokerAddress) ((BrokerException) thr).getRemoteBrokerAddress();
+                            BrokerAddress rba = (BrokerAddress) exception.getRemoteBrokerAddress();
                             if (ref != null && ba != null && ba.equals(rba)) {
                                 cidstr = String.valueOf(c.getConsumerUID().longValue());
                                 if (!remoteConsumerUIDa.contains(cidstr)) {
@@ -506,7 +506,7 @@ public class AckHandler extends PacketHandler {
                 }
             } catch (Exception ex) {
                 String emsg = "[" + ids[i] + ", " + cids[i] + "]TUID=" + tid;
-                if ((ex instanceof BrokerException) && ((BrokerException) ex).getStatusCode() != Status.ERROR) {
+                if ((ex instanceof BrokerException exception) && exception.getStatusCode() != Status.ERROR) {
                     logger.log(Logger.WARNING, Globals.getBrokerResources().getKString(BrokerResources.E_TRAN_ACK_PROCESSING_FAILED, emsg, ex.getMessage()),
                             ex);
                 } else {
@@ -537,8 +537,8 @@ public class AckHandler extends PacketHandler {
                         consumer.recreationRequested();
                     }
                 }
-                if (ex instanceof BrokerException) {
-                    throw (BrokerException) ex;
+                if (ex instanceof BrokerException exception) {
+                    throw exception;
                 }
 
                 throw new BrokerException("Internal Error: Unable to " + " complete processing acknowledgements in a tranaction: " + ex, ex);

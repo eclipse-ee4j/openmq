@@ -45,6 +45,6 @@ class ClusterReasonTest {
     }
     
     private static String expectedStringification(String value) {
-        return String.format("ClusterReason[%s]", value);
+        return "ClusterReason[%s]".formatted(value);
     }
 }

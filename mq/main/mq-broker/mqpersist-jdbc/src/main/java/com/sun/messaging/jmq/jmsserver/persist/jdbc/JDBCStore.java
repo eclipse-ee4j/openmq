@@ -612,8 +612,8 @@ public class JDBCStore extends Store implements DBConstants, PartitionedStore {
                     dataEnums.remove(en);
                     ((MessageEnumeration) en).close();
                 }
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
+                if (e instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(e.toString(), e);
             }
@@ -1595,8 +1595,8 @@ public class JDBCStore extends Store implements DBConstants, PartitionedStore {
                         } catch (Exception eee) {
                             logger.logStack(Logger.WARNING, eee.getMessage(), eee);
                             conn = null;
-                            if (e instanceof BrokerException) {
-                                throw (BrokerException) e;
+                            if (e instanceof BrokerException exception) {
+                                throw exception;
                             }
                             throw new BrokerException(e.getMessage(), e);
                         }
@@ -1749,8 +1749,8 @@ public class JDBCStore extends Store implements DBConstants, PartitionedStore {
                         } catch (Exception eee) {
                             logger.logStack(Logger.WARNING, eee.getMessage(), eee);
                             conn = null;
-                            if (e instanceof BrokerException) {
-                                throw (BrokerException) e;
+                            if (e instanceof BrokerException exception) {
+                                throw exception;
                             }
                             throw new BrokerException(e.getMessage(), e);
                         }
@@ -2675,8 +2675,8 @@ public class JDBCStore extends Store implements DBConstants, PartitionedStore {
             Enumeration en = null;
             while (itr.hasNext()) {
                 en = itr.next();
-                if (en instanceof MessageEnumeration) {
-                    ((MessageEnumeration) en).cancel();
+                if (en instanceof MessageEnumeration enumeration) {
+                    enumeration.cancel();
                 }
             }
         }

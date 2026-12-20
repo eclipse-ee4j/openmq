@@ -70,8 +70,8 @@ public class JMSException extends jakarta.jms.JMSException implements Loggable {
      **/
     public JMSException(String reason, String errorCode, Throwable cause) {
         super(reason, errorCode);
-        if (cause instanceof java.lang.Exception) {
-            setLinkedException((Exception) cause);
+        if (cause instanceof Exception exception) {
+            setLinkedException(exception);
         }
     }
 

@@ -146,12 +146,12 @@ class PropertyDAOImpl extends BaseDAOImpl implements PropertyDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + sql + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + sql + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -199,10 +199,10 @@ class PropertyDAOImpl extends BaseDAOImpl implements PropertyDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -282,10 +282,10 @@ class PropertyDAOImpl extends BaseDAOImpl implements PropertyDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -343,10 +343,10 @@ class PropertyDAOImpl extends BaseDAOImpl implements PropertyDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllNamesSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllNamesSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -414,10 +414,10 @@ class PropertyDAOImpl extends BaseDAOImpl implements PropertyDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -474,10 +474,10 @@ class PropertyDAOImpl extends BaseDAOImpl implements PropertyDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }

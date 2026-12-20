@@ -363,11 +363,11 @@ class SessionQueue implements Traceable {
         for (int i = 0; i < size; i++) {
             // dump each element.
             Object element = objs[i];
-            if (element instanceof ReadWritePacket) {
-                ((ReadWritePacket) element).dump(ps);
+            if (element instanceof ReadWritePacket packet) {
+                packet.dump(ps);
             } else {
-                if (element instanceof Traceable) {
-                    ((Traceable) element).dump(ps);
+                if (element instanceof Traceable traceable) {
+                    traceable.dump(ps);
                 }
             }
 
@@ -389,8 +389,8 @@ class SessionQueue implements Traceable {
             Object o = null;
             for (int i = 0; i < osize; i++) {
                 o = objs[i];
-                if (o instanceof ReadOnlyPacket) {
-                    v.add(((ReadOnlyPacket) o).getMessageID());
+                if (o instanceof ReadOnlyPacket packet) {
+                    v.add(packet.getMessageID());
                 } else {
                     v.add(o.toString());
                 }

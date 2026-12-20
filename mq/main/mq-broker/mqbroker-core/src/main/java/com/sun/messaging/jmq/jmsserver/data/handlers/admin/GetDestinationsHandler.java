@@ -100,8 +100,8 @@ public class GetDestinationsHandler extends AdminCmdHandler {
             } catch (Exception ex) {
                 status = Status.ERROR;
                 errMsg = ex.getMessage();
-                if (ex instanceof BrokerException) {
-                    status = ((BrokerException) ex).getStatusCode();
+                if (ex instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
                 }
                 logger.logStack(Logger.ERROR, errMsg, ex);
             }
@@ -142,8 +142,8 @@ public class GetDestinationsHandler extends AdminCmdHandler {
             } catch (Exception ex) {
                 status = Status.ERROR;
                 errMsg = ex.getMessage();
-                if (ex instanceof BrokerException) {
-                    status = ((BrokerException) ex).getStatusCode();
+                if (ex instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
                 }
                 logger.logStack(Logger.ERROR, errMsg, ex);
             }

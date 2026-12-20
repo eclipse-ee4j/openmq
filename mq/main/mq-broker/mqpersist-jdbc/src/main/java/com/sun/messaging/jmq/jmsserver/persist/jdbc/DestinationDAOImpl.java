@@ -202,12 +202,12 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
                 }
 
                 Exception ex;
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
-                } else if (e instanceof IOException) {
-                    ex = DBManager.wrapIOException("[" + insertSQL + "]", (IOException) e);
-                } else if (e instanceof SQLException) {
-                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+                if (e instanceof BrokerException exception2) {
+                    throw exception2;
+                } else if (e instanceof IOException exception1) {
+                    ex = DBManager.wrapIOException("[" + insertSQL + "]", exception1);
+                } else if (e instanceof SQLException exception) {
+                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
                 } else {
                     ex = e;
                 }
@@ -280,12 +280,12 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + updateSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + updateSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -347,10 +347,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateConnectedTimeSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateConnectedTimeSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -456,10 +456,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -543,10 +543,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -606,10 +606,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectConnectedTimeSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectConnectedTimeSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -669,10 +669,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectDstsByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectDstsByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -733,10 +733,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectLocalDstsByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectLocalDstsByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -794,10 +794,10 @@ class DestinationDAOImpl extends BaseDAOImpl implements DestinationDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectExistSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectExistSQL + "]", exception);
             } else {
                 ex = e;
             }

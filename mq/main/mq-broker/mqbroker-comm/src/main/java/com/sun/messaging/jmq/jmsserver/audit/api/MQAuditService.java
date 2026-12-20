@@ -184,8 +184,8 @@ public class MQAuditService {
             exception = e;
         } finally {
             if (exception != null) {
-                if (exception instanceof BrokerException) {
-                    throw (BrokerException) exception;
+                if (exception instanceof BrokerException brokerException) {
+                    throw brokerException;
                 } else {
                     throw new BrokerException(br.getString(br.X_FAILED_TO_GET_AUDIT_SESSION, classname), exception);
                 }
@@ -227,8 +227,8 @@ public class MQAuditService {
             exception = e;
         } finally {
             if (exception != null) {
-                if (exception instanceof BrokerException) {
-                    throw (BrokerException) exception;
+                if (exception instanceof BrokerException brokerException) {
+                    throw brokerException;
                 } else {
                     throw new BrokerException(br.getString(br.X_FAILED_TO_GET_AUDIT_SESSION, MQ_AUDIT_CLASS), exception);
                 }

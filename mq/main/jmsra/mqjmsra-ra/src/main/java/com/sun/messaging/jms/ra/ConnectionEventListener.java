@@ -146,8 +146,7 @@ public class ConnectionEventListener implements jakarta.jms.ExceptionListener, c
         _loggerOC.info(_lgrMID_INF + "onEvent:Connection Event for mc=" + mc.getMCId() + " :xacId="
                 + /* mc.getConnectionAdapter().xac._getConnectionID()+ */":event:" + evnt.toString());
 
-        if (evnt instanceof BrokerAddressListChangedEvent) {
-            BrokerAddressListChangedEvent bAddressListChangedEvt = (BrokerAddressListChangedEvent) evnt;
+        if (evnt instanceof BrokerAddressListChangedEvent bAddressListChangedEvt) {
             String addressList = bAddressListChangedEvt.getAddressList();
             if (addressList != null) {
                 _loggerOC.info(_lgrMID_INF + "onEvent:Notification Event for mc=" + mc.getMCId() + " :xacId=" +

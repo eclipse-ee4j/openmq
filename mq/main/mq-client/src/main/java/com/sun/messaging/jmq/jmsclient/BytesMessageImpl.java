@@ -879,26 +879,26 @@ public class BytesMessageImpl extends MessageImpl implements BytesMessage {
 
         Objects.requireNonNull(value);
 
-        if (value instanceof Integer) {
-            writeInt(((Integer) value).intValue());
-        } else if (value instanceof Short) {
-            writeShort(((Short) value).shortValue());
-        } else if (value instanceof Float) {
-            writeFloat(((Float) value).floatValue());
-        } else if (value instanceof Double) {
-            writeDouble(((Double) value).doubleValue());
-        } else if (value instanceof Long) {
-            writeLong(((Long) value).longValue());
-        } else if (value instanceof String) {
-            writeUTF((String) value);
-        } else if (value instanceof Character) {
-            writeChar(((Character) value).charValue());
-        } else if (value instanceof Byte) {
-            writeByte(((Byte) value).byteValue());
-        } else if (value instanceof byte[]) {
-            writeBytes((byte[]) value);
-        } else if (value instanceof Boolean) {
-            writeBoolean(((Boolean) value).booleanValue());
+        if (value instanceof Integer integer) {
+            writeInt(integer.intValue());
+        } else if (value instanceof Short short1) {
+            writeShort(short1.shortValue());
+        } else if (value instanceof Float float1) {
+            writeFloat(float1.floatValue());
+        } else if (value instanceof Double double1) {
+            writeDouble(double1.doubleValue());
+        } else if (value instanceof Long long1) {
+            writeLong(long1.longValue());
+        } else if (value instanceof String string) {
+            writeUTF(string);
+        } else if (value instanceof Character character) {
+            writeChar(character.charValue());
+        } else if (value instanceof Byte byte1) {
+            writeByte(byte1.byteValue());
+        } else if (value instanceof byte[] bytes) {
+            writeBytes(bytes);
+        } else if (value instanceof Boolean boolean1) {
+            writeBoolean(boolean1.booleanValue());
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
 

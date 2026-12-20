@@ -256,10 +256,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -346,10 +346,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + insertResetRecordSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + insertResetRecordSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -409,10 +409,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + selectAllSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + selectAllSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -461,10 +461,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + updateResetRecordUUIDSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + updateResetRecordUUIDSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -512,10 +512,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + setResetRecordFLAGNULLSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + setResetRecordFLAGNULLSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -569,10 +569,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + selectResetRecordUUIDSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + selectResetRecordUUIDSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -681,10 +681,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + selectSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + selectSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -762,10 +762,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -823,10 +823,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + selectSeqByUUIDSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + selectSeqByUUIDSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -882,10 +882,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -939,10 +939,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -994,10 +994,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1051,10 +1051,10 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1095,8 +1095,8 @@ public class ShareConfigRecordDAOImpl extends ShareConfigRecordBaseDAOImpl imple
                 logger.log(Logger.ERROR, BrokerResources.X_DB_ROLLBACK_FAILED + "[" + emsg + "]:" + rbe, rbe);
             }
             Exception ex = e;
-            if (e instanceof SQLException) {
-                ex = getDBManager().wrapSQLException("[" + emsg + "]", (SQLException) e);
+            if (e instanceof SQLException exception) {
+                ex = getDBManager().wrapSQLException("[" + emsg + "]", exception);
             }
             throw new BrokerException(emsg, ex);
 

@@ -277,10 +277,10 @@ public class OnMessageRunner implements Work, JMSRAOnMessageRunner {
                                 mqmsg.setClientRetries(retryCount);
                             }
                             message.setJMSRedelivered(true);
-                            if (message instanceof BytesMessage) {
-                                ((BytesMessage) message).reset();
-                            } else if (message instanceof StreamMessage) {
-                                ((StreamMessage) message).reset();
+                            if (message instanceof BytesMessage bytesMessage) {
+                                bytesMessage.reset();
+                            } else if (message instanceof StreamMessage streamMessage) {
+                                streamMessage.reset();
                             }
                         } catch (Exception jmsesr) {
                             _loggerIM.log(Level.WARNING, _lgrMID_WRN + "run:Exception on setJMSRedelivered():", jmsesr);
@@ -336,8 +336,8 @@ public class OnMessageRunner implements Work, JMSRAOnMessageRunner {
 
     @Override
     public boolean equals(Object other) {
-        if (other instanceof OnMessageRunner) {
-            if (omrId == ((OnMessageRunner) other).getId()) {
+        if (other instanceof OnMessageRunner runner) {
+            if (omrId == runner.getId()) {
                 return true;
             } else {
                 return false;

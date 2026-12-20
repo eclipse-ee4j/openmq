@@ -254,10 +254,10 @@ class CloseInProgressSynchronizer {
     }
 
     private void logInfo(String msg) {
-        if (logger instanceof com.sun.messaging.jmq.util.LoggerWrapper) {
-            ((com.sun.messaging.jmq.util.LoggerWrapper) logger).logInfo(msg, null);
-        } else if (logger instanceof java.util.logging.Logger) {
-            ((java.util.logging.Logger) logger).log(java.util.logging.Level.INFO, msg);
+        if (logger instanceof com.sun.messaging.jmq.util.LoggerWrapper wrapper) {
+            wrapper.logInfo(msg, null);
+        } else if (logger instanceof java.util.logging.Logger logger1) {
+            logger1.log(java.util.logging.Level.INFO, msg);
         } else {
             System.out.println("INFO: " + msg);
         }

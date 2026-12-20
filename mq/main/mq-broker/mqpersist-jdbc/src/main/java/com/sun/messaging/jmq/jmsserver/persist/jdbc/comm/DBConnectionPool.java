@@ -535,8 +535,8 @@ public class DBConnectionPool {
                         throw new BrokerException(br.getKTString(br.W_DB_POOL_POLL_TIMEOUT));
                     }
                 } catch (Exception e) {
-                    if (e instanceof BrokerException) {
-                        throw (BrokerException) e;
+                    if (e instanceof BrokerException exception) {
+                        throw exception;
                     }
                     if (DEBUG) {
                         logger.logStack(Logger.INFO, toString() + ".getConnection: " + e.getMessage(), e);
@@ -740,8 +740,8 @@ public class DBConnectionPool {
         cinfo.setValidating(true);
         try {
             Object o = cinfo.getKey();
-            if (o instanceof Connection) {
-                if (((Connection) o).isClosed()) {
+            if (o instanceof Connection connection) {
+                if (connection.isClosed()) {
                     return false;
                 }
                 if (Util.isConnectionError(cinfo.getException(), dbmgr)) {
@@ -802,8 +802,8 @@ public class DBConnectionPool {
                     } catch (NoSuchMethodException e) {
                         dbmgr.setJDBC4(false);
                     } catch (Throwable t) { //NOPMD
-                        if (t instanceof InvocationTargetException) {
-                            Throwable cause = ((InvocationTargetException) t).getTargetException();
+                        if (t instanceof InvocationTargetException exception) {
+                            Throwable cause = exception.getTargetException();
                             if (cause == null) {
                                 cause = t.getCause();
                             }

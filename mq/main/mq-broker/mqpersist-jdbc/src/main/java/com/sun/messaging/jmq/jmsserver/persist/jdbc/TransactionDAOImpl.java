@@ -272,12 +272,12 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
                 }
 
                 Exception ex;
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
-                } else if (e instanceof IOException) {
-                    ex = DBManager.wrapIOException("[" + insertSQL + "]", (IOException) e);
-                } else if (e instanceof SQLException) {
-                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+                if (e instanceof BrokerException exception2) {
+                    throw exception2;
+                } else if (e instanceof IOException exception1) {
+                    ex = DBManager.wrapIOException("[" + insertSQL + "]", exception1);
+                } else if (e instanceof SQLException exception) {
+                    ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
                 } else {
                     ex = e;
                 }
@@ -377,12 +377,12 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + updateTxnStateSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateTxnStateSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + updateTxnStateSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateTxnStateSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -462,12 +462,12 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + updateTxnHomeBrokerSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateTxnHomeBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + updateTxnHomeBrokerSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateTxnHomeBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -545,12 +545,12 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + updateTxnBrokersSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateTxnBrokersSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + updateTxnBrokersSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateTxnBrokersSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -639,12 +639,12 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof IOException) {
-                ex = DBManager.wrapIOException("[" + selectTxnBrokersSQL + "]", (IOException) e);
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectTxnBrokersSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception2) {
+                throw exception2;
+            } else if (e instanceof IOException exception1) {
+                ex = DBManager.wrapIOException("[" + selectTxnBrokersSQL + "]", exception1);
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectTxnBrokersSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -700,10 +700,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + updateAccessedTimeSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + updateAccessedTimeSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -771,10 +771,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + deleteSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -872,10 +872,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectTxnStateSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectTxnStateSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -938,10 +938,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectTxnHomeBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectTxnHomeBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1004,10 +1004,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectTxnBrokersSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectTxnBrokersSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1082,10 +1082,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectTxnInfoSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectTxnInfoSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1149,10 +1149,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAccessedTimeSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAccessedTimeSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1213,10 +1213,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectTxnStatesByBrokerSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectTxnStatesByBrokerSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1308,10 +1308,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1402,10 +1402,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1519,10 +1519,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -1587,10 +1587,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectUsageInfoSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectUsageInfoSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -1648,10 +1648,10 @@ class TransactionDAOImpl extends BaseDAOImpl implements TransactionDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAccessedTimeSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAccessedTimeSQL + "]", exception);
             } else {
                 ex = e;
             }

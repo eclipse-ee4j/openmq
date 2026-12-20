@@ -581,8 +581,8 @@ public class TMLogRecordDAOJMSBG extends BaseDAOImpl implements TMLogRecordDAO {
                 logger.log(Logger.ERROR, BrokerResources.X_DB_ROLLBACK_FAILED + "[" + selectCreatedTimeSQL + "]", rbe);
             }
 
-            if (e instanceof DupKeyException) {
-                throw (DupKeyException) e;
+            if (e instanceof DupKeyException exception) {
+                throw exception;
             }
 
             String emsg = br.getKString(BrokerResources.X_INTERNAL_EXCEPTION, "Exception on checkDupKey for xid " + xid);

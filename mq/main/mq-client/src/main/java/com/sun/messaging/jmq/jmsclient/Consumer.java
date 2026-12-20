@@ -96,14 +96,14 @@ abstract class Consumer {
          * XXX PROTOCOL2.1 -- InterestId will be assigned in ReadChannel when it receives ADD_CONSUMER_REPLY or BROWSE packet.
          */
         // interestId = connection.getNextInterestId();
-        if (dest instanceof Queue) {
-            String tmpdn = ((Queue) dest).getQueueName();
+        if (dest instanceof Queue queue) {
+            String tmpdn = queue.getQueueName();
             if (tmpdn.equals(DMQ)) {
                 isDMQConsumer = true;
             }
             destName = "Q:" + tmpdn;
-        } else if (dest instanceof Topic) {
-            destName = "T:" + ((Topic) dest).getTopicName();
+        } else if (dest instanceof Topic topic) {
+            destName = "T:" + topic.getTopicName();
         } else {
             destName = dest.toString();
         }
@@ -357,8 +357,8 @@ abstract class Consumer {
         ht.put("noLocal", String.valueOf(noLocal));
 
         ht.put("Destination Class", destination.getClass().getName());
-        if (destination instanceof com.sun.messaging.Destination) {
-            ht.put("Destination", ((com.sun.messaging.Destination) destination).getName());
+        if (destination instanceof com.sun.messaging.Destination destination1) {
+            ht.put("Destination", destination1.getName());
         }
         if (messageSelector != null) {
             ht.put("selector", String.valueOf(messageSelector));

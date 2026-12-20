@@ -40,7 +40,7 @@ class ConnectionMetaDataImplTest {
         int minorVersion = cmdi.getJMSMinorVersion();
         var version = cmdi.getJMSVersion();
 
-        assertEquals(String.format("%d.%d", majorVersion, minorVersion), version);
+        assertEquals("%d.%d".formatted(majorVersion, minorVersion), version);
     }
 
     @SuppressWarnings("DefaultLocale")
@@ -52,7 +52,7 @@ class ConnectionMetaDataImplTest {
         int minorVersion = cmdi.getProviderMinorVersion();
         var version = cmdi.getProviderVersion();
 
-        assertEquals(String.format("%d.%d", majorVersion, minorVersion), version);
+        assertEquals("%d.%d".formatted(majorVersion, minorVersion), version);
     }
 
     @Test

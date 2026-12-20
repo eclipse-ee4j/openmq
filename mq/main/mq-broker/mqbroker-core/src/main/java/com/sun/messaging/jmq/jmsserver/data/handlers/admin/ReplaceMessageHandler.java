@@ -80,8 +80,8 @@ public class ReplaceMessageHandler extends AdminCmdHandler {
                 status = Status.ERROR;
                 errMsg = e.getMessage();
                 boolean logstack = true;
-                if (e instanceof BrokerException) {
-                    status = ((BrokerException) e).getStatusCode();
+                if (e instanceof BrokerException exception) {
+                    status = exception.getStatusCode();
                     if (status == Status.NOT_ALLOWED || status == Status.NOT_FOUND || status == Status.BAD_REQUEST || status == Status.CONFLICT) {
                         logstack = false;
                     }

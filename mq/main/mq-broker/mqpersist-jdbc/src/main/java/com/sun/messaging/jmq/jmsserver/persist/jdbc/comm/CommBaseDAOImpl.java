@@ -93,10 +93,10 @@ public abstract class CommBaseDAOImpl implements BaseDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = CommDBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = CommDBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -171,8 +171,8 @@ public abstract class CommBaseDAOImpl implements BaseDAO {
                 } catch (Throwable tt) { //NOPMD
                     logger.log(logger.WARNING, tt.toString());
                 }
-                if (t instanceof BrokerException) {
-                    throw (BrokerException) t;
+                if (t instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(t.getMessage(), t);
             }
@@ -198,10 +198,10 @@ public abstract class CommBaseDAOImpl implements BaseDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = CommDBManager.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = CommDBManager.wrapSQLException("[" + sql + "]", exception);
             } else {
                 ex = e;
             }
@@ -270,10 +270,10 @@ public abstract class CommBaseDAOImpl implements BaseDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = CommDBManager.wrapSQLException("[" + dropSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = CommDBManager.wrapSQLException("[" + dropSQL + "]", exception);
             } else {
                 ex = e;
             }

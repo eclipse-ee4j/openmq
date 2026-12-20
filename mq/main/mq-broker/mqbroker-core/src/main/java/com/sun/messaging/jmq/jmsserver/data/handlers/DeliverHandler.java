@@ -133,8 +133,8 @@ public class DeliverHandler extends PacketHandler {
             assert false;
             reason = ex.getMessage();
             status = Status.ERROR;
-            if (ex instanceof BrokerException) {
-                status = ((BrokerException) ex).getStatusCode();
+            if (ex instanceof BrokerException exception) {
+                status = exception.getStatusCode();
             }
         }
 

@@ -543,10 +543,10 @@ public class Link {
             @Override
             public void onException(JMSException exception) {
                 _logger.log(Level.WARNING, _jbr.getKString(_jbr.W_CONN_EXCEPTION_OCCURRED, _jbr.getString(_jbr.M_SOURCE_1), this.toString()), exception);
-                if (_targetConn instanceof PooledConnection) {
-                    ((PooledConnection) _targetConn).invalid();
-                } else if (_targetConn instanceof SharedConnection) {
-                    ((SharedConnection) _targetConn).invalid();
+                if (_targetConn instanceof PooledConnection connection1) {
+                    connection1.invalid();
+                } else if (_targetConn instanceof SharedConnection connection) {
+                    connection.invalid();
                 }
                 _sourceConnException = true;
             }
@@ -560,8 +560,8 @@ public class Link {
             _logger.log(Level.WARNING, "Unable to get source JMSProvider from conn " + _sourceConn + " in " + this + ": " + e.getMessage());
         }
 
-        if (_sourceConn instanceof XAConnection) {
-            _sourceSession = ((XAConnection) _sourceConn).createXASession();
+        if (_sourceConn instanceof XAConnection connection) {
+            _sourceSession = connection.createXASession();
             XAResource xar = ((XASession) _sourceSession).getXAResource();
             String rm = _sourceCF.getRef();
             try {
@@ -578,23 +578,22 @@ public class Link {
         String selector = _srcAttrs.getProperty(JMSBridgeXMLConstant.Source.SELECTOR);
 
         Object dest = _sourceDest;
-        if (_sourceDest instanceof AutoDestination) {
-            AutoDestination ad = (AutoDestination) _sourceDest;
+        if (_sourceDest instanceof AutoDestination ad) {
             if (ad.isQueue()) {
                 dest = _sourceSession.createQueue(ad.getName());
             } else {
                 dest = _sourceSession.createTopic(ad.getName());
             }
         }
-        if (dest instanceof Topic) {
+        if (dest instanceof Topic topic) {
             String duraname = _srcAttrs.getProperty(JMSBridgeXMLConstant.Source.DURABLESUB);
             if (duraname != null) {
-                _consumer = _sourceSession.createDurableSubscriber((Topic) dest, duraname, selector, true);
+                _consumer = _sourceSession.createDurableSubscriber(topic, duraname, selector, true);
             } else {
-                _consumer = _sourceSession.createConsumer((Topic) dest, selector, true);
+                _consumer = _sourceSession.createConsumer(topic, selector, true);
             }
-        } else if (dest instanceof Queue) {
-            _consumer = _sourceSession.createConsumer((Queue) dest, selector);
+        } else if (dest instanceof Queue queue) {
+            _consumer = _sourceSession.createConsumer(queue, selector);
         } else {
             throw new IllegalArgumentException("Unknown source destination type: " + dest.getClass().getName() + " in " + this);
         }
@@ -661,10 +660,10 @@ public class Link {
             @Override
             public void onException(JMSException exception) {
                 _logger.log(Level.WARNING, _jbr.getKString(_jbr.W_CONN_EXCEPTION_OCCURRED, _jbr.getString(_jbr.M_TARGET_1), this.toString()), exception);
-                if (_targetConn instanceof PooledConnection) {
-                    ((PooledConnection) _targetConn).invalid();
-                } else if (_targetConn instanceof SharedConnection) {
-                    ((SharedConnection) _targetConn).invalid();
+                if (_targetConn instanceof PooledConnection connection1) {
+                    connection1.invalid();
+                } else if (_targetConn instanceof SharedConnection connection) {
+                    connection.invalid();
                 }
                 _targetConnException = true;
             }
@@ -678,8 +677,8 @@ public class Link {
             _logger.log(Level.WARNING, "Unable to get target JMSProvider from conn " + _targetConn + " in " + this + ": " + e.getMessage());
         }
 
-        if (_targetConn instanceof XAConnection) {
-            _targetSession = ((XAConnection) _targetConn).createXASession();
+        if (_targetConn instanceof XAConnection connection) {
+            _targetSession = connection.createXASession();
             XAResource xar = ((XASession) _targetSession).getXAResource();
             String rm = _targetCF.getRef();
             try {
@@ -693,10 +692,9 @@ public class Link {
         } else {
             _targetSession = _targetConn.createSession(false, Session.CLIENT_ACKNOWLEDGE);
         }
-        if (_targetDest instanceof Destination) {
-            _producer = _targetSession.createProducer((Destination) _targetDest);
-        } else if (_targetDest instanceof AutoDestination) {
-            AutoDestination ad = (AutoDestination) _targetDest;
+        if (_targetDest instanceof Destination destination) {
+            _producer = _targetSession.createProducer(destination);
+        } else if (_targetDest instanceof AutoDestination ad) {
             if (ad.isQueue()) {
                 _producer = _targetSession.createProducer(_targetSession.createQueue(ad.getName()));
             } else {
@@ -708,8 +706,8 @@ public class Link {
         } else {
             throw new IllegalArgumentException("Unknown target destination type: " + _targetDest.getClass().getName() + " in " + this);
         }
-        if (_producer != null && _producer instanceof com.sun.messaging.jmq.jmsclient.MessageProducerImpl) {
-            ((com.sun.messaging.jmq.jmsclient.MessageProducerImpl) _producer)._setForJMSBridge();
+        if (_producer != null && _producer instanceof com.sun.messaging.jmq.jmsclient.MessageProducerImpl impl) {
+            impl._setForJMSBridge();
         }
     }
 
@@ -718,26 +716,25 @@ public class Link {
 
         Object dest = d;
 
-        if (d instanceof String) {
-            dest = _parent.createDestination((String) d);
+        if (d instanceof String string) {
+            dest = _parent.createDestination(string);
         }
-        if (dest instanceof Destination) {
+        if (dest instanceof Destination destination) {
             Destination td = null;
             if (targetd) {
-                td = (Destination) dest;
+                td = destination;
             } else {
-                if (dest instanceof Queue) {
-                    td = _targetSession.createQueue(((Queue) dest).getQueueName());
-                } else if (dest instanceof Topic) {
-                    td = _targetSession.createTopic(((Topic) dest).getTopicName());
+                if (dest instanceof Queue queue) {
+                    td = _targetSession.createQueue(queue.getQueueName());
+                } else if (dest instanceof Topic topic) {
+                    td = _targetSession.createTopic(topic.getTopicName());
                 } else {
                     throw new JMSException("Unsupported JMS Destination type: " + d);
                 }
             }
             p = _targetSession.createProducer(td);
 
-        } else if (dest instanceof AutoDestination) {
-            AutoDestination ad = (AutoDestination) dest;
+        } else if (dest instanceof AutoDestination ad) {
             if (ad.isQueue()) {
                 p = _targetSession.createProducer(_targetSession.createQueue(ad.getName()));
             } else {
@@ -748,8 +745,8 @@ public class Link {
                     "Unsupported destination type: " + dest.getClass().getName() + " to create target producer for message " + mid + " in " + this);
         }
 
-        if (p instanceof com.sun.messaging.jmq.jmsclient.MessageProducerImpl) {
-            ((com.sun.messaging.jmq.jmsclient.MessageProducerImpl) p)._setForJMSBridge();
+        if (p instanceof com.sun.messaging.jmq.jmsclient.MessageProducerImpl impl) {
+            impl._setForJMSBridge();
         }
 
         return p;
@@ -876,10 +873,10 @@ public class Link {
         Object dest = _sourceDest;
         try {
 
-            if (dest instanceof Queue) {
-                return (_sourceDestName = "queue:" + ((Queue) (dest)).getQueueName());
-            } else if (dest instanceof Topic) {
-                return (_sourceDestName = "topic:" + ((Topic) (dest)).getTopicName());
+            if (dest instanceof Queue queue) {
+                return (_sourceDestName = "queue:" + queue.getQueueName());
+            } else if (dest instanceof Topic topic) {
+                return (_sourceDestName = "topic:" + topic.getTopicName());
             } else {
                 return (_sourceDestName = dest.toString());
             }
@@ -901,8 +898,8 @@ public class Link {
         Object dest = d;
         try {
 
-            if (dest instanceof Queue) {
-                return ("queue:" + ((Queue) (dest)).getQueueName());
+            if (dest instanceof Queue queue) {
+                return ("queue:" + queue.getQueueName());
             } else if (d instanceof Topic) {
                 return ("topic:" + ((Topic) (dest)).getTopicName());
             } else {

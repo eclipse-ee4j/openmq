@@ -37,11 +37,9 @@ final class ExplorerTreeCellRenderer extends DefaultTreeCellRenderer {
          * value.getClass().getName());
          */
 
-        if (value instanceof DefaultMutableTreeNode) {
-            DefaultMutableTreeNode treeNode = (DefaultMutableTreeNode) value;
+        if (value instanceof DefaultMutableTreeNode treeNode) {
 
-            if (treeNode instanceof ConsoleObj) {
-                ConsoleObj node = (ConsoleObj) treeNode;
+            if (treeNode instanceof ConsoleObj node) {
                 ImageIcon ic = node.getExplorerIcon();
                 if (ic == null) {
                     if (leaf) {

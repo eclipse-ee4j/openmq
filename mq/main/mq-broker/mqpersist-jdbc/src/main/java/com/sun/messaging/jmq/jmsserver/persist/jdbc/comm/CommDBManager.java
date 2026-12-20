@@ -266,8 +266,8 @@ public abstract class CommDBManager {
                 loginTimeout = Integer.valueOf(v);
                 logger.log(logger.INFO, name + "=" + strv);
             } catch (Exception e) {
-                if (e instanceof BrokerException) {
-                    throw (BrokerException) e;
+                if (e instanceof BrokerException exception) {
+                    throw exception;
                 }
                 String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_BAD_PROPERTY_VALUE, name + "=" + strv) + ": " + e;
                 logger.log(Logger.ERROR, emsg, e);
@@ -573,8 +573,8 @@ public abstract class CommDBManager {
                 throw new BrokerException(emsg);
             }
         } catch (Throwable t) { //NOPMD
-            if (t instanceof BrokerException) {
-                throw (BrokerException) t;
+            if (t instanceof BrokerException exception) {
+                throw exception;
             }
             String emsg = "[" + sql + "]: " + t.getMessage();
             logger.logStack(logger.ERROR, emsg, t);
@@ -604,8 +604,8 @@ public abstract class CommDBManager {
             }
         } catch (Throwable t) { //NOPMD
             BrokerException ex = null;
-            if (t instanceof BrokerException) {
-                ex = (BrokerException) t;
+            if (t instanceof BrokerException exception) {
+                ex = exception;
             } else {
                 String emsg = "[" + sql + "]: " + t.getMessage();
                 ex = new BrokerException(emsg);
@@ -658,8 +658,7 @@ public abstract class CommDBManager {
 
         Object c = newConnection(true);
 
-        if (c instanceof PooledConnection) {
-            final PooledConnection pc = (PooledConnection) c;
+        if (c instanceof PooledConnection pc) {
             pc.addConnectionEventListener(new ConnectionEventListener() {
                 @Override
                 public void connectionClosed(ConnectionEvent event) {
@@ -693,8 +692,8 @@ public abstract class CommDBManager {
                 try {
                     Connection conn = null;
 
-                    if (c instanceof PooledConnection) {
-                        conn = ((PooledConnection) c).getConnection();
+                    if (c instanceof PooledConnection connection) {
+                        conn = connection.getConnection();
                     } else {
                         conn = (Connection) c;
                     }
@@ -713,8 +712,8 @@ public abstract class CommDBManager {
 
         } catch (BrokerException e) {
             try {
-                if (c instanceof PooledConnection) {
-                    ((PooledConnection) c).close();
+                if (c instanceof PooledConnection connection1) {
+                    connection1.close();
                 } else {
                     ((Connection) c).close();
                 }

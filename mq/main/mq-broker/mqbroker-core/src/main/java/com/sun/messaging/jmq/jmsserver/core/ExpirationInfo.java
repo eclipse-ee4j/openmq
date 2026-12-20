@@ -29,9 +29,7 @@ public class ExpirationInfo {
 
         @Override
         public int compare(Object o1, Object o2) {
-            if (o1 instanceof ExpirationInfo && o2 instanceof ExpirationInfo) {
-                ExpirationInfo ei1 = (ExpirationInfo) o1;
-                ExpirationInfo ei2 = (ExpirationInfo) o2;
+            if (o1 instanceof ExpirationInfo ei1 && o2 instanceof ExpirationInfo ei2) {
                 long dif = ei2.expireTime - ei1.expireTime;
                 if (dif == 0) {
                     SysMessageID sys1 = ei1.id;

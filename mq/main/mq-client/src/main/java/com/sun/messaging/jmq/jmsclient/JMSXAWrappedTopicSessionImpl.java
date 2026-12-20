@@ -66,8 +66,8 @@ public class JMSXAWrappedTopicSessionImpl extends JMSXAWrappedXSessionImpl imple
         wconn_ = wconn;
         // An XATopicSession is created in this case
         // Per std jakarta.jms method signatures only the createXATopicSession() does this
-        if (tconn instanceof XATopicConnection) {
-            session_ = ((XATopicConnection) tconn).createXATopicSession();
+        if (tconn instanceof XATopicConnection connection) {
+            session_ = connection.createXATopicSession();
             xaresource_ = new JMSXAWrappedXAResourceImpl(((XASession) session_).getXAResource(), false, wconn.getJMSXAWrappedConnectionFactory(),
                     wconn.getUsername(), wconn.getPassword());
             delaySessionCloseForRAR_ = JMSXAWrappedXAResourceImpl.isSystemPropertySetFor("delaySessionCloseForExternalJMSXAResource",

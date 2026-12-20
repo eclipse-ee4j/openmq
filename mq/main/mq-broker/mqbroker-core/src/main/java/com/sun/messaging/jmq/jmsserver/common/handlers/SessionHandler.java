@@ -90,8 +90,8 @@ public class SessionHandler extends PacketHandler {
         } catch (Exception ex) {
             boolean log = false;
             reason = ex.getMessage();
-            if (ex instanceof BrokerException) {
-                status = ((BrokerException) ex).getStatusCode();
+            if (ex instanceof BrokerException exception) {
+                status = exception.getStatusCode();
                 log = false;
             } else {
                 status = Status.ERROR;

@@ -161,8 +161,8 @@ public class UserRepositoryImpl implements UserRepository {
                     if (cred == null) {
                         continue;
                     }
-                    if (cred instanceof Destroyable && !((Destroyable) cred).isDestroyed()) {
-                        ((Destroyable) cred).destroy();
+                    if (cred instanceof Destroyable destroyable && !destroyable.isDestroyed()) {
+                        destroyable.destroy();
                     }
                 } catch (Exception e) {
                     logger.log(logger.WARNING, "XXX Unable to destroy private credential:" + cred.getClass().getName() + " for " + user);

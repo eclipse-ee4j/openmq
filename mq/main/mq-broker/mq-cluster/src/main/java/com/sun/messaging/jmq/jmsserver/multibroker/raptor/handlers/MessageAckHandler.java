@@ -137,8 +137,8 @@ public class MessageAckHandler extends GPacketHandler {
             } else {
                 logger.log(logger.WARNING, br.getKString(br.W_CLUSTER_REMOTE_MSG_ACK_FAILED, cai.toString(sysids, cuids), sender) + ": " + e.getMessage());
             }
-            if (e instanceof BrokerException) {
-                sendReply(sender, cai, (BrokerException) e, sysids, cuids);
+            if (e instanceof BrokerException exception) {
+                sendReply(sender, cai, exception, sysids, cuids);
             } else {
                 sendReply(sender, cai, Status.ERROR, e.getMessage(), null, sysids, cuids);
             }

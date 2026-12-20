@@ -89,8 +89,7 @@ public class GoodbyeHandler extends PacketHandler {
             con.sendControlMessage(pkt);
             // increase timeout
             if (con.isBlocking()) {
-                if (con instanceof IMQBasicConnection) {
-                    IMQBasicConnection ipCon = (IMQBasicConnection) con;
+                if (con instanceof IMQBasicConnection ipCon) {
                     ipCon.flushControl(timeout);
                 }
                 destroy = true;

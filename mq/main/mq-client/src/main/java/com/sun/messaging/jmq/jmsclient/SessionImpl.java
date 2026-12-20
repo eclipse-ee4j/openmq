@@ -2345,8 +2345,8 @@ public class SessionImpl implements JMSRAXASession, Traceable, ContextableSessio
         // HACC -- this is due to ack failed or runtime exception in MDB.onMessage.
         // we prevent commit by throwing the exception here (bug 6667940).
         if (isRollbackOnly) {
-            if (rollbackCause instanceof Exception) {
-                ExceptionHandler.handleException((Exception) rollbackCause, ClientResources.X_CAUGHT_EXCEPTION);
+            if (rollbackCause instanceof Exception exception) {
+                ExceptionHandler.handleException(exception, ClientResources.X_CAUGHT_EXCEPTION);
             } else {
                 Exception e = new Exception(rollbackCause);
                 ExceptionHandler.handleException(e, ClientResources.X_CAUGHT_EXCEPTION);
@@ -2378,8 +2378,8 @@ public class SessionImpl implements JMSRAXASession, Traceable, ContextableSessio
                 if (!connection.isConnectedToHABroker()) { // 1-phase commit
                     if (jmse.getErrorCode().equals(ClientResources.X_SERVER_ERROR)) {
                         Exception e1 = jmse.getLinkedException();
-                        if (e1 instanceof JMSException && (((JMSException) e1).getErrorCode().equals(Status.getString(Status.GONE))
-                                || ((JMSException) e1).getErrorCode().equals(Status.getString(Status.CONFLICT)))) {
+                        if (e1 instanceof JMSException exception && (exception.getErrorCode().equals(Status.getString(Status.GONE))
+                                || exception.getErrorCode().equals(Status.getString(Status.CONFLICT)))) {
                             sessionLogger.log(Level.WARNING, "Exception on commit transaction " + transaction.getTransactionID() + ", will rollback", jmse);
                             rbrollbackex = jmse;
                             rbrollback = true;

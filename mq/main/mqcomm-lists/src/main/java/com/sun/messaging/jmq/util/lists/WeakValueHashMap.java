@@ -567,8 +567,7 @@ public class WeakValueHashMap<K, V> implements Map<K, V> {
         @Override
         public boolean equals(Object o) {
 
-            if (o instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) o;
+            if (o instanceof Map.Entry entry) {
 
                 return (getKey() == null ? entry.getKey() == null : getKey().equals(entry.getKey()))
                         && (getValue() == null ? entry.getValue() == null : getValue().equals(entry.getValue()));
@@ -612,8 +611,8 @@ public class WeakValueHashMap<K, V> implements Map<K, V> {
     @Override
     public boolean equals(Object o) {
         cleanupMap();
-        if (o instanceof WeakValueHashMap) {
-            return baseMap.equals(((WeakValueHashMap) o).baseMap);
+        if (o instanceof WeakValueHashMap map) {
+            return baseMap.equals(map.baseMap);
         } else {
             return baseMap.equals(o);
         }

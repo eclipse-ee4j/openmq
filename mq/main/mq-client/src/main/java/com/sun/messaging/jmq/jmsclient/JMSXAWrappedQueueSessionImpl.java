@@ -60,8 +60,8 @@ public class JMSXAWrappedQueueSessionImpl extends JMSXAWrappedXSessionImpl imple
         wconn_ = wconn;
         // An XAQueueSession is created in this case
         // Per std jakarta.jms method signatures only the createXAQueueSession() does this
-        if (qconn instanceof XAQueueConnection) {
-            session_ = ((XAQueueConnection) qconn).createXAQueueSession();
+        if (qconn instanceof XAQueueConnection connection) {
+            session_ = connection.createXAQueueSession();
             xaresource_ = new JMSXAWrappedXAResourceImpl(((XASession) session_).getXAResource(), true, wconn.getJMSXAWrappedConnectionFactory(),
                     wconn.getUsername(), wconn.getPassword());
 

@@ -74,16 +74,16 @@ public class AController implements AdminEventListener {
      */
     @Override
     public void adminEventDispatched(AdminEvent e) {
-        if (e instanceof DialogEvent) {
-            handleDialogEvents((DialogEvent) e);
-        } else if (e instanceof SelectionEvent) {
-            handleSelectionEvents((SelectionEvent) e);
-        } else if (e instanceof ObjAdminEvent) {
-            handleObjAdminEvents((ObjAdminEvent) e);
-        } else if (e instanceof BrokerAdminEvent) {
-            handleBrokerAdminEvents((BrokerAdminEvent) e);
-        } else if (e instanceof ConsoleActionEvent) {
-            handleConsoleActionEvents((ConsoleActionEvent) e);
+        if (e instanceof DialogEvent event4) {
+            handleDialogEvents(event4);
+        } else if (e instanceof SelectionEvent event3) {
+            handleSelectionEvents(event3);
+        } else if (e instanceof ObjAdminEvent event2) {
+            handleObjAdminEvents(event2);
+        } else if (e instanceof BrokerAdminEvent event1) {
+            handleBrokerAdminEvents(event1);
+        } else if (e instanceof ConsoleActionEvent event) {
+            handleConsoleActionEvents(event);
         }
     }
     /*
@@ -108,8 +108,7 @@ public class AController implements AdminEventListener {
         int type = se.getType();
         boolean fromExplorer = true;
 
-        if (source instanceof Container) {
-            Container c = (Container) source;
+        if (source instanceof Container c) {
 
             if (app.getInspector().isAncestorOf(c)) {
                 fromExplorer = false;

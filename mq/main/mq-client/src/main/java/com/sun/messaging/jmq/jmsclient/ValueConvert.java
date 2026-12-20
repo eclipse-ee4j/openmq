@@ -77,10 +77,10 @@ class ValueConvert {
             // deliberately delegate the handling of this null value to the primitive's parse method
             // in this case it will return false
             return Boolean.parseBoolean((String) null);
-        } else if (obj instanceof Boolean) {
-            return ((Boolean) obj).booleanValue();
-        } else if (obj instanceof String) {
-            return Boolean.parseBoolean((String) obj);
+        } else if (obj instanceof Boolean boolean1) {
+            return boolean1.booleanValue();
+        } else if (obj instanceof String string) {
+            return Boolean.parseBoolean(string);
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -98,10 +98,10 @@ class ValueConvert {
             // deliberately delegate the handling of this null value to the primitive's parse method
             // in this case it will throw a java.lang.NumberFormatException
             return Byte.parseByte((String) null);
-        } else if (obj instanceof Byte) {
-            return ((Byte) obj).byteValue();
-        } else if (obj instanceof String) {
-            return Byte.parseByte((String) obj);
+        } else if (obj instanceof Byte byte1) {
+            return byte1.byteValue();
+        } else if (obj instanceof String string) {
+            return Byte.parseByte(string);
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -120,12 +120,12 @@ class ValueConvert {
             // deliberately delegate the handling of this null value to the primitive's parse method
             // in this case it will throw a java.lang.NumberFormatException
             return Short.parseShort((String) null);
-        } else if (obj instanceof Short) {
-            return ((Short) obj).shortValue();
-        } else if (obj instanceof String) {
-            return Short.parseShort((String) obj);
-        } else if (obj instanceof Byte) {
-            return ((Byte) obj).shortValue();
+        } else if (obj instanceof Short short1) {
+            return short1.shortValue();
+        } else if (obj instanceof String string) {
+            return Short.parseShort(string);
+        } else if (obj instanceof Byte byte1) {
+            return byte1.shortValue();
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -143,14 +143,14 @@ class ValueConvert {
         if (obj == null) {
             // must throw the same exception as if we had passed a null value to the primitive's valueOf method
             throw new NumberFormatException("null");
-        } else if (obj instanceof Integer) {
-            return ((Integer) obj).intValue();
-        } else if (obj instanceof String) {
-            return Integer.parseInt((String) obj);
-        } else if (obj instanceof Byte) {
-            return ((Byte) obj).intValue();
-        } else if (obj instanceof Short) {
-            return ((Short) obj).intValue();
+        } else if (obj instanceof Integer integer) {
+            return integer.intValue();
+        } else if (obj instanceof String string) {
+            return Integer.parseInt(string);
+        } else if (obj instanceof Byte byte1) {
+            return byte1.intValue();
+        } else if (obj instanceof Short short1) {
+            return short1.intValue();
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -168,16 +168,16 @@ class ValueConvert {
         if (obj == null) {
             // must throw the same exception as if we had passed a null value to the primitive's valueOf method
             throw new NumberFormatException("null");
-        } else if (obj instanceof Long) {
-            return ((Long) obj).longValue();
-        } else if (obj instanceof String) {
-            return Long.parseLong((String) obj);
-        } else if (obj instanceof Byte) {
-            return ((Byte) obj).longValue();
-        } else if (obj instanceof Short) {
-            return ((Short) obj).longValue();
-        } else if (obj instanceof Integer) {
-            return ((Integer) obj).longValue();
+        } else if (obj instanceof Long long1) {
+            return long1.longValue();
+        } else if (obj instanceof String string) {
+            return Long.parseLong(string);
+        } else if (obj instanceof Byte byte1) {
+            return byte1.longValue();
+        } else if (obj instanceof Short short1) {
+            return short1.longValue();
+        } else if (obj instanceof Integer integer) {
+            return integer.longValue();
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -194,10 +194,10 @@ class ValueConvert {
         if (obj == null) {
             // CTS expects this exception type so will conform to it
             throw new NullPointerException();
-        } else if (obj instanceof Float) {
-            return ((Float) obj).floatValue();
-        } else if (obj instanceof String) {
-            return Float.parseFloat((String) obj);
+        } else if (obj instanceof Float float1) {
+            return float1.floatValue();
+        } else if (obj instanceof String string) {
+            return Float.parseFloat(string);
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -215,12 +215,12 @@ class ValueConvert {
         if (obj == null) {
             // CTS expects this exception type so will conform to it
             throw new NullPointerException();
-        } else if (obj instanceof Float) {
-            return ((Float) obj).doubleValue();
-        } else if (obj instanceof Double) {
-            return ((Double) obj).doubleValue();
-        } else if (obj instanceof String) {
-            return Double.parseDouble((String) obj);
+        } else if (obj instanceof Float float1) {
+            return float1.doubleValue();
+        } else if (obj instanceof Double double1) {
+            return double1.doubleValue();
+        } else if (obj instanceof String string) {
+            return Double.parseDouble(string);
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);
@@ -245,8 +245,8 @@ class ValueConvert {
 
         if (obj == null) {
             return null;
-        } else if (obj instanceof String) {
-            return (String) obj;
+        } else if (obj instanceof String string) {
+            return string;
         } else {
             return obj.toString();
         }
@@ -263,8 +263,8 @@ class ValueConvert {
             // explicitly throw a java.lang.NullPointerException: [C4017]: Invalid message format.
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new NullPointerException(errorString);
-        } else if (obj instanceof Character) {
-            return ((Character) obj).charValue();
+        } else if (obj instanceof Character character) {
+            return character.charValue();
         } else {
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_MESSAGE_FORMAT);
             throw new MessageFormatException(errorString, AdministeredObject.cr.X_MESSAGE_FORMAT);

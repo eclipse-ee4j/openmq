@@ -222,8 +222,7 @@ public class ManagedConnectionFactory implements jakarta.resource.spi.ManagedCon
 
         while (it.hasNext()) {
             Object obj = it.next();
-            if (obj instanceof com.sun.messaging.jms.ra.ManagedConnection) {
-                com.sun.messaging.jms.ra.ManagedConnection mc = (com.sun.messaging.jms.ra.ManagedConnection) obj;
+            if (obj instanceof com.sun.messaging.jms.ra.ManagedConnection mc) {
                 com.sun.messaging.jms.ra.ManagedConnectionFactory mcf = mc.getManagedConnectionFactory();
                 if (!mc.isDestroyed()) {
                     // System.out.println("MQRA:MCF:matchMC:comparing cred && MCFs");
@@ -294,8 +293,7 @@ public class ManagedConnectionFactory implements jakarta.resource.spi.ManagedCon
         if (other == null) {
             return false;
         }
-        if (other instanceof com.sun.messaging.jms.ra.ManagedConnectionFactory) {
-            com.sun.messaging.jms.ra.ManagedConnectionFactory otherMCF = (com.sun.messaging.jms.ra.ManagedConnectionFactory) other;
+        if (other instanceof com.sun.messaging.jms.ra.ManagedConnectionFactory otherMCF) {
 
             if (_loggerOC.isLoggable(Level.FINER)) {
                 _loggerOC.finer(_lgrMID_INF + "equals:thisMCF=" + this.toString() + "\n\t\totherMCF=" + otherMCF.toString());
@@ -339,8 +337,7 @@ public class ManagedConnectionFactory implements jakarta.resource.spi.ManagedCon
         // ((ra != null) ? ra.toString() : "null"));
         synchronized (this) {
             if (this.ra == null) {
-                if (ra instanceof com.sun.messaging.jms.ra.ResourceAdapter) {
-                    com.sun.messaging.jms.ra.ResourceAdapter mqra = (com.sun.messaging.jms.ra.ResourceAdapter) ra;
+                if (ra instanceof com.sun.messaging.jms.ra.ResourceAdapter mqra) {
                     this.ra = mqra;
                     if (!mqra.getInAppClientContainer()) {
                         AccessController.doPrivileged(new PrivilegedAction<>() {

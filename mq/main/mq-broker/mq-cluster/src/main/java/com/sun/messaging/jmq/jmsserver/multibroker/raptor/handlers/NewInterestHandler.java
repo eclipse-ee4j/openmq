@@ -222,7 +222,7 @@ public class NewInterestHandler extends GPacketHandler {
             } catch (Exception ex) {
                 if (ex instanceof ConsumerAlreadyAddedException) {
                     logger.log(logger.INFO, ex.getMessage() + " (" + ProtocolGlobals.getPacketTypeDisplayString(pkt.getType()) + ")");
-                } else if (ex instanceof BrokerException && ((BrokerException) ex).getStatusCode() == Status.CONFLICT) {
+                } else if (ex instanceof BrokerException exception && exception.getStatusCode() == Status.CONFLICT) {
                     logger.log(logger.WARNING, Globals.getBrokerResources().getKString(BrokerResources.W_CLUSTER_ATTACH_CONSUMER_FAIL, ex.getMessage()));
                 } else {
                     logger.log(logger.ERROR, Globals.getBrokerResources().getKString(BrokerResources.W_CLUSTER_ATTACH_CONSUMER_FAIL, ex.getMessage()), ex);

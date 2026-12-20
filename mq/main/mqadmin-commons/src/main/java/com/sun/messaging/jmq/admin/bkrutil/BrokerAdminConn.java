@@ -934,8 +934,8 @@ public abstract class BrokerAdminConn implements ExceptionListener {
     protected void handleSendExceptions(Exception e) throws BrokerAdminException {
         BrokerAdminException bae;
 
-        if (e instanceof BrokerAdminException) {
-            throw ((BrokerAdminException) e);
+        if (e instanceof BrokerAdminException exception) {
+            throw exception;
         } else if (e instanceof JMSException) {
             /*
              * Handled separately from regular Exceptions in case we know enough to report them in a more useful way.
@@ -953,11 +953,11 @@ public abstract class BrokerAdminConn implements ExceptionListener {
     protected void handleReceiveExceptions(Exception e) throws BrokerAdminException {
         BrokerAdminException bae;
 
-        if (e instanceof BrokerAdminException) {
+        if (e instanceof BrokerAdminException exception) {
             /*
              * Could be thrown by checkReplyTypeStatus()
              */
-            throw ((BrokerAdminException) e);
+            throw exception;
         } else if (e instanceof JMSException) {
             /*
              * Handled separately from regular Exceptions in case we know enough to report them in a more useful way.
@@ -1027,9 +1027,9 @@ public abstract class BrokerAdminConn implements ExceptionListener {
                 try {
                     checkReplyTypeStatus(mesg, getCurrentStatusEvent().getReplyType(), getCurrentStatusEvent().getReplyTypeString());
 
-                    if (mesg instanceof ObjectMessage) {
+                    if (mesg instanceof ObjectMessage message) {
                         try {
-                            getCurrentStatusEvent().setReturnedObject(((ObjectMessage) mesg).getObject());
+                            getCurrentStatusEvent().setReturnedObject(message.getObject());
                         } catch (JMSException jmse) {
                             /*
                              * Problems retrieving the associated object. Report an error.

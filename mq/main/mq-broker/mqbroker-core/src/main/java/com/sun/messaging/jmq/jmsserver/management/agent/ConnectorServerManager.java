@@ -237,8 +237,7 @@ public class ConnectorServerManager implements NotificationListener {
 
     @Override
     public void handleNotification(Notification notification, Object handback) {
-        if (notification instanceof JMXConnectionNotification) {
-            JMXConnectionNotification jmxc = (JMXConnectionNotification) notification;
+        if (notification instanceof JMXConnectionNotification jmxc) {
             ConnectorServerInfo csInfo = (ConnectorServerInfo) handback;
             JMXConnectorServer cs = csInfo.getConnectorServer();
             // String msg = jmxc.getMessage();

@@ -133,8 +133,8 @@ public final class IPAddress implements Cloneable, Serializable {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof IPAddress) {
-            return isEqual(ip, ((IPAddress) obj).ip);
+        if (obj instanceof IPAddress address) {
+            return isEqual(ip, address.ip);
         } else {
             return false;
         }

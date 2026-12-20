@@ -467,18 +467,18 @@ public class JMSBridge {
             String[] eparam = { lookup, JMSBridgeXMLConstant.Element.CF, ecf.getRefName() };
             throw new javax.naming.NamingException(_jbr.getKString(_jbr.X_LOOKUP_RETURN_NULL, eparam));
         }
-        if (o instanceof XAConnectionFactory) {
+        if (o instanceof XAConnectionFactory factory1) {
             if (!transacted) {
                 String[] eparam = { "ConnectionFactory", ecf.getRefName(), o.getClass().getName() };
                 throw new IllegalArgumentException(_jbr.getKString(_jbr.X_CF_TYPE_LOOKUP_MISMATCH, eparam));
             }
-            return new XAConnectionFactoryImpl((XAConnectionFactory) o, ecf.getRefName(), ecf.isMultiRM());
-        } else if (o instanceof ConnectionFactory) {
+            return new XAConnectionFactoryImpl(factory1, ecf.getRefName(), ecf.isMultiRM());
+        } else if (o instanceof ConnectionFactory factory) {
             if (transacted) {
                 String[] eparam = { "XAConnectionFactory", ecf.getRefName(), o.getClass().getName() };
                 throw new NotXAConnectionFactoryException(_jbr.getKString(_jbr.X_CF_TYPE_LOOKUP_MISMATCH, eparam));
             }
-            return new ConnectionFactoryImpl((ConnectionFactory) o, ecf.getRefName());
+            return new ConnectionFactoryImpl(factory, ecf.getRefName());
         }
         if (transacted) {
             String[] eparam = { "XAConnectionFactory", ecf.getRefName(), o.getClass().getName() };
@@ -835,8 +835,8 @@ public class JMSBridge {
         PooledConnectionFactory pcf = null;
         SharedConnectionFactory scf = null;
         for (int i = 0; i < spcfs.length; i++) {
-            if (spcfs[i] instanceof PooledConnectionFactory) {
-                pcf = (PooledConnectionFactory) spcfs[i];
+            if (spcfs[i] instanceof PooledConnectionFactory factory1) {
+                pcf = factory1;
                 poneRow[0] = ((Refable) pcf.getCF()).getRef();
                 poneRow[1] = String.valueOf(pcf.getCF() instanceof XAConnectionFactory);
                 poneRow[2] = String.valueOf(pcf.getNumInUseConns());
@@ -846,8 +846,8 @@ public class JMSBridge {
                 poneRow[6] = String.valueOf(pcf.getRetryInterval());
                 pcfreply.add(poneRow);
 
-            } else if (spcfs[i] instanceof SharedConnectionFactory) {
-                scf = (SharedConnectionFactory) spcfs[i];
+            } else if (spcfs[i] instanceof SharedConnectionFactory factory) {
+                scf = factory;
                 soneRow[0] = ((Refable) scf.getCF()).getRef();
                 soneRow[1] = String.valueOf(scf.getCF() instanceof XAConnectionFactory);
                 soneRow[2] = String.valueOf(scf.getRefCount());
@@ -974,10 +974,10 @@ public class JMSBridge {
         for (Map.Entry<Object, Object> pair : _spcfs.entrySet()) {
             try {
                 Object o = pair.getValue();
-                if (o instanceof PooledConnectionFactory) {
-                    ((PooledConnectionFactory) o).close();
-                } else if (o instanceof SharedConnectionFactory) {
-                    ((SharedConnectionFactory) o).close();
+                if (o instanceof PooledConnectionFactory factory1) {
+                    factory1.close();
+                } else if (o instanceof SharedConnectionFactory factory) {
+                    factory.close();
                 }
             } catch (Exception e) {
                 _logger.log(Level.WARNING, _jbr.getKString(_jbr.W_FAILED_CLOSE_CF, pair.getKey()), e);
@@ -1041,10 +1041,10 @@ public class JMSBridge {
                 }
             }
         }
-        if (spcf instanceof PooledConnectionFactory) {
+        if (spcf instanceof PooledConnectionFactory factory) {
             String[] param = { spcf.toString(), logstr, caller.toString() };
             _logger.log(Level.INFO, _jbr.getString(_jbr.I_GET_POOLED_CONN, param));
-            return ((PooledConnectionFactory) spcf).obtainConnection(c, logstr, caller, doReconnect);
+            return factory.obtainConnection(c, logstr, caller, doReconnect);
         } else {
             String[] param = { spcf.toString(), logstr, caller.toString() };
             _logger.log(Level.INFO, _jbr.getString(_jbr.I_GET_SHARED_CONN, param));
@@ -1057,12 +1057,12 @@ public class JMSBridge {
         if (spcf == null) {
             throw new IllegalStateException("Nowhere to return connection " + c + " from connection factory " + cf);
         }
-        if (spcf instanceof PooledConnectionFactory) {
+        if (spcf instanceof PooledConnectionFactory factory1) {
             _logger.log(Level.INFO, _jbr.getString(_jbr.I_RETURN_POOLED_CONN, spcf.toString()));
-            ((PooledConnectionFactory) spcf).returnConnection(c);
-        } else if (spcf instanceof SharedConnectionFactory) {
+            factory1.returnConnection(c);
+        } else if (spcf instanceof SharedConnectionFactory factory) {
             _logger.log(Level.INFO, _jbr.getString(_jbr.I_RETURN_SHARED_CONN, spcf.toString()));
-            ((SharedConnectionFactory) spcf).returnConnection(c);
+            factory.returnConnection(c);
         }
     }
 
@@ -1178,12 +1178,12 @@ public class JMSBridge {
 
                 String[] param = { (username == null ? "" : "[" + username + "]"), cf.toString(), caller.toString() };
 
-                if (cf instanceof XAConnectionFactory) {
+                if (cf instanceof XAConnectionFactory factory) {
                     logger.log(Level.INFO, _jbr.getString(_jbr.I_CREATING_XA_CONN, param));
                     if (username == null) {
-                        conn = ((XAConnectionFactory) cf).createXAConnection();
+                        conn = factory.createXAConnection();
                     } else {
-                        conn = ((XAConnectionFactory) cf).createXAConnection(username, password);
+                        conn = factory.createXAConnection(username, password);
                     }
                 } else {
                     logger.log(Level.INFO, _jbr.getString(_jbr.I_CREATING_CONN, param));
@@ -1268,14 +1268,14 @@ public class JMSBridge {
             if (props == null) {
                 props = new Properties();
             }
-            if (_tma instanceof TransactionManagerImpl) {
+            if (_tma instanceof TransactionManagerImpl impl) {
                 props.setProperty("tmname", _bc.getIdentityName() + ":" + _name);
                 props.setProperty("txlogDir", _bc.getRootDir());
                 props.setProperty("txlogSuffix", _name);
                 props.setProperty("jmsbridge", _name);
                 if (_bc.isJDBCStoreType()) {
                     props.setProperty("txlogType", TxLog.JDBCTYPE);
-                    ((TransactionManagerImpl) _tma).setJDBCStore((JMSBridgeStore) _bc.getJDBCStore(Bridge.JMS_TYPE));
+                    impl.setJDBCStore((JMSBridgeStore) _bc.getJDBCStore(Bridge.JMS_TYPE));
                 }
                 _supportTransactionTimeout = false;
             }

@@ -74,8 +74,7 @@ public class ObjStoreDestPropsDialog extends ObjStoreDestDialog {
         // No need to check for invalid/missing version number, as
         // an exception must have been already thrown if that
         // was the case.
-        if (object instanceof AdministeredObject) {
-            AdministeredObject adminObj = (AdministeredObject) object;
+        if (object instanceof AdministeredObject adminObj) {
             String curVersion = adminObj.getVERSION();
             String objVersion = adminObj.getStoredVersion();
 

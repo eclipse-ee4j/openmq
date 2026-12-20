@@ -57,8 +57,8 @@ public class ObjStoreListInspector extends TabledInspector {
         if (col == 0) {
             return (conObj);
         } else if (col == 1) {
-            if (conObj instanceof ObjStoreCObj) {
-                ObjStore os = ((ObjStoreCObj) conObj).getObjStore();
+            if (conObj instanceof ObjStoreCObj obj) {
+                ObjStore os = obj.getObjStore();
                 if (os.isOpen()) {
                     return acr.getString(acr.I_CONNECTED);
                 } else {

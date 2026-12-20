@@ -1096,8 +1096,8 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
         String _name = null;
         com.sun.messaging.jmq.jmsservice.Destination.Type _type = com.sun.messaging.jmq.jmsservice.Destination.Type.QUEUE;
         com.sun.messaging.jmq.jmsservice.Destination.Life _life = com.sun.messaging.jmq.jmsservice.Destination.Life.STANDARD;
-        if (destination instanceof TemporaryDestination) {
-            if (!dc._hasTemporaryDestination((TemporaryDestination) destination)) {
+        if (destination instanceof TemporaryDestination temporaryDestination) {
+            if (!dc._hasTemporaryDestination(temporaryDestination)) {
                 jmserrmsg = _lgrMID_EXC + "_checkDestination:Temporary Destination not owned by " + " parent connectionId=" + dc.getConnectionId();
                 jmse = new JMSException(jmserrmsg);
                 _loggerJS.severe(jmserrmsg);
@@ -1105,12 +1105,12 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
             }
             _life = com.sun.messaging.jmq.jmsservice.Destination.Life.TEMPORARY;
         }
-        if (destination instanceof jakarta.jms.Queue) {
-            _name = ((Queue) destination).getQueueName();
+        if (destination instanceof Queue queue) {
+            _name = queue.getQueueName();
             _type = com.sun.messaging.jmq.jmsservice.Destination.Type.QUEUE;
         }
-        if (destination instanceof jakarta.jms.Topic) {
-            _name = ((Topic) destination).getTopicName();
+        if (destination instanceof Topic topic) {
+            _name = topic.getTopicName();
             _type = com.sun.messaging.jmq.jmsservice.Destination.Type.TOPIC;
         }
         com.sun.messaging.jmq.jmsservice.Destination _destination = new com.sun.messaging.jmq.jmsservice.Destination(_name, _type, _life);
@@ -1282,15 +1282,15 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
             com.sun.messaging.jmq.jmsservice.Destination.Type _type = com.sun.messaging.jmq.jmsservice.Destination.Type.QUEUE;
             com.sun.messaging.jmq.jmsservice.Destination.Life _life = com.sun.messaging.jmq.jmsservice.Destination.Life.STANDARD;
 
-            if (destination instanceof jakarta.jms.Queue) {
-                _name = ((Queue) destination).getQueueName();
+            if (destination instanceof Queue queue) {
+                _name = queue.getQueueName();
                 _type = com.sun.messaging.jmq.jmsservice.Destination.Type.QUEUE;
                 if (destination instanceof jakarta.jms.TemporaryQueue) {
                     _life = com.sun.messaging.jmq.jmsservice.Destination.Life.TEMPORARY;
                 }
             }
-            if (destination instanceof jakarta.jms.Topic) {
-                _name = ((Topic) destination).getTopicName();
+            if (destination instanceof Topic topic) {
+                _name = topic.getTopicName();
                 _type = com.sun.messaging.jmq.jmsservice.Destination.Type.TOPIC;
                 if (destination instanceof jakarta.jms.TemporaryTopic) {
                     _life = com.sun.messaging.jmq.jmsservice.Destination.Life.TEMPORARY;
@@ -1428,8 +1428,8 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
         if (subscriptionName != null && durable) {
             this.dc.addDurableConsumer(consumer);
         }
-        if (destination instanceof TemporaryDestination) {
-            this.dc._incrementTemporaryDestinationUsage((TemporaryDestination) destination);
+        if (destination instanceof TemporaryDestination temporaryDestination) {
+            this.dc._incrementTemporaryDestinationUsage(temporaryDestination);
         }
         return consumer;
     }

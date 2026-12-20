@@ -383,8 +383,8 @@ public class Consumer implements ConsumerSpi, EventBroadcaster, Serializable {
         if (parent != null) {
             return parent.isDurable();
         }
-        if (this instanceof Subscription) {
-            return ((Subscription) this).isDurable();
+        if (this instanceof Subscription subscription) {
+            return subscription.isDurable();
         }
         return false;
     }
@@ -897,8 +897,8 @@ public class Consumer implements ConsumerSpi, EventBroadcaster, Serializable {
             }
         } catch (Exception e) {
             Globals.getLogger().logStack(Logger.ERROR, e.getMessage(), e);
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e);
         }

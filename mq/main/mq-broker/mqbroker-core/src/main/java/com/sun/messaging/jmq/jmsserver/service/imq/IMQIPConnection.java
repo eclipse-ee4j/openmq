@@ -1484,8 +1484,8 @@ public class IMQIPConnection extends IMQBasicConnection implements Operation, Me
                     stateLock.notifyAll();
                     if (ninfo != null) {
                         ninfo.setReadyToWrite(this, busy);
-                    } else if (service instanceof NotificationInfo) {
-                        ((NotificationInfo) service).setReadyToWrite(this, busy);
+                    } else if (service instanceof NotificationInfo info) {
+                        info.setReadyToWrite(this, busy);
                     }
                 }
             }
@@ -1531,8 +1531,8 @@ public class IMQIPConnection extends IMQBasicConnection implements Operation, Me
                     }
                 }
             }
-        } else if (ex instanceof IOException) {
-            throw (IOException) ex;
+        } else if (ex instanceof IOException exception) {
+            throw exception;
         } else if (ex instanceof BrokerShutdownRuntimeException) {
             logger.log(Logger.INFO, ex.getMessage());
             closeConnection(true, GoodbyeReason.SHUTDOWN_BKR, ex.toString());

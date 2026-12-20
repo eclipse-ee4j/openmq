@@ -222,8 +222,8 @@ public class ConnectionConsumerImpl extends Consumer implements ConnectionConsum
                 } catch (Throwable t) { //NOPMD
                     String emsg = "Exception in stopping ConnectionConsumer[" + cid + "]'s session";
                     logger.log(Level.SEVERE, emsg, t);
-                    if (t instanceof JMSException) {
-                        throw (JMSException) t;
+                    if (t instanceof JMSException exception) {
+                        throw exception;
                     }
                     JMSException jmse = new JMSException(emsg + ": " + t.getMessage());
                     jmse.initCause(t);
@@ -427,8 +427,8 @@ public class ConnectionConsumerImpl extends Consumer implements ConnectionConsum
                 }
 
             } catch (JMSException e) {
-                if (session != null && serverSession instanceof com.sun.messaging.jmq.jmsspi.ServerSession) {
-                    ((com.sun.messaging.jmq.jmsspi.ServerSession) serverSession).destroy();
+                if (session != null && serverSession instanceof com.sun.messaging.jmq.jmsspi.ServerSession serverSession1) {
+                    serverSession1.destroy();
                 }
                 session = null;
                 serverSession = null;
@@ -437,8 +437,8 @@ public class ConnectionConsumerImpl extends Consumer implements ConnectionConsum
         }
         message.setSession(session);
         session.loadMessageToServerSession(message, serverSession, isDMQConsumer);
-        if ((session instanceof XASessionImpl)) {
-            XAResourceImpl xar = (XAResourceImpl) ((XASessionImpl) session).getXAResource();
+        if ((session instanceof XASessionImpl impl)) {
+            XAResourceImpl xar = (XAResourceImpl) impl.getXAResource();
             xar.setConnectionConsumer(this);
             session.setConnectionConsumer(this);
             if (!seenSessions.contains(session)) {

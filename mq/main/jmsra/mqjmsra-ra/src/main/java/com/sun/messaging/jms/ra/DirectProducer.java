@@ -598,8 +598,8 @@ public class DirectProducer implements QueueSender, TopicPublisher {
         if (this.destination == null) {
             return null;
         } else {
-            if (this.destination instanceof Queue) {
-                return (Queue) this.destination;
+            if (this.destination instanceof Queue queue) {
+                return queue;
             }
         }
         _loggerJMP.fine(_lgrMID_INF + "producerId=" + producerId + ":" + methodName + " called on Destination:" + this.destination);
@@ -680,8 +680,8 @@ public class DirectProducer implements QueueSender, TopicPublisher {
         if (this.destination == null) {
             return null;
         } else {
-            if (this.destination instanceof Topic) {
-                return (Topic) this.destination;
+            if (this.destination instanceof Topic topic) {
+                return topic;
             }
         }
         _loggerJMP.fine(_lgrMID_INF + "producerId=" + producerId + ":" + methodName + " called on Destination:" + this.destination);
@@ -856,8 +856,8 @@ public class DirectProducer implements QueueSender, TopicPublisher {
         com.sun.messaging.jmq.jmsservice.Destination.Type _type = com.sun.messaging.jmq.jmsservice.Destination.Type.QUEUE;
         com.sun.messaging.jmq.jmsservice.Destination.Life _life = com.sun.messaging.jmq.jmsservice.Destination.Life.STANDARD;
 
-        if (destination instanceof jakarta.jms.Queue) {
-            _name = ((Queue) destination).getQueueName();
+        if (destination instanceof Queue queue) {
+            _name = queue.getQueueName();
             _type = com.sun.messaging.jmq.jmsservice.Destination.Type.QUEUE;
             if (destination instanceof jakarta.jms.TemporaryQueue) {
                 _life = com.sun.messaging.jmq.jmsservice.Destination.Life.TEMPORARY;
@@ -867,8 +867,8 @@ public class DirectProducer implements QueueSender, TopicPublisher {
             }
 
         }
-        if (destination instanceof jakarta.jms.Topic) {
-            _name = ((Topic) destination).getTopicName();
+        if (destination instanceof Topic topic) {
+            _name = topic.getTopicName();
             _type = com.sun.messaging.jmq.jmsservice.Destination.Type.TOPIC;
             if (destination instanceof jakarta.jms.TemporaryTopic) {
                 _life = com.sun.messaging.jmq.jmsservice.Destination.Life.TEMPORARY;
@@ -925,7 +925,7 @@ public class DirectProducer implements QueueSender, TopicPublisher {
             if (this.destination != null) {
                 String dest_name = null;
                 try {
-                    dest_name = ((dest instanceof jakarta.jms.Queue) ? ((Queue) dest).getQueueName() : ((Topic) dest).getTopicName());
+                    dest_name = ((dest instanceof Queue q) ? q.getQueueName() : ((Topic) dest).getTopicName());
                 } catch (JMSException ex) {
                     dest_name = "null";
                 }
@@ -956,8 +956,8 @@ public class DirectProducer implements QueueSender, TopicPublisher {
         DirectPacket dPkt = null;
         boolean foreignMessageConverted = false;
         // System.out.println("_send:Message is instanceof-"+msg.getClass().getName());
-        if (msg instanceof DirectPacket) {
-            dPkt = (DirectPacket) msg;
+        if (msg instanceof DirectPacket packet) {
+            dPkt = packet;
         } else {
             dPkt = DirectPacket.constructFromForeignMessage(this.jmsservice, this.ds, msg);
             foreignMessageConverted = true;

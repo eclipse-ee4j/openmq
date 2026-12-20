@@ -145,8 +145,8 @@ public class AInspector extends JScrollPane {
         String panelId = conObj.getInspectorPanelId();
         Object obj = cardList.get(panelId);
 
-        if (obj instanceof InspectorPanel) {
-            return ((InspectorPanel) obj);
+        if (obj instanceof InspectorPanel panel) {
+            return panel;
         }
 
         return (null);

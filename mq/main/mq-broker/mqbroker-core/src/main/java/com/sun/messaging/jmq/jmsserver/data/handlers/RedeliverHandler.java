@@ -75,8 +75,8 @@ public class RedeliverHandler extends PacketHandler {
 
             Object txnid = props.get("JMQTransactionID");
             if (txnid != null) {
-                if (txnid instanceof Integer) {
-                    tid = new TransactionUID(((Integer) txnid).intValue());
+                if (txnid instanceof Integer integer) {
+                    tid = new TransactionUID(integer.intValue());
                 } else {
                     tid = new TransactionUID(((Long) txnid).longValue());
                 }

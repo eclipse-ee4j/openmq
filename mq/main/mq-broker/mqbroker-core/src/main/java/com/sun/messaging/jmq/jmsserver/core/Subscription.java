@@ -220,8 +220,7 @@ public class Subscription extends Consumer implements SubscriptionSpi {
 
     @Override
     public boolean equals(Object o) {
-        if (o instanceof Subscription) {
-            Subscription sub = (Subscription) o;
+        if (o instanceof Subscription sub) {
             if (isDurable != sub.isDurable) {
                 return false;
             }
@@ -339,8 +338,8 @@ public class Subscription extends Consumer implements SubscriptionSpi {
                                 br.getKString(br.X_RECORD_UNSUBSCRIBE_AFTER_FAILED_CREATION, getDSubLogString(clientID, durable), e.getMessage()), e);
                     }
                 }
-                if (ex instanceof BrokerException) {
-                    throw (BrokerException) ex;
+                if (ex instanceof BrokerException exception) {
+                    throw exception;
                 }
                 throw new BrokerException(ex.getMessage(), ex);
             }
@@ -789,8 +788,8 @@ public class Subscription extends Consumer implements SubscriptionSpi {
 
         } catch (Exception e) {
             Globals.getLogger().logStack(Logger.ERROR, e.getMessage(), e);
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e);
         }
@@ -832,8 +831,8 @@ public class Subscription extends Consumer implements SubscriptionSpi {
             }
         } catch (Exception e) {
             Globals.getLogger().logStack(Logger.ERROR, e.getMessage(), e);
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e);
         }

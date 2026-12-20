@@ -253,8 +253,8 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
         } catch (Exception jmse) {
             // Debug.println("*=*=*=*=*=*=*=*=*=*=XAR:commitXAException");
             Debug.printStackTrace(jmse);
-            if (jmse instanceof XAException) {
-                throw (XAException) jmse;
+            if (jmse instanceof XAException exception) {
+                throw exception;
             }
             if (jmse instanceof RemoteAcknowledgeException) {
                 if (checkrollback) {
@@ -262,10 +262,10 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
                     rbrollback = true;
                 }
             }
-            if (!rbrollback && checkrollback && (jmse instanceof JMSException)) {
-                if (((JMSException) jmse).getErrorCode().equals(ClientResources.X_SERVER_ERROR)) {
-                    Exception e1 = ((JMSException) jmse).getLinkedException();
-                    if (e1 instanceof JMSException && !((JMSException) e1).getErrorCode().equals(Status.getString(Status.NOT_FOUND))) {
+            if (!rbrollback && checkrollback && (jmse instanceof JMSException exception1)) {
+                if (exception1.getErrorCode().equals(ClientResources.X_SERVER_ERROR)) {
+                    Exception e1 = exception1.getLinkedException();
+                    if (e1 instanceof JMSException exception && !exception.getErrorCode().equals(Status.getString(Status.NOT_FOUND))) {
                         SessionImpl.sessionLogger.log(Level.WARNING, "Exception on 1-phase commit transaction " + jmqXid + ", will rollback", jmse);
                         rbrollbackex = jmse;
                         rbrollback = true;
@@ -630,14 +630,14 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
             // Debug.println("*=*=*=*=*=*=*=*=*=*=XAR:prepareXAException");
             Debug.printStackTrace(jmse);
 
-            if (jmse instanceof XAException) {
-                throw (XAException) jmse;
+            if (jmse instanceof XAException exception) {
+                throw exception;
             }
 
             XAException xae = new XAException(XAException.XAER_RMFAIL);
             xae.initCause(jmse);
 
-            if (jmse instanceof RemoteAcknowledgeException) {
+            if (jmse instanceof RemoteAcknowledgeException exception) {
                 if (connectionConsumer != null) {
                     ConnectionConsumerImpl cc = connectionConsumer;
                     if (!cc.canRecreate()) {
@@ -653,9 +653,9 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
                         SessionImpl.sessionLogger.log(Level.SEVERE,
                                 "Exception on rollback transaction " + jmqXid + " after prepared failed with remote exception", t);
                     } finally {
-                        cc.notifyRecreation((RemoteAcknowledgeException) jmse);
+                        cc.notifyRecreation(exception);
                     }
-                } else if (_session.isRemoteException((RemoteAcknowledgeException) jmse)) {
+                } else if (_session.isRemoteException(exception)) {
                     try {
                         this.rollback(foreignXid);
                         xae = new XAException(XAException.XA_RBROLLBACK);
@@ -901,7 +901,7 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
 
             Exception e1 = e.getLinkedException();
 
-            if (e1 instanceof JMSException && ((JMSException) e1).getErrorCode().equals(Status.getString(Status.NOT_FOUND))) {
+            if (e1 instanceof JMSException exception && exception.getErrorCode().equals(Status.getString(Status.NOT_FOUND))) {
 
                 if (lastInternalRBCache.containsValue(jmqXid)) {
 
@@ -1244,8 +1244,8 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
             // for the commit protocol property.
             _connection.getProtocolHandler().commit(0L, XAResource.TMNOFLAGS, jmqXid, true);
         } catch (Exception jmse) {
-            if ((jmse instanceof XAException) && ((XAException) jmse).errorCode == XAException.XA_RBROLLBACK) {
-                throw (XAException) jmse;
+            if ((jmse instanceof XAException exception) && exception.errorCode == XAException.XA_RBROLLBACK) {
+                throw exception;
             }
             // check onephase commit status
             this.checkCommitStatus(jmse, tstate, jmqXid, true);
@@ -1293,10 +1293,10 @@ public class XAResourceImpl implements XAResource, XAResourceForJMQ {
 
         } catch (Exception ex) {
             // throw the original type of exception.
-            if (ex instanceof JMSException) {
-                throw (JMSException) ex;
-            } else if (ex instanceof XAException) {
-                throw (XAException) ex;
+            if (ex instanceof JMSException exception1) {
+                throw exception1;
+            } else if (ex instanceof XAException exception) {
+                throw exception;
             } else {
                 XAException xae = new XAException(XAException.XAER_RMFAIL);
                 xae.initCause(ex);

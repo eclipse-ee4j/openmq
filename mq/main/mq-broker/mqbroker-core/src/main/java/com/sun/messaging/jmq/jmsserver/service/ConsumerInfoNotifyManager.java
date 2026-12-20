@@ -124,8 +124,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                 if (DEBUG) {
                     logger.log(logger.INFO, "Processing " + o);
                 }
-                if (o instanceof ConsumerAddedEvent) {
-                    ConsumerAddedEvent e = (ConsumerAddedEvent) o;
+                if (o instanceof ConsumerAddedEvent e) {
                     IMQConnection conn = (IMQConnection) cm.getConnection(e.connid);
                     if (e.dest.getAllActiveConsumerCount() > 0) {
                         if (conn == null || conn.isConnectionStarted()) {
@@ -143,8 +142,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                     pendingEvents.remove(o);
                     continue;
                 }
-                if (o instanceof RemoteConsumerAddedEvent) {
-                    RemoteConsumerAddedEvent e = (RemoteConsumerAddedEvent) o;
+                if (o instanceof RemoteConsumerAddedEvent e) {
                     if (e.dest.getAllActiveConsumerCount() > 0) {
                         notifications.put(e.dest.getDestinationUID(),
                                 new ConsumerInfoNotification(e.dest.getDestinationUID(), e.dest.getType(), CONSUMER_READY));
@@ -156,8 +154,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                     continue;
 
                 }
-                if (o instanceof ConsumerRemovedEvent) {
-                    ConsumerRemovedEvent e = (ConsumerRemovedEvent) o;
+                if (o instanceof ConsumerRemovedEvent e) {
                     if (e.dest.getAllActiveConsumerCount() == 0) {
                         notifications.put(e.dest.getDestinationUID(),
                                 new ConsumerInfoNotification(e.dest.getDestinationUID(), e.dest.getType(), CONSUMER_NOT_READY));
@@ -165,12 +162,10 @@ public class ConsumerInfoNotifyManager implements Runnable {
                     eventQueue.remove(o);
                     continue;
                 }
-                if (o instanceof ConnectionStartedEvent) {
-                    ConnectionStartedEvent e = (ConnectionStartedEvent) o;
+                if (o instanceof ConnectionStartedEvent e) {
                     for (int j = 0; j < events.length && !shutdown; j++) {
                         Object oo = events[j];
-                        if (oo instanceof ConsumerAddedEvent) {
-                            ConsumerAddedEvent ee = (ConsumerAddedEvent) oo;
+                        if (oo instanceof ConsumerAddedEvent ee) {
                             IMQConnection conn = (IMQConnection) cm.getConnection(ee.connid);
                             if (conn != null && conn == e.conn && ee.dest.getAllActiveConsumerCount() > 0) {
                                 notifications.put(ee.dest.getDestinationUID(),
@@ -182,11 +177,10 @@ public class ConsumerInfoNotifyManager implements Runnable {
                     eventQueue.remove(e);
                     continue;
                 }
-                if (o instanceof ConsumerInfoRequestEvent) {
+                if (o instanceof ConsumerInfoRequestEvent e) {
                     boolean foundmatch = false;
                     boolean hasconsumer = false;
                     boolean notifyadded = false;
-                    ConsumerInfoRequestEvent e = (ConsumerInfoRequestEvent) o;
                     Iterator[] itrs = DestinationList.getAllDestinations(null);
                     Iterator itr = itrs[0]; // PART
                     while (itr.hasNext()) {
@@ -198,7 +192,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                             foundmatch = true;
                             if (d.getAllActiveConsumerCount() == 0) {
                                 notifications.put(d.getDestinationUID(), new ConsumerInfoNotification(d.getDestinationUID(), d.getType(), CONSUMER_NOT_READY,
-                                        ((ConsumerInfoRequestEvent) o).infoType, true));
+                                        e.infoType, true));
                                 notifyadded = true;
                                 break;
                             }
@@ -210,7 +204,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                                 BrokerAddress ba = c.getConsumerUID().getBrokerAddress();
                                 if ((conn != null && conn.isConnectionStarted()) || (ba != null && ba != Globals.getMyAddress())) {
                                     notifications.put(d.getDestinationUID(), new ConsumerInfoNotification(d.getDestinationUID(), d.getType(), CONSUMER_READY,
-                                            ((ConsumerInfoRequestEvent) o).infoType, true));
+                                            e.infoType, true));
                                     notifyadded = true;
                                     break;
                                 }
@@ -230,7 +224,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                                 BrokerAddress ba = c.getConsumerUID().getBrokerAddress();
                                 if ((conn != null && conn.isConnectionStarted()) || (ba != null && ba != Globals.getMyAddress())) {
                                     notifications.put(d.getDestinationUID(), new ConsumerInfoNotification(d.getDestinationUID(), e.destType, CONSUMER_READY,
-                                            ((ConsumerInfoRequestEvent) o).infoType, true));
+                                            e.infoType, true));
                                     notifyadded = true;
                                     break;
                                 }
@@ -242,7 +236,7 @@ public class ConsumerInfoNotifyManager implements Runnable {
                     }
                     if (!foundmatch || (!hasconsumer && !notifyadded)) {
                         notifications.put(e.duid,
-                                new ConsumerInfoNotification(e.duid, e.destType, CONSUMER_NOT_READY, ((ConsumerInfoRequestEvent) o).infoType, true));
+                                new ConsumerInfoNotification(e.duid, e.destType, CONSUMER_NOT_READY, e.infoType, true));
                     }
                     eventQueue.remove(o);
                 }

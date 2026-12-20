@@ -317,15 +317,15 @@ public class LdapUserRepository implements UserRepository {
             }
 
         } catch (Exception e) {
-            if (e instanceof FailedLoginException) {
-                throw (FailedLoginException) e;
+            if (e instanceof FailedLoginException exception) {
+                throw exception;
             }
-            if (e instanceof LoginException) {
-                throw (LoginException) e;
+            if (e instanceof LoginException exception) {
+                throw exception;
             }
             String emsg = null;
-            if (e instanceof NamingException) {
-                emsg = ((NamingException) e).toString(true);
+            if (e instanceof NamingException exception) {
+                emsg = exception.toString(true);
             } else {
                 emsg = e.toString();
             }
@@ -406,12 +406,12 @@ public class LdapUserRepository implements UserRepository {
             return dnName;
 
         } catch (Exception e) {
-            if (e instanceof FailedLoginException) {
-                throw (FailedLoginException) e;
+            if (e instanceof FailedLoginException exception) {
+                throw exception;
             }
             String emsg = null;
-            if (e instanceof NamingException) {
-                emsg = ((NamingException) e).toString(true);
+            if (e instanceof NamingException exception) {
+                emsg = exception.toString(true);
             } else {
                 emsg = e.toString();
             }
@@ -460,12 +460,12 @@ public class LdapUserRepository implements UserRepository {
             }
             throw new LoginException(br.getKString(BrokerResources.X_ATTRIBUTE_NOT_FOUND_IN, uidattr, dnuser));
         } catch (Exception e) {
-            if (e instanceof LoginException) {
-                throw (LoginException) e;
+            if (e instanceof LoginException exception) {
+                throw exception;
             }
             String emsg = null;
-            if (e instanceof NamingException) {
-                emsg = ((NamingException) e).toString(true);
+            if (e instanceof NamingException exception) {
+                emsg = exception.toString(true);
             } else {
                 emsg = e.toString();
             }
@@ -553,8 +553,8 @@ public class LdapUserRepository implements UserRepository {
             }
 
         } catch (Exception e) {
-            if (e instanceof NamingException) {
-                throw (NamingException) e;
+            if (e instanceof NamingException exception) {
+                throw exception;
             }
             NamingException ne = new NamingException(e.toString());
             ne.initCause(e);

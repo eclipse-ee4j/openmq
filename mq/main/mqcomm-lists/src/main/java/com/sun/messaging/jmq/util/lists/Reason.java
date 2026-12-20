@@ -41,8 +41,8 @@ public class Reason {
 
     @Override
     public boolean equals(Object o) {
-        if (o instanceof Reason) {
-            return reason == ((Reason) o).reason;
+        if (o instanceof Reason reason1) {
+            return reason == reason1.reason;
         }
         return false;
     }

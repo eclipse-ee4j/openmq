@@ -137,8 +137,8 @@ public class UpgradeHAStore implements DBConstants {
                 logger.logStack(Logger.ERROR, BrokerResources.X_INTERNAL_EXCEPTION, "Failed to clean up after upgrade failed", ex);
             }
 
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             } else {
                 throw new BrokerException(br.getKString(BrokerResources.E_UPGRADE_HASTORE_FAILED, e.getMessage()), e);
             }
@@ -311,8 +311,7 @@ public class UpgradeHAStore implements DBConstants {
 
                 String durableName = null;
                 String clientID = null;
-                if (consumer instanceof Subscription) {
-                    Subscription sub = (Subscription) consumer;
+                if (consumer instanceof Subscription sub) {
                     durableName = sub.getDurableName();
                     clientID = sub.getClientID();
                 }

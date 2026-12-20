@@ -75,8 +75,7 @@ public class ConnectionRequestInfo implements jakarta.resource.spi.ConnectionReq
         if (other == null) {
             return false;
         }
-        if (other instanceof com.sun.messaging.jms.ra.ConnectionRequestInfo) {
-            com.sun.messaging.jms.ra.ConnectionRequestInfo otherCRI = (com.sun.messaging.jms.ra.ConnectionRequestInfo) other;
+        if (other instanceof com.sun.messaging.jms.ra.ConnectionRequestInfo otherCRI) {
 
             String oUserName = otherCRI.getUserName();
             String oPassword = otherCRI.getPassword();

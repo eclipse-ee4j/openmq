@@ -271,8 +271,8 @@ public class GetConsumersHandler extends AdminCmdHandler {
             return (null);
         }
 
-        if (con instanceof Subscription) {
-            return (((Subscription) con).getDurableName());
+        if (con instanceof Subscription subscription) {
+            return (subscription.getDurableName());
         } else {
             sub = con.getSubscription();
 

@@ -112,10 +112,10 @@ class ConfigRecordDAOImpl extends BaseDAOImpl implements ConfigRecordDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + insertSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + insertSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -178,10 +178,10 @@ class ConfigRecordDAOImpl extends BaseDAOImpl implements ConfigRecordDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectRecordsSinceSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectRecordsSinceSQL + "]", exception);
             } else {
                 ex = e;
             }
@@ -246,10 +246,10 @@ class ConfigRecordDAOImpl extends BaseDAOImpl implements ConfigRecordDAO {
             }
 
             Exception ex;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
-            } else if (e instanceof SQLException) {
-                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", (SQLException) e);
+            if (e instanceof BrokerException exception1) {
+                throw exception1;
+            } else if (e instanceof SQLException exception) {
+                ex = DBManager.wrapSQLException("[" + selectAllSQL + "]", exception);
             } else {
                 ex = e;
             }

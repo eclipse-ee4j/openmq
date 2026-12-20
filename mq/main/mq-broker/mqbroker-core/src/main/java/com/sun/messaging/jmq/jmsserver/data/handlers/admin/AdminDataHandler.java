@@ -226,8 +226,8 @@ public class AdminDataHandler extends DataHandler {
                 } catch (Exception e) {// Excepion before sendReply
                     int estatus = Status.ERROR;
                     String emsg = e.getMessage();
-                    if (e instanceof BrokerException) {
-                        estatus = ((BrokerException) e).getStatusCode();
+                    if (e instanceof BrokerException exception) {
+                        estatus = exception.getStatusCode();
                     } else {
                         emsg = Globals.getBrokerResources().getKString(BrokerResources.X_INTERNAL_EXCEPTION, e.toString());
                     }
@@ -328,8 +328,8 @@ public class AdminDataHandler extends DataHandler {
             reply_msg.setSendAcknowledge(false);
 
             // Set port number and IP of packet
-            if (con instanceof IMQBasicConnection) {
-                reply_msg.setPort(((IMQBasicConnection) con).getLocalPort());
+            if (con instanceof IMQBasicConnection connection) {
+                reply_msg.setPort(connection.getLocalPort());
             }
 
             reply_msg.setIP(Globals.getBrokerInetAddress().getAddress());

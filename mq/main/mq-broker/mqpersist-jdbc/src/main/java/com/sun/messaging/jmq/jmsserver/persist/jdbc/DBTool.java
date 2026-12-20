@@ -604,11 +604,11 @@ public class DBTool implements DBConstants {
             Object[] args = {Arrays.asList(oldnames), e.getMessage()};
             String emsg = Globals.getBrokerResources().getKString(BrokerResources.X_DELETE_DATABASE_TABLES, args);
             Globals.getLogger().logStack(Logger.ERROR, emsg, e);
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
+            if (e instanceof SQLException exception) {
+                throw exception;
             }
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e);
         } finally {
@@ -656,11 +656,11 @@ public class DBTool implements DBConstants {
             } else {
                 Globals.getLogger().log(Logger.ERROR, BrokerResources.E_SHARECC_FAIL_DELETE_TABLE, Globals.getClusterID(), e.toString(), e);
             }
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
+            if (e instanceof SQLException exception) {
+                throw exception;
             }
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e);
         }
@@ -1556,8 +1556,8 @@ public class DBTool implements DBConstants {
             myex = e;
             String emsg = br.getKString(br.E_SHARECC_RESTORE_RECORDS_FAIL, e.getMessage());
             Globals.getLogger().logToAll(Logger.ERROR, emsg, e);
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(emsg, e);
         } finally {
@@ -2145,8 +2145,8 @@ public class DBTool implements DBConstants {
 
         // print out info messages
         String brokerid = null;
-        if (mgr instanceof DBManager) {
-            brokerid = ((DBManager) mgr).getBrokerID();
+        if (mgr instanceof DBManager manager) {
+            brokerid = manager.getBrokerID();
         }
         String url;
         if (CREATE_ALL_CMD.equals(cmd)) {

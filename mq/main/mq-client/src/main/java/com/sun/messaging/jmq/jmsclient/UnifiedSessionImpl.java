@@ -459,11 +459,11 @@ public class UnifiedSessionImpl extends SessionImpl implements com.sun.messaging
         if (destination == null) {
             return new MessageProducerImpl(this, destination);
         }
-        if (destination instanceof Queue) {
-            return createSender((Queue) destination);
+        if (destination instanceof Queue queue) {
+            return createSender(queue);
         } else {
-            if (destination instanceof Topic) {
-                return createPublisher((Topic) destination);
+            if (destination instanceof Topic topic) {
+                return createPublisher(topic);
             } else {
                 String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_INVALID_DESTINATION_CLASS, destination.getClass().getName());
                 throw new JMSException(errorString, AdministeredObject.cr.X_INVALID_DESTINATION_CLASS);
@@ -549,11 +549,11 @@ public class UnifiedSessionImpl extends SessionImpl implements com.sun.messaging
             String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_DESTINATION_NOTFOUND, "null");
             throw new InvalidDestinationException(errorString, AdministeredObject.cr.X_DESTINATION_NOTFOUND);
         }
-        if (destination instanceof Queue) {
-            return createReceiver((Queue) destination, messageSelector);
+        if (destination instanceof Queue queue) {
+            return createReceiver(queue, messageSelector);
         } else {
-            if (destination instanceof Topic) {
-                return createSubscriber((Topic) destination, messageSelector, NoLocal);
+            if (destination instanceof Topic topic) {
+                return createSubscriber(topic, messageSelector, NoLocal);
             } else {
                 String errorString = AdministeredObject.cr.getKString(AdministeredObject.cr.X_INVALID_DESTINATION_CLASS, destination.getClass().getName());
                 throw new JMSException(errorString, AdministeredObject.cr.X_INVALID_DESTINATION_CLASS);

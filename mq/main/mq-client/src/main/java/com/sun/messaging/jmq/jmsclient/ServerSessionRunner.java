@@ -113,8 +113,8 @@ class ServerSessionRunner {
                     session.acknowledgeExpired(message);
                 } else {
 
-                    if (ssm.serversession instanceof com.sun.messaging.jmq.jmsspi.ServerSession) {
-                        ((com.sun.messaging.jmq.jmsspi.ServerSession) ssm.serversession).beforeMessageDelivery(message);
+                    if (ssm.serversession instanceof com.sun.messaging.jmq.jmsspi.ServerSession serverSession) {
+                        serverSession.beforeMessageDelivery(message);
                     }
                     try {
 
@@ -132,8 +132,8 @@ class ServerSessionRunner {
 
                         throw new RuntimeException(e.getMessage());
                     } finally {
-                        if (ssm.serversession instanceof com.sun.messaging.jmq.jmsspi.ServerSession) {
-                            ((com.sun.messaging.jmq.jmsspi.ServerSession) ssm.serversession).afterMessageDelivery(message);
+                        if (ssm.serversession instanceof com.sun.messaging.jmq.jmsspi.ServerSession serverSession) {
+                            serverSession.afterMessageDelivery(message);
                         }
                     }
 
@@ -146,11 +146,11 @@ class ServerSessionRunner {
                 this.session.rollbackCause = e;
 
                 serverSessionProcess(i - size);
-                if (e instanceof Error) {
-                    throw (Error) e;
+                if (e instanceof Error error) {
+                    throw error;
                 }
-                if (e instanceof RuntimeException) {
-                    throw (RuntimeException) e;
+                if (e instanceof RuntimeException exception) {
+                    throw exception;
                 }
                 throw new RuntimeException(e.getMessage());
             }

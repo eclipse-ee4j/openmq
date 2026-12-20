@@ -666,8 +666,8 @@ public class EndpointConsumer implements jakarta.jms.ExceptionListener, com.sun.
                 throw new ResourceException(errorMessage, e);
             }
             if (destObj != null) {
-                if (destObj instanceof com.sun.messaging.Destination) {
-                    destName = ((com.sun.messaging.Destination) destObj).getName();
+                if (destObj instanceof com.sun.messaging.Destination destination1) {
+                    destName = destination1.getName();
                 } else {
                     String errorMessage = "MQRA:EC:Invalid destinationLookup " + destinationLookup
                             + " configured in ActivationSpec of MDB, The JNDI object is required to be a Destination";

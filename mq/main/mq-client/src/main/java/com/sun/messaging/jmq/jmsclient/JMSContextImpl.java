@@ -340,16 +340,16 @@ public class JMSContextImpl implements JMSContext, Traceable {
         ps.println("containerType=" + containerType);
         ps.println("contextSet contains " + contextSet.size() + " JMSContexts");
         ps.println("Here is the Connection:");
-        if (connection instanceof Traceable) {
-            ((Traceable) connection).dump(ps);
+        if (connection instanceof Traceable traceable) {
+            traceable.dump(ps);
         }
         ps.println("Here is the Session:");
-        if (session instanceof Traceable) {
-            ((Traceable) session).dump(ps);
+        if (session instanceof Traceable traceable) {
+            traceable.dump(ps);
         }
         ps.println("Here is the MessageProducer:");
-        if (messageProducer instanceof Traceable) {
-            ((Traceable) messageProducer).dump(ps);
+        if (messageProducer instanceof Traceable traceable) {
+            traceable.dump(ps);
         }
         ps.println("------ JMSContextImpl dump end ------");
     }
@@ -400,8 +400,8 @@ public class JMSContextImpl implements JMSContext, Traceable {
         checkSetClientIDAllowed();
         // may throw InvalidClientIDRuntimeException
         checkClientID(clientID);
-        if (connection instanceof ContextableConnection) {
-            ((ContextableConnection) connection)._setClientIDForContext(clientID);
+        if (connection instanceof ContextableConnection contextableConnection) {
+            contextableConnection._setClientIDForContext(clientID);
         } else {
             // for debugging
             throw new RuntimeException("Not yet implemented for " + connection.getClass());
@@ -916,9 +916,9 @@ public class JMSContextImpl implements JMSContext, Traceable {
 
         disallowSetClientID();
 
-        if (session instanceof ContextableSession) {
+        if (session instanceof ContextableSession contextableSession) {
             try {
-                ((ContextableSession) session).clientAcknowledge();
+                contextableSession.clientAcknowledge();
             } catch (IllegalStateException e) {
                 throw new MQIllegalStateRuntimeException(e);
             } catch (JMSException e) {

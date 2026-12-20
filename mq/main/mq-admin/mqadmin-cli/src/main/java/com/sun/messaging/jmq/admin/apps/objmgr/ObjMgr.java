@@ -503,8 +503,7 @@ public class ObjMgr implements ObjMgrOptions {
              */
             CommonGlobals.stdErrPrintln(ar.getString(ar.I_ERROR_MESG), ar.getKString(ar.E_MISSING_ARG, option, "imqobjmgr"), true);
 
-        } else if (e instanceof BadNameValueArgException) {
-            BadNameValueArgException bnvae = (BadNameValueArgException) e;
+        } else if (e instanceof BadNameValueArgException bnvae) {
             String badArg = bnvae.getArg();
 
             CommonGlobals.stdErrPrintln(ar.getString(ar.I_ERROR_MESG), ar.getKString(ar.E_BAD_NV_ARG, badArg, option), true);

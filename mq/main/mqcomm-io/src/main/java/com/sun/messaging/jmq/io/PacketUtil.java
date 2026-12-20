@@ -168,10 +168,10 @@ public final class PacketUtil {
                     Map.Entry mEntry = (Map.Entry) itr.next();
                     Object key = mEntry.getKey();
                     Object value = mEntry.getValue();
-                    if (value instanceof Hashtable) {
+                    if (value instanceof Hashtable hashtable) {
                         os.println("\tTable: " + key);
 
-                        Iterator itr1 = ((Hashtable) value).entrySet().iterator();
+                        Iterator itr1 = hashtable.entrySet().iterator();
                         while (itr1.hasNext()) {
                             Map.Entry mEntry1 = (Map.Entry) itr1.next();
                             Object key1 = mEntry1.getKey();

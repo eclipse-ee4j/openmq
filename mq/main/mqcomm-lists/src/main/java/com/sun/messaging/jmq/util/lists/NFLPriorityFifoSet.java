@@ -876,8 +876,8 @@ public class NFLPriorityFifoSet<E> extends PriorityFifoSet<E> implements Filtera
             throw new OutOfLimitsException(OutOfLimitsException.BYTE_CAPACITY_EXCEEDED, bytes, maxByteCapacity);
         }
 
-        if (o instanceof Sized) {
-            objsize = ((Sized) o).byteSize();
+        if (o instanceof Sized sized) {
+            objsize = sized.byteSize();
         }
 
         if (maxBytePerObject != UNLIMITED_BYTES && objsize > maxBytePerObject) {
@@ -894,10 +894,10 @@ public class NFLPriorityFifoSet<E> extends PriorityFifoSet<E> implements Filtera
         // assign a sortable number
         // priority + long value
         //
-        if (o instanceof Ordered && ((Ordered) o).getOrder() == null) {
+        if (o instanceof Ordered ordered && ordered.getOrder() == null) {
             QueuingOrder orderobj = new QueuingOrder(pri, queuePosition);
             queuePosition++;
-            ((Ordered) o).setOrder(orderobj);
+            ordered.setOrder(orderobj);
         }
 
         bytes += objsize;
@@ -1086,8 +1086,8 @@ public class NFLPriorityFifoSet<E> extends PriorityFifoSet<E> implements Filtera
             long objsize = 0;
             int oldsize = size();
             long oldbytes = bytes;
-            if (o instanceof Sized) {
-                objsize = ((Sized) o).byteSize();
+            if (o instanceof Sized sized) {
+                objsize = sized.byteSize();
             }
             nSetEntry nse = (nSetEntry) lookup.get(o);
             if (nse == null) { // already removed
@@ -1294,8 +1294,8 @@ public class NFLPriorityFifoSet<E> extends PriorityFifoSet<E> implements Filtera
             boolean ok = super.remove();
 
             // update bytes
-            if (data instanceof Sized) {
-                long removedBytes = ((Sized) data).byteSize();
+            if (data instanceof Sized sized) {
+                long removedBytes = sized.byteSize();
                 bytes -= removedBytes;
             }
             // update averages

@@ -819,8 +819,7 @@ public class CmdRunner implements ObjMgrOptions {
             // No need to check for invalid/missing version number, as
             // an exception must have been already thrown if that
             // was the case.
-            if (object instanceof AdministeredObject) {
-                AdministeredObject adminObj = (AdministeredObject) object;
+            if (object instanceof AdministeredObject adminObj) {
                 String curVersion = adminObj.getVERSION();
                 String objVersion = adminObj.getStoredVersion();
 
@@ -1160,12 +1159,12 @@ public class CmdRunner implements ObjMgrOptions {
             // REVISIT:
             // these exceptions are thrown by com.sun.messaging.naming package
             // once it becomes more solid we may create a subexception for each
-        } else if (e instanceof GeneralNamingException) {
-            Exception newe = (((GeneralNamingException) e)).getLinkedException();
+        } else if (e instanceof GeneralNamingException exception2) {
+            Exception newe = (exception2).getLinkedException();
 
-            if (newe instanceof UnsupportedVersionNumberException) {
+            if (newe instanceof UnsupportedVersionNumberException exception) {
                 CommonGlobals.stdErrPrintln(ar.getString(ar.I_ERROR_MESG),
-                        ar.getKString(ar.E_UNSUPP_VER_NUMBER, ((UnsupportedVersionNumberException) newe).getExplanation(), lookupName));
+                        ar.getKString(ar.E_UNSUPP_VER_NUMBER, exception.getExplanation(), lookupName));
 
             } else if (newe instanceof MissingVersionNumberException) {
                 CommonGlobals.stdErrPrintln(ar.getString(ar.I_ERROR_MESG), ar.getKString(ar.E_MISSING_VER_NUMBER, lookupName));
@@ -1173,10 +1172,10 @@ public class CmdRunner implements ObjMgrOptions {
                 CommonGlobals.stdErrPrintln(newe.toString());
             }
 
-        } else if (e instanceof ObjStoreException) {
+        } else if (e instanceof ObjStoreException exception1) {
             CommonGlobals.stdErrPrintln(ar.getString(ar.I_ERROR_MESG), ar.getKString(ar.E_GEN_OP_FAILED));
             CommonGlobals.stdErrPrintln(e.toString());
-            CommonGlobals.stdErrPrintln(((ObjStoreException) e).getLinkedException().toString());
+            CommonGlobals.stdErrPrintln(exception1.getLinkedException().toString());
 
         } else {
             CommonGlobals.stdErrPrintln(ar.getString(ar.I_ERROR_MESG), ar.getKString(ar.X_GENERAL_EXCEPTION));

@@ -156,10 +156,10 @@ class PriorityQueue implements MessageQueue {
         int priority = 0;
 
         try {
-            if (nobj instanceof ReadOnlyPacket) {
-                priority = ((ReadOnlyPacket) nobj).getPriority();
-            } else if (nobj instanceof MessageImpl) {
-                priority = ((MessageImpl) nobj).getJMSPriority();
+            if (nobj instanceof ReadOnlyPacket packet) {
+                priority = packet.getPriority();
+            } else if (nobj instanceof MessageImpl impl) {
+                priority = impl.getJMSPriority();
             }
         } catch (Exception jmse) {
             /**

@@ -91,8 +91,7 @@ public abstract class CFObjectFactory extends AdministeredObjectFactory {
     @Override
     public Object getObjectInstance(Object obj, Name name, Context ctx, Hashtable env) throws Exception {
 
-        if (obj instanceof Reference) {
-            Reference ref = (Reference) obj;
+        if (obj instanceof Reference ref) {
             String refClassName = ref.getClassName();
             ConnectionFactory cf;
             if (refClassName.equals(com.sun.messaging.QueueConnectionFactory.class.getName())) {

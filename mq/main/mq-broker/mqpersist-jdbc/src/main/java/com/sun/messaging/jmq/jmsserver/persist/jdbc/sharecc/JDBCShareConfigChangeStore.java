@@ -98,8 +98,8 @@ public class JDBCShareConfigChangeStore extends ShareConfigChangeStore implement
             checkStore(conn);
         } catch (Exception e) {
             myex = e;
-            if (e instanceof BrokerException) {
-                throw (BrokerException) e;
+            if (e instanceof BrokerException exception) {
+                throw exception;
             }
             throw new BrokerException(e.getMessage(), e);
         } finally {
@@ -199,8 +199,8 @@ public class JDBCShareConfigChangeStore extends ShareConfigChangeStore implement
         } catch (Exception e) {
             myex = e;
             Exception ex = e;
-            if (e instanceof SQLException) {
-                ex = dbmgr.wrapSQLException("[" + sql + "]", (SQLException) e);
+            if (e instanceof SQLException exception) {
+                ex = dbmgr.wrapSQLException("[" + sql + "]", exception);
             }
             throw new BrokerException(br.getKString(br.X_SHARECC_CHECK_OLD_SCHEMA_TABLE_EMPTY, table, ex.getMessage()), ex);
         } finally {

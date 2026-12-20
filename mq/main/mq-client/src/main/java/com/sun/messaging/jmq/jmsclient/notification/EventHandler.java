@@ -187,8 +187,8 @@ public class EventHandler implements Runnable {
                  */
                 Event event = (Event) eventQueue.dequeue();
 
-                if (event instanceof ConsumerEvent) {
-                    deliverConsumerEvent((ConsumerEvent) event);
+                if (event instanceof ConsumerEvent consumerEvent) {
+                    deliverConsumerEvent(consumerEvent);
 
                 } else if (event instanceof ConnectionExitEvent) {
                     deliverException(event);

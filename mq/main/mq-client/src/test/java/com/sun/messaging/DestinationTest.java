@@ -36,8 +36,9 @@ public class DestinationTest {
 
         String str = destination.toString();
 
-        assertThat(str).startsWith("Eclipse OpenMQ Destination\n"
-                                + "getName():\t\tmqTest");
+        assertThat(str).startsWith("""
+                                Eclipse OpenMQ Destination
+                                getName():		mqTest""");
     }
 }
 
