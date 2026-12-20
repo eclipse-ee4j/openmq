@@ -1243,6 +1243,20 @@
                                       -Xep:WaitNotInLoop:OFF \
                                       -Xep:WildcardImport:OFF \
                                       -Xep:YodaCondition:OFF \
+                                      -Xep:CanonicalAnnotationSyntax:OFF \
+                                      -Xep:CollectorMutability:OFF \
+                                      -Xep:ConstantNaming:OFF \
+                                      -Xep:DirectReturn:OFF \
+                                      -Xep:EmptyMethod:OFF \
+                                      -Xep:FormatStringConcatenation:OFF \
+                                      -Xep:IdentityConversion:OFF \
+                                      -Xep:JUnitClassModifiers:OFF \
+                                      -Xep:JUnitMethodDeclaration:OFF \
+                                      -Xep:JUnitValueSource:OFF \
+                                      -Xep:LexicographicalAnnotationAttributeListing:OFF \
+                                      -Xep:LexicographicalAnnotationListing:OFF \
+                                      -Xep:RedundantStringConversion:OFF \
+                                      -Xep:StaticImport:OFF \
                                  </arg>
                              </compilerArgs>
                              <annotationProcessorPaths>
@@ -1250,6 +1264,11 @@
                                      <groupId>com.google.errorprone</groupId>
                                      <artifactId>error_prone_core</artifactId>
                                      <version>${error-prone.version}</version>
+                                 </path>
+                                 <path>
+                                     <groupId>tech.picnic.error-prone-support</groupId>
+                                     <artifactId>error-prone-contrib</artifactId>
+                                     <version>0.32.0</version>
                                  </path>
                                  <path>
                                      <groupId>org.projectlombok</groupId>
