@@ -1308,6 +1308,7 @@ Existing jvm.config.error-prone can be copied to jvm.config.
                             <activeRecipes>
                                 <recipe>org.openrewrite.staticanalysis.AddSerialAnnotationToSerialVersionUID</recipe>
                                 <recipe>org.openrewrite.staticanalysis.BooleanChecksNotInverted</recipe>
+                                <recipe>org.openrewrite.staticanalysis.InstanceOfPatternMatch</recipe>
                                 <recipe>org.openrewrite.staticanalysis.NeedBraces</recipe>
                                 <recipe>org.openrewrite.staticanalysis.ModifierOrder</recipe>
                                 <recipe>org.openrewrite.staticanalysis.RemoveExtraSemicolons</recipe>
