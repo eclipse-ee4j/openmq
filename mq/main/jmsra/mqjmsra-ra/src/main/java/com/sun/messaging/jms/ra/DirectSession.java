@@ -1628,7 +1628,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
             throw new RuntimeException("DirectConsumer:JMSPacket is null!");
         }
         try {
-            jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, this.jmsservice, false);
+            jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, false);
         } catch (Exception e) {
 
         }
@@ -1691,7 +1691,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
             return null;
         } else {
             try {
-                jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, this.jmsservice, false);
+                jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, false);
                 consumer.setLastMessageSeen(((DirectPacket) jmsMsg).getReceivedSysMessageID());
                 if (this.ackMode == SessionAckMode.CLIENT_ACKNOWLEDGE) {
                     messageID = ((DirectPacket) jmsMsg).getReceivedSysMessageID();
@@ -1737,7 +1737,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
         }
         if (jmsPacket != null) {
             try {
-                jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, this.jmsservice, false);
+                jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, false);
                 if (this.ackMode == SessionAckMode.CLIENT_ACKNOWLEDGE) {
                     messageID = ((DirectPacket) jmsMsg).getReceivedSysMessageID();
                     // Insert the message's ReceivedSysMessageID + consumerId

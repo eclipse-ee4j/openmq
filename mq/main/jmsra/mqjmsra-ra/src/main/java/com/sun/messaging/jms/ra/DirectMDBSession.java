@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2000, 2020 Oracle and/or its affiliates. All rights reserved.
- * Copyright (c) 2020, 2022 Contributors to the Eclipse Foundation
+ * Copyright (c) 2020 Contributors to the Eclipse Foundation
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -74,7 +74,7 @@ public class DirectMDBSession extends DirectSession {
             throw new RuntimeException("DirectConsumer:JMSPacket is null!");
         }
         try {
-            jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, this.jmsservice, false);
+            jmsMsg = DirectPacket.constructMessage(jmsPacket, consumerId, this, false);
         } catch (Exception e) {
 
         }

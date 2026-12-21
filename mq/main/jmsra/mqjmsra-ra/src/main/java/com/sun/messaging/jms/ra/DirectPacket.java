@@ -199,8 +199,7 @@ public class DirectPacket implements jakarta.jms.Message, com.sun.messaging.jms.
      *
      * If browserMessage is set to true, them receivedSysMessageID is left as null
      */
-    protected static jakarta.jms.Message constructMessage(Packet jmsPacket, long consumerId, DirectSession ds, JMSService jmsservice,
-            boolean browserMessage) throws JMSException {
+    protected static jakarta.jms.Message constructMessage(Packet jmsPacket, long consumerId, DirectSession ds, boolean browserMessage) throws JMSException {
         jakarta.jms.Message jmsMsg = null;
         boolean valid = true;
         Throwable t = null;
