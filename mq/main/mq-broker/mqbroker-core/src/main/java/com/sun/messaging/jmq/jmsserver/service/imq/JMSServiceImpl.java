@@ -44,7 +44,6 @@ import com.sun.messaging.jmq.jmsserver.core.PacketReference;
 import com.sun.messaging.jmq.util.selector.Selector;
 import com.sun.messaging.jmq.util.selector.SelectorFormatException;
 import com.sun.messaging.jmq.io.Packet;
-import com.sun.messaging.jmq.io.JMSPacket;
 import com.sun.messaging.jmq.io.Status;
 import com.sun.messaging.jmq.io.SysMessageID;
 import com.sun.messaging.jmq.jmsserver.resources.*;
@@ -1608,7 +1607,7 @@ public class JMSServiceImpl implements JMSService {
      *
      */
     @Override
-    public JMSServiceReply sendMessage(long connectionId, JMSPacket message) throws JMSServiceException {
+    public JMSServiceReply sendMessage(long connectionId, Packet message) throws JMSServiceException {
         JMSServiceReply reply;
         HashMap props = new HashMap();
         IMQConnection cxn;
@@ -1623,7 +1622,7 @@ public class JMSServiceImpl implements JMSService {
          */
         try {
             Packet p = new Packet();
-            p.fill(message.getPacket());
+            p.fill(message);
             protocol.processMessage(cxn, p);
         } catch (Exception e) {
             String errStr = "sendMessage: Sending message failed. Connection ID: " + connectionId;
@@ -1669,9 +1668,9 @@ public class JMSServiceImpl implements JMSService {
      * error.
      */
     @Override
-    public JMSPacket fetchMessage(long connectionId, long sessionId, long consumerId, long timeout, boolean acknowledge, long transactionId)
+    public Packet fetchMessage(long connectionId, long sessionId, long consumerId, long timeout, boolean acknowledge, long transactionId)
             throws JMSServiceException {
-        JMSPacket msg = null;
+        Packet msg = null;
         IMQConnection cxn;
         Session session;
 
@@ -1691,7 +1690,7 @@ public class JMSServiceImpl implements JMSService {
                     txnUID = new TransactionUID(transactionId);
                 }
                 SysMessageID ids[] = new SysMessageID[1];
-                ids[0] = ((Packet) msg).getSysMessageID();
+                ids[0] = msg.getSysMessageID();
                 ConsumerUID cids[] = new ConsumerUID[1];
                 cids[0] = conUID;
                 Globals.getProtocol().acknowledge(cxn, txnUID, false, AckHandler.ACKNOWLEDGE_REQUEST, null, null, 0, ids, cids);
@@ -1809,7 +1808,7 @@ public class JMSServiceImpl implements JMSService {
      *
      */
     @Override
-    public JMSServiceReply sendAcknowledgement(long connectionId, MessageAckType ackType, JMSPacket acks) throws JMSServiceException {
+    public JMSServiceReply sendAcknowledgement(long connectionId, MessageAckType ackType, Packet acks) throws JMSServiceException {
 
         boolean validate = false;
         TransactionUID txnUID = null;
@@ -1919,12 +1918,12 @@ public class JMSServiceImpl implements JMSService {
     }
 
     @Override
-    public JMSPacket[] browseMessages(long connectionId, long sessionId, long consumerId) throws JMSServiceException {
+    public Packet[] browseMessages(long connectionId, long sessionId, long consumerId) throws JMSServiceException {
         IMQConnection cxn;
         HashMap props = new HashMap();
         ConsumerUID uid;
         // Session session;
-        JMSPacket[] msgs = null;
+        Packet[] msgs = null;
 
         cxn = checkConnectionId(connectionId, "browseMessages");
         // session = checkSessionId(sessionId, "browseMessages");
@@ -1962,7 +1961,7 @@ public class JMSServiceImpl implements JMSService {
                         return (null);
                     }
 
-                    msgs = new JMSPacket[numMsgs];
+                    msgs = new Packet[numMsgs];
 
                     for (int i = 0; i < numMsgs; ++i) {
                         PacketReference pr = DestinationList.get(null, (SysMessageID) msgIds.get(i));

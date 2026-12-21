@@ -30,7 +30,7 @@ import jakarta.jms.MessageFormatException;
 import jakarta.jms.MessageNotReadableException;
 import jakarta.jms.MessageNotWriteableException;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketType;
 import com.sun.messaging.jmq.util.io.FilteringObjectInputStream;
 
@@ -148,7 +148,7 @@ public class DirectStreamPacket extends DirectPacket implements jakarta.jms.Stre
         this._initializeOutputStreams();
     }
 
-    public DirectStreamPacket(JMSPacket jmsPacket, long consumerId, DirectSession ds) throws JMSException {
+    public DirectStreamPacket(Packet jmsPacket, long consumerId, DirectSession ds) throws JMSException {
         super(jmsPacket, consumerId, ds);
         this._getMessageBodyFromPacket();
     }

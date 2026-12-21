@@ -17,7 +17,7 @@
 
 package com.sun.messaging.jmq.jmsservice;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 
 public interface Consumer {
 
@@ -36,6 +36,6 @@ public interface Consumer {
      *
      * @throws ConsumerClosedNoDeliveryException
      */
-    JMSAck deliver(JMSPacket msgPkt);
+    JMSAck deliver(Packet msgPkt);
 
 }

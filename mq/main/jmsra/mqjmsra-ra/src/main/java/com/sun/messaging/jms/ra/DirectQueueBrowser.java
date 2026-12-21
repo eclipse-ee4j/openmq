@@ -22,7 +22,7 @@ import jakarta.jms.*;
 import java.util.Enumeration;
 import java.util.logging.Logger;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.jmsservice.JMSService;
 import com.sun.messaging.jmq.jmsservice.JMSServiceReply;
 import com.sun.messaging.jmq.jmsservice.JMSServiceException;
@@ -58,7 +58,7 @@ public class DirectQueueBrowser implements Enumeration<jakarta.jms.Message>, jak
     /**
      * The array of message returned from the JMSService that matches the QueueBrowser criteria.
      */
-    private JMSPacket[] browserMessages;
+    private Packet[] browserMessages;
 
     /**
      * The size of the array of messages returned from the JMSService
@@ -254,7 +254,7 @@ public class DirectQueueBrowser implements Enumeration<jakarta.jms.Message>, jak
         jakarta.jms.Message msg = null;
         if (this.browserMessages != null) {
             try {
-                msg = DirectPacket.constructMessage((this.browserMessages[cursor++]).getPacket(), this.consumerId, this.ds, this.jmsservice, true);
+                msg = DirectPacket.constructMessage((this.browserMessages[cursor++]), this.consumerId, this.ds, this.jmsservice, true);
             } catch (JMSException jmse) {
             }
         }

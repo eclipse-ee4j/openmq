@@ -22,7 +22,7 @@ import java.nio.charset.StandardCharsets;
 import jakarta.jms.JMSException;
 import jakarta.jms.MessageNotWriteableException;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketType;
 
 public class DirectTextPacket extends DirectPacket implements jakarta.jms.TextMessage {
@@ -55,7 +55,7 @@ public class DirectTextPacket extends DirectPacket implements jakarta.jms.TextMe
         this.text = txt;
     }
 
-    public DirectTextPacket(JMSPacket jmsPacket, long consumerId, DirectSession ds) throws JMSException {
+    public DirectTextPacket(Packet jmsPacket, long consumerId, DirectSession ds) throws JMSException {
         super(jmsPacket, consumerId, ds);
         this._getMessageBodyFromPacket();
     }

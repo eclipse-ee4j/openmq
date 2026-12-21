@@ -23,7 +23,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Collections;
-import com.sun.messaging.jmq.io.JMSPacket;
+
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.SysMessageID;
 import com.sun.messaging.jmq.jmsservice.Consumer;
 import com.sun.messaging.jmq.jmsservice.Destination;
@@ -359,17 +360,17 @@ public class StompTransactedSession extends StompSenderSession {
 
         /** @throws ConsumerClosedNoDeliveryException */
         @Override
-        public JMSAck deliver(JMSPacket msgpkt) {
+        public JMSAck deliver(Packet msgpkt) {
 
             if (isClosing() || stompconn.isClosed()) {
                 throw new ConsumerClosedNoDeliveryException("StompSubscriber " + this + " is closed");
             }
             try {
-                StompFrameMessage msg = toStompFrameMessage(subid, stompdest, msgpkt.getPacket(), true);
+                StompFrameMessage msg = toStompFrameMessage(subid, stompdest, msgpkt, true);
                 if (getDEBUG()) {
                     logger.log(logger.INFO, " SEND message " + msg + " for " + toString());
                 }
-                SubscribedMessage sm = new SubscribedMessage(subid, consumerId, msgpkt.getPacket().getSysMessageID(), msg);
+                SubscribedMessage sm = new SubscribedMessage(subid, consumerId, msgpkt.getSysMessageID(), msg);
                 deliverMessage(this, sm, out);
                 synchronized (closeLock) {
                     lastseen = sm;

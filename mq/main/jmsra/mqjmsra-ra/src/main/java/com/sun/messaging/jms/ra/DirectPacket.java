@@ -38,7 +38,6 @@ import jakarta.jms.MessageNotWriteableException;
 import com.sun.messaging.DestinationConfiguration;
 import com.sun.messaging.jmq.ClientConstants;
 import com.sun.messaging.jmq.io.JMQByteArrayOutputStream;
-import com.sun.messaging.jmq.io.JMSPacket;
 import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketFlag;
 import com.sun.messaging.jmq.io.PacketType;
@@ -54,7 +53,7 @@ import com.sun.messaging.jmq.util.net.IPAddress;
  * <p>
  */
 @SuppressWarnings("JdkObsolete")
-public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.messaging.jms.Message {
+public class DirectPacket implements jakarta.jms.Message, com.sun.messaging.jms.Message {
 
     /** The Sun MQ Packet that is associated with this DirectPacket */
     protected Packet pkt = null;
@@ -168,9 +167,9 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
         this._setDefaultValues();
     }
 
-    public DirectPacket(JMSPacket jmsPacket, long consumerId, DirectSession ds) throws JMSException {
+    public DirectPacket(Packet jmsPacket, long consumerId, DirectSession ds) throws JMSException {
         if (jmsPacket != null) {
-            this.pkt = jmsPacket.getPacket();
+            this.pkt = jmsPacket;
             this.consumerId = consumerId;
             this.ds = ds;
             try {
@@ -182,7 +181,7 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
                 JMSException jmse = new JMSException(exerrmsg);
                 throw jmse;
             }
-            this.setIntProperty(JMSService.JMSXProperties.JMSXDeliveryCount.toString(), jmsPacket.getPacket().getDeliveryCount());
+            this.setIntProperty(JMSService.JMSXProperties.JMSXDeliveryCount.toString(), jmsPacket.getDeliveryCount());
             this.readOnlyProperties = true;
             this.readOnlyBody = true;
         } else {
@@ -200,14 +199,14 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
      *
      * If browserMessage is set to true, them receivedSysMessageID is left as null
      */
-    protected static jakarta.jms.Message constructMessage(JMSPacket jmsPacket, long consumerId, DirectSession ds, JMSService jmsservice,
+    protected static jakarta.jms.Message constructMessage(Packet jmsPacket, long consumerId, DirectSession ds, JMSService jmsservice,
             boolean browserMessage) throws JMSException {
         jakarta.jms.Message jmsMsg = null;
         boolean valid = true;
         Throwable t = null;
         int pType = 0;
         try {
-            pType = jmsPacket.getPacket().getPacketType();
+            pType = jmsPacket.getPacketType();
             switch (pType) {
             case PacketType.MESSAGE:
                 jmsMsg = new DirectPacket(jmsPacket, consumerId, ds);
@@ -246,7 +245,7 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
         // Finally set whether this is a Browser Message or not
         ((DirectPacket) jmsMsg).browserMessage = browserMessage;
         if (browserMessage != true) {
-            ((DirectPacket) jmsMsg).setReceivedSysMessageID((SysMessageID) jmsPacket.getPacket().getSysMessageID().clone());
+            ((DirectPacket) jmsMsg).setReceivedSysMessageID((SysMessageID) jmsPacket.getSysMessageID().clone());
         }
         return jmsMsg;
     }
@@ -371,14 +370,6 @@ public class DirectPacket implements JMSPacket, jakarta.jms.Message, com.sun.mes
         foreignMessage.setJMSDestination(jmsPacket.getJMSDestination());
         // The JMSReplyTo JMS Header is excluded from having to be handled
         // when a foreign JMS Message is used.
-    }
-
-    /////////////////////////////////////////////////////////////////////////
-    // methods that implement com.sun.messaging.jmq.jmsservice.JMSPacket
-    /////////////////////////////////////////////////////////////////////////
-    @Override
-    public Packet getPacket() {
-        return this.pkt;
     }
 
     public Message getMessage() {

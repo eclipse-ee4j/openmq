@@ -33,7 +33,7 @@ import jakarta.jms.JMSException;
 import jakarta.jms.MessageFormatException;
 import jakarta.jms.MessageNotWriteableException;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketType;
 import com.sun.messaging.jmq.util.io.ClassFilter;
 
@@ -74,7 +74,7 @@ public class DirectObjectPacket extends DirectPacket implements jakarta.jms.Obje
         }
     }
 
-    public DirectObjectPacket(JMSPacket jmsPacket, long consumerId, DirectSession ds) throws JMSException {
+    public DirectObjectPacket(Packet jmsPacket, long consumerId, DirectSession ds) throws JMSException {
         super(jmsPacket, consumerId, ds);
         this._getMessageBodyFromPacket();
     }

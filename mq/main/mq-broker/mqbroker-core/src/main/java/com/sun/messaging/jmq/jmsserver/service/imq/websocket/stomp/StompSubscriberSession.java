@@ -22,7 +22,6 @@ import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.Collections;
 import com.sun.messaging.jmq.io.Packet;
-import com.sun.messaging.jmq.io.JMSPacket;
 import com.sun.messaging.jmq.io.SysMessageID;
 import com.sun.messaging.jmq.jmsservice.JMSAck;
 import com.sun.messaging.jmq.jmsservice.Consumer;
@@ -180,22 +179,22 @@ public class StompSubscriberSession extends StompSessionImpl implements StompSub
 
     /** @throws ConsumerClosedNoDeliveryException */
     @Override
-    public JMSAck deliver(JMSPacket msgpkt) {
+    public JMSAck deliver(Packet msgpkt) {
 
         if (closing || closed || stompconn.isClosed()) {
             throw new ConsumerClosedNoDeliveryException("Subscriber " + this + " is closed");
         }
         try {
             final boolean needAck = (ackMode != SessionAckMode.AUTO_ACKNOWLEDGE);
-            StompFrameMessage msg = toStompFrameMessage(subid, stompdest, msgpkt.getPacket(), needAck);
+            StompFrameMessage msg = toStompFrameMessage(subid, stompdest, msgpkt, needAck);
             if (stompconn.getProtocolHandler().getDEBUG()) {
                 logger.log(logger.INFO, " SEND message " + msg + " for " + toString());
             }
             if (ackMode != SessionAckMode.CLIENT_ACKNOWLEDGE) {
                 out.sendToClient(msg, stompconn.getProtocolHandler(), null);
-                return new Ack(msgpkt.getPacket(), MessageAckType.ACKNOWLEDGE);
+                return new Ack(msgpkt, MessageAckType.ACKNOWLEDGE);
             } else {
-                unackedMessages.add(msgpkt.getPacket().getSysMessageID());
+                unackedMessages.add(msgpkt.getSysMessageID());
                 out.sendToClient(msg, stompconn.getProtocolHandler(), null);
             }
 

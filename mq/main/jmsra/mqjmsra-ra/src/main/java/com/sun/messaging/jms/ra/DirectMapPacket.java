@@ -30,7 +30,7 @@ import jakarta.jms.JMSException;
 import jakarta.jms.MessageFormatException;
 import jakarta.jms.MessageNotWriteableException;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketType;
 import com.sun.messaging.jmq.util.io.FilteringObjectInputStream;
 
@@ -122,7 +122,7 @@ public class DirectMapPacket extends DirectPacket implements jakarta.jms.MapMess
         }
     }
 
-    public DirectMapPacket(JMSPacket jmsPacket, long consumerId, DirectSession ds) throws JMSException {
+    public DirectMapPacket(Packet jmsPacket, long consumerId, DirectSession ds) throws JMSException {
         super(jmsPacket, consumerId, ds);
         this._getMessageBodyFromPacket();
     }

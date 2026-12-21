@@ -47,7 +47,7 @@ import jakarta.jms.TopicPublisher;
 import jakarta.jms.TopicSubscriber;
 
 import com.sun.messaging.AdministeredObject;
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.SysMessageID;
 import com.sun.messaging.jmq.jmsclient.ExceptionHandler;
 import com.sun.messaging.jmq.jmsclient.resources.ClientResources;
@@ -1573,16 +1573,16 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
      * Send a message from this DirectSession - only one thread can do this at a time. Note that it is ok to do this from a
      * Message Consumer
      */
-    protected synchronized void _sendMessage(JMSPacket msgPkt) throws JMSException {
+    protected synchronized void _sendMessage(Packet msgPkt) throws JMSException {
         // Add transactionId if needed
         if (this.dc.isManaged() && this.dc.isEnlisted()) {
-            msgPkt.getPacket().setTransactionID(this.dc._getXAResource()._getTransactionId());
+            msgPkt.setTransactionID(this.dc._getXAResource()._getTransactionId());
         } else if (this.transactionId != 0L) {
-            msgPkt.getPacket().setTransactionID(this.transactionId);
+            msgPkt.setTransactionID(this.transactionId);
         } else {
             // Clear it out
-            msgPkt.getPacket().setTransactionID(0L);
-            msgPkt.getPacket().setIsTransacted(false);
+            msgPkt.setTransactionID(0L);
+            msgPkt.setIsTransacted(false);
         }
 
         try {
@@ -1604,7 +1604,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
     @SuppressWarnings({
         "deprecation" // getId() in java.lang.Thread has been deprecated
     })
-    protected synchronized JMSAck _deliverMessage(jakarta.jms.MessageListener msgListener, JMSPacket jmsPacket, long consumerId) {
+    protected synchronized JMSAck _deliverMessage(jakarta.jms.MessageListener msgListener, Packet jmsPacket, long consumerId) {
         JMSAck jmsAck = null;
         SysMessageID messageID = null;
         if (this.enableThreadCheck) {
@@ -1673,7 +1673,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
      * Only one thread in a session can do this at a time.
      */
     protected synchronized jakarta.jms.Message _fetchMessage(DirectConsumer consumer, long consumerId, long timeout, String methodName) throws JMSException {
-        JMSPacket jmsPacket = null;
+        Packet jmsPacket = null;
         jakarta.jms.Message jmsMsg = null;
         SysMessageID messageID = null;
         long xaTxnId = 0L;
@@ -1719,7 +1719,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
     protected synchronized <T> T _fetchMessageBody(DirectConsumer consumer, long consumerId, long timeout, Class<T> c, String methodName) throws JMSException {
         T body = null;
         MessageFormatException savedMFE = null;
-        JMSPacket jmsPacket = null;
+        Packet jmsPacket = null;
         jakarta.jms.Message jmsMsg = null;
         SysMessageID messageID = null;
         long xaTxnId = 0L;
@@ -1762,7 +1762,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
                     // note that we don't call setLastMessageSeen in this case
                     try {
                         SysMessageID[] messageIDs = new SysMessageID[1];
-                        messageIDs[0] = jmsPacket.getPacket().getSysMessageID();
+                        messageIDs[0] = jmsPacket.getSysMessageID();
                         Long[] consumerIDs = new Long[1];
                         consumerIDs[0] = consumerId;
                         boolean setRedelivered = false;
@@ -1781,7 +1781,7 @@ public class DirectSession implements jakarta.jms.QueueSession, jakarta.jms.Topi
             if (this.ackOnFetch) {
                 try {
                     // ??
-                    SysMessageID sysMessageID = jmsPacket.getPacket().getSysMessageID();
+                    SysMessageID sysMessageID = jmsPacket.getSysMessageID();
                     jmsservice.acknowledgeMessage(connectionId, sessionId, consumerId, sysMessageID, xaTxnId, MessageAckType.ACKNOWLEDGE);
                 } catch (JMSServiceException e) {
                 }

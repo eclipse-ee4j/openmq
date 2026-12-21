@@ -20,9 +20,9 @@ package com.sun.messaging.jms.ra;
 import jakarta.jms.*;
 
 import com.sun.messaging.jmq.jmsservice.JMSAck;
-import com.sun.messaging.jmq.io.JMSPacket;
 import com.sun.messaging.jmq.jmsservice.JMSService;
 import com.sun.messaging.jmq.jmsservice.JMSService.SessionAckMode;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.jmsservice.ConsumerClosedNoDeliveryException;
 
 public class DirectMDBSession extends DirectSession {
@@ -51,7 +51,7 @@ public class DirectMDBSession extends DirectSession {
     @SuppressWarnings({
         "deprecation" // getId() in java.lang.Thread has been deprecated
     })
-    protected synchronized JMSAck _deliverMessage(jakarta.jms.MessageListener msgListener, JMSPacket jmsPacket, long consumerId) {
+    protected synchronized JMSAck _deliverMessage(jakarta.jms.MessageListener msgListener, Packet jmsPacket, long consumerId) {
         JMSAck jmsAck = null;
         if (this.enableThreadCheck) {
             // Relies on the *same* thread being used to deliver all messages

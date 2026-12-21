@@ -19,7 +19,7 @@ package com.sun.messaging.jmq.jmsservice;
 
 import javax.transaction.xa.Xid;
 import com.sun.messaging.jmq.io.SysMessageID;
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 
 /**
  * The interface definition for the interaction between the OpenMQ JMS client and broker.
@@ -804,7 +804,7 @@ public interface JMSService {
      * {@link JMSServiceReply.Status#OK}
      *
      */
-    JMSServiceReply sendMessage(long connectionId, JMSPacket message) throws JMSServiceException;
+    JMSServiceReply sendMessage(long connectionId, Packet message) throws JMSServiceException;
 
     /**
      * Fetch a message from the broker.
@@ -836,7 +836,7 @@ public interface JMSService {
      * {@link JMSServiceException#getJMSServiceReply} should be used to obtain the broker reply in case of an exception.<br>
      * The reason for the exception can be obtained from {@link JMSServiceReply.Status}
      */
-    JMSPacket fetchMessage(long connectionId, long sessionId, long consumerId, long timeout, boolean acknowledge, long transactionId)
+    Packet fetchMessage(long connectionId, long sessionId, long consumerId, long timeout, boolean acknowledge, long transactionId)
             throws JMSServiceException;
 
     /**
@@ -893,7 +893,7 @@ public interface JMSService {
      * {@link JMSServiceException#getJMSServiceReply} should be used to obtain the broker reply in case of an exception.<br>
      * The reason for the exception can be obtained from {@link JMSServiceReply.Status}
      */
-    JMSPacket[] browseMessages(long connectionId, long sessionId, long consumerId) throws JMSServiceException;
+    Packet[] browseMessages(long connectionId, long sessionId, long consumerId) throws JMSServiceException;
 
     /**
      * Redeliver messages for a Session.
@@ -928,6 +928,6 @@ public interface JMSService {
      * {@link JMSServiceReply.Status#OK}
      *
      */
-    JMSServiceReply sendAcknowledgement(long connectionId, MessageAckType ackType, JMSPacket acks) throws JMSServiceException;
+    JMSServiceReply sendAcknowledgement(long connectionId, MessageAckType ackType, Packet acks) throws JMSServiceException;
 
 }

@@ -21,7 +21,6 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.Iterator;
 import com.sun.messaging.jmq.io.Packet;
-import com.sun.messaging.jmq.io.JMSPacket;
 import com.sun.messaging.jmq.jmsservice.JMSServiceReply;
 import com.sun.messaging.jmq.jmsservice.JMSService.MessageDeliveryMode;
 import com.sun.messaging.jmq.jmsservice.JMSServiceException;
@@ -109,12 +108,7 @@ public class StompSenderSession extends StompSessionImpl {
                 pkt.setTransactionID(0L);
             }
             final Packet p = pkt;
-            jmsservice.sendMessage(connectionId, new JMSPacket() {
-                @Override
-                public Packet getPacket() {
-                    return p;
-                }
-            });
+            jmsservice.sendMessage(connectionId, p);
         }
         if (logger.isFineLoggable() || stompconn.getProtocolHandler().getDEBUG()) {
             logger.log(logger.INFO, "Sent message " + pkt.getSysMessageID());

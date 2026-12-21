@@ -41,7 +41,7 @@ import java.nio.channels.*;
  * (which is not typically the case for memory allocated off of the Java heap).
  *
  */
-public class Packet implements JMSPacket {
+public class Packet {
     private static final String SKIP_READ_PACKET_VALIDATION_PROPERTY = "imq.com.sun.messaging.jmq.io.Packet.skipReadPacketValidation";
 
     private static final Object CLASS_LOCK = new Object();
@@ -2066,11 +2066,6 @@ public class Packet implements JMSPacket {
         }
 
         return n;
-    }
-
-    @Override
-    public Packet getPacket() {
-        return this;
     }
 
     static final void requireNothing(Packet packet) {

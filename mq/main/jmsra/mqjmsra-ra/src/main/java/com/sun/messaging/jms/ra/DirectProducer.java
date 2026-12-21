@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.logging.Logger;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.jmsservice.JMSService;
 import com.sun.messaging.jmq.jmsservice.JMSServiceException;
 import com.sun.messaging.jmq.jmsservice.JMSService.MessageDeliveryMode;
@@ -969,7 +969,7 @@ public class DirectProducer implements QueueSender, TopicPublisher {
         dPkt.setJMSExpiration(timeToLive);
         dPkt.setJMSDeliveryTime(jmsDeliveryDelay);
         dPkt.preparePacketForSend();
-        JMSPacket msgPkt = dPkt;
+        Packet msgPkt = dPkt.pkt;
         this.ds._sendMessage(msgPkt);
         if (foreignMessageConverted) {
             DirectPacket.updateForeignMessageAfterSend(dPkt, msg);

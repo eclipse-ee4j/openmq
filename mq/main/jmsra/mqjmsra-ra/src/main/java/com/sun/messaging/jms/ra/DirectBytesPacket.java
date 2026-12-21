@@ -30,7 +30,7 @@ import jakarta.jms.MessageNotReadableException;
 import jakarta.jms.MessageNotWriteableException;
 
 import com.sun.messaging.jmq.io.JMQByteArrayOutputStream;
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.PacketType;
 
 public class DirectBytesPacket extends DirectPacket implements jakarta.jms.BytesMessage {
@@ -76,7 +76,7 @@ public class DirectBytesPacket extends DirectPacket implements jakarta.jms.Bytes
         dataOutputStream = new DataOutputStream(byteArrayOutputStream);
     }
 
-    public DirectBytesPacket(JMSPacket jmsPacket, long consumerId, DirectSession ds) throws JMSException {
+    public DirectBytesPacket(Packet jmsPacket, long consumerId, DirectSession ds) throws JMSException {
         super(jmsPacket, consumerId, ds);
         this._getMessageBodyFromPacket();
     }

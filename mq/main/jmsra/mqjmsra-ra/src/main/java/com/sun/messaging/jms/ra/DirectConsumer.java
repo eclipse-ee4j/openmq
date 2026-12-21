@@ -25,7 +25,7 @@ import jakarta.jms.Message;
 import jakarta.jms.Queue;
 import jakarta.jms.Topic;
 
-import com.sun.messaging.jmq.io.JMSPacket;
+import com.sun.messaging.jmq.io.Packet;
 import com.sun.messaging.jmq.io.SysMessageID;
 import com.sun.messaging.jmq.jmsclient.MQMessageConsumer;
 import com.sun.messaging.jmq.jmsservice.JMSAck;
@@ -369,7 +369,7 @@ public class DirectConsumer implements MQMessageConsumer, jakarta.jms.QueueRecei
      * @throws ConsumerClosedNoDeliveryException
      */
     @Override
-    public JMSAck deliver(JMSPacket jmsPacket) {
+    public JMSAck deliver(Packet jmsPacket) {
         // Delivery must be serialized at the session level
         return this.ds._deliverMessage(this.msgListener, jmsPacket, this.consumerId);
     }
