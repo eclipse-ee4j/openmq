@@ -261,10 +261,23 @@ public class Selector {
      * Parse selector string into token primitives. This uses a state machine to track state. Each state has a number.
      */
     private LinkedList<SelectorToken> tokenize(String selector) throws SelectorFormatException {
+        enum TokenizationState {
+            INIT,
+            GREATER_THAN,
+            LESS_THAN,
+            OCTAL_OR_HEX,
+            NUMBER,
+            DECIMAL_PORTION_OF_FLOAT,
+            EXPONENTIAL_PORTION_OF_FLOAT_START,
+            EXPONENTIAL_PORTION_OF_FLOAT_CONTINUATION,
+            STRING_LITERAL_START,
+            STRING_CONTINUATION,
+            IDENTIFIER
+        }
 
         LinkedList<SelectorToken> buf = new LinkedList<>();
         int len = selector.length();
-        int state = 0;
+        TokenizationState state = TokenizationState.INIT;
 
         // A buffer to hold the token string.
         StringBuffer tokenBuf = new StringBuffer(80);
@@ -280,7 +293,7 @@ public class Selector {
 
             switch (state) {
 
-            case 0:
+            case TokenizationState.INIT:
                 tokenBuf.delete(0, tokenBuf.length());
                 switch (c) {
                 case ',':
@@ -345,36 +358,36 @@ public class Selector {
                 case '>':
                     // GT or GTE.
                     tokenBuf.append(c);
-                    state = 1;
+                    state = TokenizationState.GREATER_THAN;
                     break;
                 case '<':
                     // LT, LTE, or NOT_EQUALS
                     tokenBuf.append(c);
-                    state = 2;
+                    state = TokenizationState.LESS_THAN;
                     break;
                 case '\'':
                     // Start of a string literal
-                    state = 9;
+                    state = TokenizationState.STRING_LITERAL_START;
                     break;
                 case '.':
                     // Start of a float
                     tokenBuf.append(c);
-                    state = 6;
+                    state = TokenizationState.DECIMAL_PORTION_OF_FLOAT;
                     break;
                 case '0':
                     // Start of octal or hex numeric constant
                     tokenBuf.append(c);
-                    state = 3;
+                    state = TokenizationState.OCTAL_OR_HEX;
                     break;
                 default:
                     if (Character.isJavaIdentifierStart(c)) {
                         // Start of an identifier
                         tokenBuf.append(c);
-                        state = 11;
+                        state = TokenizationState.IDENTIFIER;
                     } else if (Character.isDigit(c)) {
                         // Start of a number
                         tokenBuf.append(c);
-                        state = 5;
+                        state = TokenizationState.NUMBER;
                     } else if (Character.isWhitespace(c)) {
                         // Whitespace. Ignore.
                         token = Selector.WHITESPACE;
@@ -386,49 +399,49 @@ public class Selector {
                 break;
 
             // Saw a >
-            case 1:
+            case TokenizationState.GREATER_THAN:
                 switch (c) {
                 case '=':
                     tokenBuf.append(c);
                     token = Selector.GTE;
                     value = tokenBuf.toString();
-                    state = 0;
+                    state = TokenizationState.INIT;
                     break;
                 default:
                     token = Selector.GT;
                     value = tokenBuf.toString();
-                    state = 0;
+                    state = TokenizationState.INIT;
                     i--; // pushback delimiter
                     break;
                 }
                 break;
 
             // Saw a <
-            case 2:
+            case TokenizationState.LESS_THAN:
                 switch (c) {
                 case '=':
                     tokenBuf.append(c);
                     token = Selector.LTE;
                     value = tokenBuf.toString();
-                    state = 0;
+                    state = TokenizationState.INIT;
                     break;
                 case '>':
                     tokenBuf.append(c);
                     token = Selector.NOT_EQUALS;
                     value = tokenBuf.toString();
-                    state = 0;
+                    state = TokenizationState.INIT;
                     break;
                 default:
                     token = Selector.LT;
                     value = tokenBuf.toString();
-                    state = 0;
+                    state = TokenizationState.INIT;
                     i--; // pushback delimiter
                     break;
                 }
                 break;
 
             // Either an octal or hex numeric constant
-            case 3:
+            case TokenizationState.OCTAL_OR_HEX:
                 // We go to state 5 whether it's a hex or an octal constant.
                 // This means we may get something like 049h which is invalid.
                 // But when we go to construct the java.lang number object
@@ -436,31 +449,31 @@ public class Selector {
                 if (c == 'x' || c == 'X') {
                     // Hex. Don't remember X, just that we're in base 16
                     radix = 16;
-                    state = 5;
+                    state = TokenizationState.NUMBER;
                 } else if (Character.isDigit(c)) {
                     // Octal
                     radix = 8;
                     tokenBuf.append(c);
-                    state = 5;
+                    state = TokenizationState.NUMBER;
                 } else {
                     // Hit a delimeter. Back up and make state 5 handle this 0
                     i--;
-                    state = 5;
+                    state = TokenizationState.NUMBER;
                 }
                 break;
 
             // Working on a number!
-            case 5:
+            case TokenizationState.NUMBER:
                 if ((radix == 16 && isHexDigit(c)) || Character.isDigit(c)) {
                     tokenBuf.append(c);
                 } else if (c == '.') {
                     // It's a float. Go get decimal portion
                     tokenBuf.append(c);
-                    state = 6;
+                    state = TokenizationState.DECIMAL_PORTION_OF_FLOAT;
                 } else if (c == 'E' || c == 'e') {
                     // It's a float. Go get exponential
                     tokenBuf.append(c);
-                    state = 7;
+                    state = TokenizationState.EXPONENTIAL_PORTION_OF_FLOAT_START;
                 } else {
                     // Hit delimeter. It's just an integer
                     token = Selector.LONG;
@@ -479,7 +492,7 @@ public class Selector {
                     } catch (NumberFormatException e) {
                         throw new SelectorFormatException("Invalid numeric constant: " + e.getMessage(), selector, i);
                     }
-                    state = 0;
+                    state = TokenizationState.INIT;
 
                     if (c == 'l' || c == 'L') {//NOPMD
                         // If it is a trailing L then we skip it.
@@ -491,13 +504,13 @@ public class Selector {
                 break;
 
             // Working on decimal portion of a float
-            case 6:
+            case TokenizationState.DECIMAL_PORTION_OF_FLOAT:
                 if (Character.isDigit(c)) {
                     tokenBuf.append(c);
                 } else if (c == 'E' || c == 'e') {
                     // Go get exponential
                     tokenBuf.append(c);
-                    state = 7;
+                    state = TokenizationState.EXPONENTIAL_PORTION_OF_FLOAT_START;
                 } else {
                     // Hit delimeter.
                     token = Selector.DOUBLE;
@@ -506,7 +519,7 @@ public class Selector {
                     } catch (NumberFormatException e) {
                         throw new SelectorFormatException("Invalid numeric constant: " + e.getMessage(), selector, i);
                     }
-                    state = 0;
+                    state = TokenizationState.INIT;
                     if (c == 'd' || c == 'D' || c == 'f' || c == 'F') {//NOPMD
                         // Trailing qualifier. Just skip it. Everything is a D
                     } else {
@@ -516,10 +529,10 @@ public class Selector {
                 break;
 
             // Starting to work on exponential portion of a float
-            case 7:
+            case TokenizationState.EXPONENTIAL_PORTION_OF_FLOAT_START:
                 if (Character.isDigit(c) || c == '-') {
                     tokenBuf.append(c);
-                    state = 8;
+                    state = TokenizationState.EXPONENTIAL_PORTION_OF_FLOAT_CONTINUATION;
                 } else {
                     // Hit delimeter. Nothing after the E
                     token = Selector.DOUBLE;
@@ -528,7 +541,7 @@ public class Selector {
                     } catch (NumberFormatException e) {
                         throw new SelectorFormatException("Invalid numeric constant: " + e.getMessage(), selector, i);
                     }
-                    state = 0;
+                    state = TokenizationState.INIT;
                     if (c == 'd' || c == 'D' || c == 'f' || c == 'F') {//NOPMD
                         // Trailing qualifier. Just skip it. Everything is a D
                     } else {
@@ -538,7 +551,7 @@ public class Selector {
                 break;
 
             // Finishing work on exponential portion of a float
-            case 8:
+            case TokenizationState.EXPONENTIAL_PORTION_OF_FLOAT_CONTINUATION:
                 if (Character.isDigit(c)) {
                     tokenBuf.append(c);
                 } else {
@@ -549,7 +562,7 @@ public class Selector {
                     } catch (NumberFormatException e) {
                         throw new SelectorFormatException("Invalid numeric constant: " + e.getMessage(), selector, i);
                     }
-                    state = 0;
+                    state = TokenizationState.INIT;
                     if (c == 'd' || c == 'D' || c == 'f' || c == 'F') {//NOPMD
                         // Trailing qualifier. Just skip it. Everything is a D
                     } else {
@@ -559,31 +572,31 @@ public class Selector {
                 break;
 
             // Working on a string literal
-            case 9:
+            case TokenizationState.STRING_LITERAL_START:
                 if (c == '\'') {
-                    state = 10;
+                    state = TokenizationState.STRING_CONTINUATION;
                 } else {
                     tokenBuf.append(c);
                 }
                 break;
 
             // Is this the end of a string? Or an escaped single quote
-            case 10:
+            case TokenizationState.STRING_CONTINUATION:
                 if (c == '\'') {
                     // Escaped single quote. Put it in token and continue
-                    state = 9;
+                    state = TokenizationState.STRING_LITERAL_START;
                     tokenBuf.append(c);
                 } else {
                     // Hit delimeter.
                     token = Selector.STRING;
                     value = tokenBuf.toString();
-                    state = 0;
+                    state = TokenizationState.INIT;
                     i--; // pushback delimiter
                 }
                 break;
 
             // Working on an identifier
-            case 11:
+            case TokenizationState.IDENTIFIER:
                 if (Character.isJavaIdentifierPart(c)) {
                     tokenBuf.append(c);
                 } else {
@@ -591,13 +604,10 @@ public class Selector {
                     // OK, we either have an identifier, or a keyword.
                     // this method handles figuring that out.
                     token = identifierToKeyWord((String) value);
-                    state = 0;
+                    state = TokenizationState.INIT;
                     i--; // pushback delimiter
                 }
                 break;
-            default:
-                // This should never happen.
-                throw new SelectorFormatException("Selector tokenizer in bad state: " + state + " tokenBuf=" + tokenBuf + " char=" + c, selector, i);
             }
 
             // We detect if the Selector uses message properties
@@ -608,22 +618,22 @@ public class Selector {
                 usesFields = true;
             }
 
-            if (state == 0 && token == Selector.INVALID) {
+            if (state == TokenizationState.INIT && token == Selector.INVALID) {
                 // This should never happen.
                 throw new SelectorFormatException("Unknown token: " + token + " tokenBuf=" + tokenBuf, selector, i);
             }
 
-            if (state == 0 && token != Selector.WHITESPACE) {
+            if (state == TokenizationState.INIT && token != Selector.WHITESPACE) {
                 buf.add(SelectorToken.getInstance(token, value));
                 lastToken = token;
                 radix = 10;
             }
         }
 
-        if (state == 9) {
+        if (state == TokenizationState.STRING_LITERAL_START) {
             // Missing closing quote
             throw new SelectorFormatException("Missing closing quote", selector, i);
-        } else if (state != 0) {
+        } else if (state != TokenizationState.INIT) {
             throw new SelectorFormatException("Invalid Expression", selector, i);
         }
 

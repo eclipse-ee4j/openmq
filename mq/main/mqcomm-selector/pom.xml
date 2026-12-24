@@ -41,7 +41,7 @@
         <profile>
             <id>cpd</id>
             <properties>
-                <minimumTokens>78</minimumTokens>
+                <minimumTokens>82</minimumTokens>
             </properties>
         </profile>
     </profiles>
