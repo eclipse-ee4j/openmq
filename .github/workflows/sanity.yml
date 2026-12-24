@@ -1,0 +1,80 @@
+#
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# This program and the accompanying materials are made available under the
+# terms of the Eclipse Public License v. 2.0 which is available at
+# http://www.eclipse.org/legal/epl-2.0,
+# or the Eclipse Distribution License v. 1.0 which is available at
+# http://www.eclipse.org/org/documents/edl-v10.php.
+#
+# SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
+#
+
+on:
+  workflow_call:
+    inputs:
+      java_version:
+        required: true
+        type: string
+      java_distribution:
+        required: false
+        type: string
+        default: 'temurin'
+      java_package:
+        required: false
+        type: string
+        default: 'jre'
+
+jobs:
+  start-and-shutdown-broker:
+    name: Start and Shutdown Broker ${{ inputs.java_distribution }} ${{ inputs.java_version }} ${{ inputs.java_package }}
+    runs-on: ubuntu-latest
+    env:
+      BROKER_PORT: 7976
+
+    steps:
+    - name: Download MQ Distribution
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: mq.zip
+        skip-decompress: true
+    - name: Unzip MQ Distribution
+      run: unzip -q mq.zip
+    - name: Set up Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: ${{ inputs.java_distribution }}
+        java-version: ${{ inputs.java_version }}
+        java-package: ${{ inputs.java_package }}
+    - name: Prepare admin.pass
+      run: echo "imq.imqcmd.password=admin" > admin.pass
+    - name: Start broker
+      run: mq/bin/imqbrokerd -port ${BROKER_PORT} > broker.log 2>&1 &
+    - name: Check for broker to be up
+      run: |
+        i=0
+        while [ ${i} -lt 3 ]
+        do
+          sleep 10s
+          grep -E '^.*Broker .*:.*ready.*$' broker.log && break
+          i=$((i+1))
+        done
+    - name: Verify broker started
+      run: grep -E '^.*Broker .*:.*ready.*$' broker.log
+    - name: Send message
+      run: |
+        java -cp mq/lib/jms.jar:mq/lib/imq.jar:mq/examples/helloworld/helloworldmessage \
+          -DHelloWorldMessage.receiveTimeoutMillis=5000 \
+          -DimqAddressList=mq://localhost:${BROKER_PORT}/jms \
+            HelloWorldMessage > hello.log 2>&1
+    - name: Verify message
+      run: |
+        cat hello.log
+        grep 'Sending Message: Hello World' hello.log && grep 'Read Message: Hello World' hello.log
+    - name: Shutdown broker
+      run: |
+        mq/bin/imqcmd -b :${BROKER_PORT} -u admin -f -passfile admin.pass shutdown bkr
+    - name: Verify broker shutdown
+      run: |
+        cat broker.log
+        grep 'Shutdown of broker complete' broker.log

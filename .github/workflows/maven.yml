@@ -85,16 +85,32 @@ jobs:
       mq_command: ${{ matrix.mq_command}}
       java_package: jdk
 
+  sanity:
+    name: Sanity Tests
+    needs:
+    - smoke
+    - smoke-win
+
+    strategy:
+      matrix:
+        java_version:
+        - 21
+        - 25
+
+    uses: ./.github/workflows/sanity.yml
+    with:
+      java_version: ${{ matrix.java_version }}
+
   test-cluster-messages-GH-2272:
     name: Test Message Handling In Cluster GH-2272
-    needs: smoke
+    needs: sanity
     uses: ./.github/workflows/GH-2272.yml
     with:
       java_version: 21
 
   test-stomp-bridge:
     name: Test STOMP bridge @ Java ${{ matrix.java_version }}
-    needs: smoke
+    needs: sanity
     strategy:
       matrix:
         java_version:
@@ -107,7 +123,7 @@ jobs:
 
   test-selector:
     name: Test Message Selector @ Java ${{ matrix.java_version }}
-    needs: smoke
+    needs: sanity
     strategy:
       matrix:
         java_version:
@@ -120,7 +136,7 @@ jobs:
 
   broker-jdbc-drivers:
     name: Download JDBC drivers
-    needs: smoke
+    needs: sanity
     uses: ./.github/workflows/broker-jdbc-drivers.yml
 
   broker-jdbc-backed:
@@ -140,7 +156,7 @@ jobs:
 
   test-secure-sockets:
     name: Test Broker over Secure Sockets @ Java ${{ matrix.java_version }}
-    needs: smoke
+    needs: sanity
     strategy:
       matrix:
         java_version:
@@ -153,7 +169,7 @@ jobs:
 
   test-mqcrt-client:
     name: Test MQCRT Library on ${{ matrix.os }}/JDK ${{ matrix.java_version }}
-    needs: smoke
+    needs: sanity
 
     strategy:
       matrix:
@@ -170,7 +186,7 @@ jobs:
 
   test-libimqutil:
     name: Test Util Library on ${{ matrix.os }}/JDK ${{ matrix.java_version }}
-    needs: smoke
+    needs: sanity
 
     strategy:
       matrix:
@@ -188,6 +204,6 @@ jobs:
 
   test-ldap-integration:
     name: Test LDAP integration
-    needs: smoke
+    needs: sanity
 
     uses: ./.github/workflows/integrate-with-ldap.yml
