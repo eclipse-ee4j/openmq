@@ -149,3 +149,31 @@ jobs:
         grep 'Shutdown of broker complete' broker0.log
         grep 'Shutdown of broker complete' broker1.log
         grep 'Shutdown of broker complete' broker2.log
+
+  fs-jndi:
+    name: FS JNDI ${{ inputs.java_distribution }} ${{ inputs.java_version }} ${{ inputs.java_package }}
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download MQ Distribution
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: mq.zip
+        skip-decompress: true
+    - name: Unzip MQ Distribution
+      run: unzip -q mq.zip
+    - name: Set up Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: ${{ inputs.java_distribution }}
+        java-version: ${{ inputs.java_version }}
+        java-package: ${{ inputs.java_package }}
+    - name: Create Connection Factory object in FS Context
+      run: |
+        mq/bin/imqobjmgr \
+          -j "java.naming.provider.url=file://$(pwd)" \
+          -j "java.naming.factory.initial=com.sun.jndi.fscontext.RefFSContextFactory" \
+          add \
+            -t xcf \
+            -l cn=sanityConnFact \
+            -o "imqAddressList=mq://localhost:7676/jms"
