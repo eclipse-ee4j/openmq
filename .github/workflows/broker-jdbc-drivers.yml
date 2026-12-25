@@ -10,7 +10,7 @@ on:
         default: temurin
       java_package:
         type: string
-        default: jre
+        default: jdk
 
 jobs:
   broker-jdbc-drivers:
