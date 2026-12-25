@@ -177,3 +177,121 @@ jobs:
             -t xcf \
             -l cn=sanityConnFact \
             -o "imqAddressList=mq://localhost:7676/jms"
+
+  mq-mq-bridge:
+    name: MQ-MQ Bridge ${{ inputs.java_distribution }} ${{ inputs.java_version }} ${{ inputs.java_package }}
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download MQ Distribution
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: mq.zip
+        skip-decompress: true
+    - name: Unzip MQ Distribution
+      run: unzip -q mq.zip
+    - name: Set up Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: ${{ inputs.java_distribution }}
+        java-version: ${{ inputs.java_version }}
+        java-package: ${{ inputs.java_package }}
+    - name: Prepare admin.pass
+      run: echo -e "imq.imqcmd.password=admin\nimq.bridge.admin.password=admin\nimq.imqbridgemgr.password=admin" > admin.pass
+    - name: Prepare 7676 jndi
+      run: |
+        mkdir --parents mqvar-7676/jndi
+        cd mqvar-7676/jndi
+        ../../mq/bin/imqobjmgr \
+          add -t xcf -l cn=CF7677 -o "imqAddressList=localhost:7677" \
+              -j "java.naming.factory.initial=com.sun.jndi.fscontext.RefFSContextFactory" \
+              -j "java.naming.provider.url=file://$(pwd)"
+        cd ..
+        sed "s?file:///tmp/mq/?file://$(pwd)/jndi/?" ../mq/examples/jmsbridge/mqtomq/jmsbridge.xml > jmsbridge.xml
+        cat jmsbridge.xml
+    - name: Start broker 7677
+      run: |
+        mkdir mqvar-7677
+        cd mqvar-7677
+        ../mq/bin/imqbrokerd -port 7677 -varhome $(pwd) > broker-7677.log 2>&1 &
+    - name: Check for broker 7677 to be up
+      run: |
+        i=0
+        while [ ${i} -lt 3 ]
+        do
+          sleep 10s
+          grep -E '^.*Broker .*:.*ready.*$' mqvar-7677/broker-7677.log && break
+          i=$((i+1))
+        done
+    - name: Verify broker 7677 started
+      run: grep -E '^.*Broker .*:.*ready.*$' mqvar-7677/broker-7677.log
+    - name: Start broker 7676
+      run: |
+        cd mqvar-7676
+        nohup ../mq/bin/imqbrokerd \
+          -Dimq.bridge.enabled=true \
+          -Dimq.bridge.activelist=mqtomq \
+          -Dimq.bridge.admin.user=admin \
+          -Dimq.bridge.mqtomq.type=jms \
+          -Djava.util.logging.config.file=../mq/examples/jmsbridge/mqtomq/logging.properties \
+          -Dimq.bridge.mqtomq.xmlurl=file://$(pwd)/jmsbridge.xml \
+          -port 7676 \
+          -passfile ../admin.pass \
+          -varhome $(pwd) > broker-7676.log 2>&1 &
+    - name: Check for broker 7676 to be up
+      run: |
+        i=0
+        while [ ${i} -lt 3 ]
+        do
+          sleep 10s
+          grep -E '^.*Broker .*:.*ready.*$' mqvar-7676/broker-7676.log && break
+          i=$((i+1))
+        done
+    - name: Verify broker 7676 started
+      run: grep -E '^.*Broker .*:.*ready.*$' mqvar-7676/broker-7676.log
+    - name: Send message to 7676
+      run: |
+        java \
+          -cp mq/lib/jms.jar:mq/lib/imq.jar:mq/examples/helloworld/helloworldmessage \
+          -DimqAddressList=mq://localhost:7676/jms \
+          -DHelloWorldMessage.queueName=myqueue7676 \
+          -DHelloWorldMessage.receive=false \
+           HelloWorldMessage | tee hello-send.log 2>&1
+    - name: List destinations @7676
+      run: mq/bin/imqcmd -u admin -passfile admin.pass -b localhost:7676 list dst
+    - name: List destinations @7677
+      run: mq/bin/imqcmd -u admin -passfile admin.pass -b localhost:7677 list dst
+    - name: Receive message from 7677
+      run: |
+        java \
+          -cp mq/lib/jms.jar:mq/lib/imq.jar:mq/examples/helloworld/helloworldmessage \
+          -DimqAddressList=mq://localhost:7677/jms \
+          -DHelloWorldMessage.queueName=myqueue7677 \
+          -DHelloWorldMessage.send=false \
+          -DHelloWorldMessage.receiveTimeoutMillis=5000 \
+           HelloWorldMessage | tee hello-receive.log 2>&1
+    - name: List destinations @7677
+      run: mq/bin/imqcmd -u admin -passfile admin.pass -b localhost:7677 list dst
+    - name: Verify message
+      run: |
+        cat hello-receive.log
+        grep "Read Message: Hello World" hello-receive.log
+    - name: List bridge and links
+      run: |
+        mq/bin/imqbridgemgr -passfile admin.pass -u admin list bridge
+        mq/bin/imqbridgemgr -passfile admin.pass -u admin list link -bn mqtomq -ln 7676to7677
+        mq/bin/imqbridgemgr -passfile admin.pass -u admin list link -bn mqtomq
+    - name: Shutdown broker 7676
+      run: |
+        mq/bin/imqcmd -b :7676 -u admin -f -passfile admin.pass shutdown bkr
+    - name: Verify broker shutdown
+      run: |
+        cat mqvar-7676/broker-7676.log
+        grep 'Shutdown of broker complete' mqvar-7676/broker-7676.log
+    - name: Shutdown broker 7677
+      run: |
+        mq/bin/imqcmd -b :7677 -u admin -f -passfile admin.pass shutdown bkr
+    - name: Verify broker shutdown
+      run: |
+        cat mqvar-7677/broker-7677.log
+        grep 'Shutdown of broker complete' mqvar-7677/broker-7677.log
