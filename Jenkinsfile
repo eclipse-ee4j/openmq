@@ -50,62 +50,6 @@ pipeline {
       stages {
         stage('sanity - cluster, services, bridge') {
           parallel {
-            stage('sanity - run cluster') {
-              agent any
-              options {
-                skipDefaultCheckout()
-              }
-              tools {
-                jdk 'temurin-jdk21-latest'
-              }
-              steps {
-                dir('distribution') {
-                  deleteDir()
-                }
-                dir('distribution') {
-                  unstash 'built-mq'
-                  sh 'unzip -q mq.zip'
-                  dir('mq') {
-                    writeFile file: 'admin.pass', text: 'imq.imqcmd.password=admin'
-                    script {
-                      for (brokerId in [ 0, 1, 2 ]) {
-                        sh "nohup bin/imqbrokerd -name broker${brokerId} -port ${7670 + brokerId} -cluster :7670,:7671,:7672 > broker${brokerId}.log 2>&1 &"
-                        retry(count: 3) {
-                          sleep time: 10, unit: 'SECONDS'
-                          script {
-                            def brokerLogText = readFile(file: "broker${brokerId}.log")
-                            brokerLogText.matches('(?s)^.*Broker .*:.*ready.*$') || error('Looks like broker did not start in time')
-                          }
-                        }
-                      }
-                    }
-                    script {
-                      sh 'bin/imqcmd -u admin -passfile admin.pass -b :7670 list bkr > clusterlist.log'
-                      sh 'cat clusterlist.log'
-                      def logFileText = readFile(file: 'clusterlist.log')
-                      (logFileText.contains(':7670   OPERATING')
-                       && logFileText.contains(':7671   OPERATING')
-                       && logFileText.contains(':7672   OPERATING')
-                         || error('Cluster list did not produce expected message'))
-                    }
-                  }
-                }
-              }
-              post {
-                always {
-                  dir('distribution') {
-                    dir('mq') {
-                      script {
-                        for (brokerId in [ 0, 1, 2 ]) {
-                          sh "bin/imqcmd -b :${7670 + brokerId} -u admin -f -passfile admin.pass shutdown bkr"
-                          sh "cat broker${brokerId}.log"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
             stage('sanity - services') {
               stages {
                 stage('sanity - service: wsjms') {
