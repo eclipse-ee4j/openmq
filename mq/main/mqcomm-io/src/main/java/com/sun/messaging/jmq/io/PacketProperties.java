@@ -17,6 +17,7 @@
 
 package com.sun.messaging.jmq.io;
 
+import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -166,7 +167,7 @@ public class PacketProperties {
                 int bytes = dis.readInt();
                 byte[] buf = new byte[bytes];
                 dis.read(buf, 0, bytes); // NOPMD
-                JMQByteArrayInputStream bis = new JMQByteArrayInputStream(buf);
+                ByteArrayInputStream bis = new ByteArrayInputStream(buf);
                 ObjectInputStream ois = new FilteringObjectInputStream(bis);
                 value = ois.readObject();
                 ois.close();
