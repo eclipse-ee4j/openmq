@@ -295,3 +295,61 @@ jobs:
       run: |
         cat mqvar-7677/broker-7677.log
         grep 'Shutdown of broker complete' mqvar-7677/broker-7677.log
+
+  service-wsjms:
+    name: Service WSJMS ${{ inputs.java_distribution }} ${{ inputs.java_version }} ${{ inputs.java_package }}
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download MQ Distribution
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: mq.zip
+        skip-decompress: true
+    - name: Unzip MQ Distribution
+      run: unzip -q mq.zip
+    - name: Set up Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: ${{ inputs.java_distribution }}
+        java-version: ${{ inputs.java_version }}
+        java-package: ${{ inputs.java_package }}
+    - name: Prepare admin.pass
+      run: echo "imq.imqcmd.password=admin" > admin.pass
+    - name: Start broker
+      run: mq/bin/imqbrokerd -Dimq.service.activelist=wsjms,admin > broker-wsjms.log 2>&1 &
+    - name: Check for broker to be up
+      run: |
+        i=0
+        while [ ${i} -lt 3 ]
+        do
+          sleep 10s
+          grep -E '^.*Broker .*:.*ready.*$' broker-wsjms.log && break
+          i=$((i+1))
+        done
+    - name: Verify broker started
+      run: grep -E '^.*Broker .*:.*ready.*$' broker-wsjms.log
+    - name: Query (missing now) destination
+      run: mq/bin/imqcmd -u admin -passfile admin.pass query dst -t q -n sanity.test.queue 2>&1 | tee queue.query.1.log || true
+    - name: Expect missing destination
+      run: grep -q "Could not locate destination sanity.test.queue" queue.query.1.log
+    - name: Send messages
+      run: |
+        java \
+          -cp mq/lib/jms.jar:mq/lib/imq.jar:mq/lib/tyrus-standalone-client.jar:mq/examples/jms20/syncqueue \
+          -DimqAddressList=mqws://localhost:7670/wsjms \
+            SendObjectMsgsToQueue sanity.test.queue 10
+    - name: Query destination
+      run: mq/bin/imqcmd -u admin -passfile admin.pass query dst -t q -n sanity.test.queue | tee queue.query.2.log
+    - name: Expect 10 queued messages
+      run: grep -A 1 "Current Number of Messages" queue.query.2.log | grep -q -E "Actual\\s*10"
+    - name: Receive messages
+      run: |
+        java \
+          -cp mq/lib/jms.jar:mq/lib/imq.jar:mq/lib/tyrus-standalone-client.jar:mq/examples/jms20/syncqueue \
+          -DimqAddressList=mqws://localhost:7670/wsjms \
+            SyncQueueConsumer sanity.test.queue 10
+    - name: Query destination
+      run: mq/bin/imqcmd -u admin -passfile admin.pass query dst -t q -n sanity.test.queue | tee queue.query.3.log
+    - name: Expect 0 queued messages
+      run: grep -A 1 "Current Number of Messages" queue.query.3.log | grep -q -E "Actual\\s*0"
