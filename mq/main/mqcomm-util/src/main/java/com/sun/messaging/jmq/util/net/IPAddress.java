@@ -68,9 +68,6 @@ public final class IPAddress implements Cloneable, Serializable {
     private static final int IPV6 = 2; // IPv6 unicast
     private static final int IPV4MAC = 3; // iMQ IPV4 + MAC
 
-    // Format of address. One of above types
-    private int type = UNKNOWN;
-
     // Prefix used to create an IPv4-mapped IPv6 address
     private static byte[] prefix = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, (byte) 0xFF, (byte) 0xFF };
 
@@ -79,6 +76,9 @@ public final class IPAddress implements Cloneable, Serializable {
 
     // A null IPv6 address
     private static byte[] nullAddr = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, (byte) 0xFF, (byte) 0xFF, 0x0, 0x0, 0x0, 0x0 };
+
+    // Format of address. One of above types
+    private int type = UNKNOWN;
 
     // 128 bit buffer to hold IP address. We always store address as IPv6
     private byte ip[] = new byte[IPV6_SIZE];
