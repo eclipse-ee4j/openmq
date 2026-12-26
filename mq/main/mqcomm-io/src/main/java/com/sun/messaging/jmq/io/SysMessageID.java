@@ -179,18 +179,6 @@ public class SysMessageID implements Cloneable {
         return toString();
     }
 
-    /**
-     * Returns the unique string of msg ID prior to MQ 4.1.
-     *
-     * Note: should only be used for store migration
-     */
-    public String getUniqueNameOldFormat() {
-
-        String uniqueName = String.valueOf(sequence) + timestamp + port + IPAddress.rawIPToString(ip.getAddress(), false);
-
-        return uniqueName;
-    }
-
     public int getSequence() {
         return sequence;
     }

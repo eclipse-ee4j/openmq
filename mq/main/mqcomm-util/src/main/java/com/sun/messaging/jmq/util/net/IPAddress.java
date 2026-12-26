@@ -336,13 +336,6 @@ public final class IPAddress implements Cloneable, Serializable {
     }
 
     /**
-     * Converts a raw IP address to a readable String.
-     */
-    public static String rawIPToString(byte[] addr, boolean useDelim) {
-        return rawIPToString(addr, useDelim, false);
-    }
-
-    /**
      * parses a rawIPToString back into an IP string MUST have been written with a delim.
      */
     @SuppressWarnings("StringSplitter")
