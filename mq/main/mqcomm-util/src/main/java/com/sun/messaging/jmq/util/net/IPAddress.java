@@ -93,7 +93,7 @@ public final class IPAddress implements Cloneable, Serializable {
     /**
      * Clear the IP address.
      */
-    public void clear() {
+    private void clear() {
         System.arraycopy(nullAddr, 0, ip, 0, nullAddr.length);
         type = IPV4;
     }

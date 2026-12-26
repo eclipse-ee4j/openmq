@@ -109,7 +109,7 @@ public class SysMessageID implements Cloneable {
     public void clear() {
         sequence = port = 0;
         timestamp = 0;
-        ip.clear();
+        ip = new IPAddress();
         dirty = true;
     }
 
