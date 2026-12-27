@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2000, 2017 Oracle and/or its affiliates. All rights reserved.
- * Copyright (c) 2020, 2024 Contributors to Eclipse Foundation. All rights reserved.
+ * Copyright (c) 2020 Contributors to Eclipse Foundation. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -86,39 +86,6 @@ public class Bits {
         return (byte) (x >> 0);
     }
 
-    /* Make a short from 2 bytes */
-    public static short makeShort(byte b1, byte b0) {
-        return (short) ((b1 << 8) | (b0 & 0xff));
-    }
-
-    /* Make an int from 4 bytes */
-    public static int makeInt(byte b3, byte b2, byte b1, byte b0) {
-        return ((((b3 & 0xff) << 24) | ((b2 & 0xff) << 16) | ((b1 & 0xff) << 8) | ((b0 & 0xff) << 0)));
-    }
-
-    /* make a long from 8 bytes */
-    private static long makeLong(byte b7, byte b6, byte b5, byte b4, byte b3, byte b2, byte b1, byte b0) {
-        return ((((long) b7 & 0xff) << 56) | (((long) b6 & 0xff) << 48) | (((long) b5 & 0xff) << 40) | (((long) b4 & 0xff) << 32) | (((long) b3 & 0xff) << 24)
-                | (((long) b2 & 0xff) << 16) | (((long) b1 & 0xff) << 8) | (((long) b0 & 0xff) << 0));
-    }
-
-    /**
-     * Put a short into a byte array. The short will occupy two bytes.
-     *
-     * @param dst Array to put value into.
-     * @param index The index to copy the msb of the short into
-     * @param value The value to copy into the array
-     *
-     * @return The index of the position immediately after the last bye of 'value'
-     */
-    public static int put(byte[] dst, int index, short value) {
-
-        dst[index++] = short1(value);
-        dst[index++] = short0(value);
-
-        return index;
-    }
-
     /**
      * Put an int into a byte array. The int will occupy four bytes.
      *
@@ -174,39 +141,6 @@ public class Bits {
     public static int put(byte[] dst, int index, byte[] value) {
         System.arraycopy(value, 0, dst, index, value.length);
         return index + value.length;
-    }
-
-    /**
-     * Get a short from a byte array starting at an index. The byte array is assumed to hold bytes in network byte order
-     * (BIGENDIAN). It is up to the caller to advance the index by the size of a short.
-     *
-     * @param buf Buffer to get short from
-     * @return A short created from the next two bytes in 'buf'.
-     */
-    public static short getShort(byte[] buf, int index) {
-        return makeShort(buf[index + 0], buf[index + 1]);
-    }
-
-    /**
-     * Get an int from a byte array starting at an index. The byte array is assumed to hold bytes in network byte order
-     * (BIGENDIAN). It is up to the caller to advance the index by the size of an int.
-     *
-     * @param buf Buffer to get int from
-     * @return A int created from the next four bytes in 'buf'.
-     */
-    public static int getInt(byte[] buf, int index) {
-        return makeInt(buf[index + 0], buf[index + 1], buf[index + 2], buf[index + 3]);
-    }
-
-    /**
-     * Get a long from a byte array starting at an index. The byte array is assumed to hold bytes in network byte order
-     * (BIGENDIAN). It is up to the caller to advance the index by the size of a long.
-     *
-     * @param buf Buffer to get long from
-     * @return A long created from the next eight bytes in 'buf'.
-     */
-    public static long getLong(byte[] buf, int index) {
-        return makeLong(buf[index + 0], buf[index + 1], buf[index + 2], buf[index + 3], buf[index + 4], buf[index + 5], buf[index + 6], buf[index + 7]);
     }
 
     /**
