@@ -44,7 +44,7 @@ import com.sun.messaging.jmq.jmsclient.resources.ClientResources;
  * this client.
  */
 @SuppressWarnings("JdkObsolete")
-public class ReadChannel implements PacketDispatcher, Runnable {
+public class ReadChannel implements Runnable {
 
     // current read channel thread
     // private Thread readChannelThread = null;
@@ -126,7 +126,7 @@ public class ReadChannel implements PacketDispatcher, Runnable {
         this.connection = connection;
         this.protocolHandler = connection.getProtocolHandler();
 
-        protocolHandler.setReplyDispatcher(this);
+        protocolHandler.setReplyDispatcher(this::dispatch);
 
         this.interestTable = connection.interestTable;
         this.readQTable = connection.readQTable;
@@ -170,8 +170,7 @@ public class ReadChannel implements PacketDispatcher, Runnable {
     /**
      * Dispatch packets to the sessions based on the interest id in the packet.
      */
-    @Override
-    public void dispatch(ReadWritePacket pkt) throws JMSException {
+    void dispatch(ReadWritePacket pkt) throws JMSException {
 
         // System.out.println ("pkt received: " + pkt.getPacketType());
         switch (pkt.getPacketType()) {
