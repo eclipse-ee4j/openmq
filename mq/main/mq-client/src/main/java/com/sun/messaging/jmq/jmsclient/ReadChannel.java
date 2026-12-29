@@ -44,7 +44,7 @@ import com.sun.messaging.jmq.jmsclient.resources.ClientResources;
  * this client.
  */
 @SuppressWarnings("JdkObsolete")
-public class ReadChannel implements Runnable {
+public class ReadChannel {
 
     // current read channel thread
     // private Thread readChannelThread = null;
@@ -157,7 +157,7 @@ public class ReadChannel implements Runnable {
         connection.flowControl = flowControl;
         flowControl.start();
 
-        readChannelThread = new Thread(this);
+        readChannelThread = new Thread(this::run);
         if (connection.hasDaemonThreads()) {
             readChannelThread.setDaemon(true);
         }
@@ -1154,8 +1154,7 @@ public class ReadChannel implements Runnable {
      * This method runs until the Connection is closed. Packets are read and dispatch to the sessions based on the interest
      * id in the packet.
      */
-    @Override
-    public void run() {
+    void run() {
         // temp packet
         ReadWritePacket packet = null;
 
